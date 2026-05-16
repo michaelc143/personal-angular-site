@@ -32,8 +32,8 @@ jobs:
       - name: Create environment files
         run: |
           mkdir -p src/environments
-          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.ts
-          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.prod.ts
+          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.ts
+          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.prod.ts
 
       - name: Run Unit Tests
         run: npm run test -- --watch=false --browsers=ChromeHeadless
@@ -67,8 +67,8 @@ jobs:
       - name: Create environment files
         run: |
           mkdir -p src/environments
-          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.ts
-          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.prod.ts
+          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.ts
+          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.prod.ts
           ls -l src/environments/
 
       - name: Build
@@ -103,8 +103,8 @@ jobs:
       - name: Create environment files
         run: |
           mkdir -p src/environments
-          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.ts
-          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.prod.ts
+          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.ts
+          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: $(echo '${{ secrets.FIREBASE_CONFIG }}') };" > src/environments/environment.prod.ts
           ls -l src/environments/
 
       - name: Login to Docker Hub
