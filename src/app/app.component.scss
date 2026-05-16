@@ -13,6 +13,16 @@
   overflow-x: clip;
 }
 
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.main-container {
+  flex: 1;
+}
+
 .homebuttondiv {
   display: flex;
   align-items: center;
@@ -120,11 +130,6 @@ footer {
   }
 }
 
-.page-shell {
-  display: block;
-  flex: 1 0 auto;
-}
-
 .wave-container {
   width: 100%;
   height: var(--wave-height);
@@ -209,7 +214,6 @@ footer {
     padding: 0 8px;
   }
 }
-
 
 .skills-div,
 .experience-div {

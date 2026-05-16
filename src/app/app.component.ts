@@ -7,6 +7,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatRippleModule } from '@angular/material/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AppDarkModeToggleComponent } from './app-dark-mode-toggle/app-dark-mode-toggle.component';
+import { BackgroundEffectsComponent } from './background-effects/background-effects.component';
 import { routeAnimation } from './animations';
 
 @Component({
@@ -17,6 +18,7 @@ import { routeAnimation } from './animations';
     RouterModule, 
     RouterOutlet,
     AppDarkModeToggleComponent, 
+    BackgroundEffectsComponent,
     MatButtonModule, 
     MatIconModule, 
     MatMenuModule, 
