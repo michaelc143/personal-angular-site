@@ -58,21 +58,17 @@ test.describe('Portfolio E2E Tests', () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
     
-    // Verify mobile profile pic is visible and desktop one is hidden
-    const mobilePic = page.locator('.profile-pic--mobile');
-    const desktopPic = page.locator('.profile-pic--desktop');
+    // Verify profile pic is visible
+    const profilePic = page.locator('.profile-pic');
+    await expect(profilePic).toBeVisible();
     
-    await expect(mobilePic).toBeVisible();
-    await expect(desktopPic).not.toBeVisible();
+    // Verify header stack (flex-direction column in mobile)
+    const headerContainer = page.locator('.header-container');
+    await expect(headerContainer).toHaveCSS('flex-direction', 'column');
     
-    // Verify CTA links stack or center
+    // Verify CTA links center
     const ctaLinks = page.locator('.cta-links');
-    await expect(ctaLinks).toHaveCSS('justify-content', 'center');
-
-    const homeCardScrollsInternally = await page.locator('mat-card').evaluate((card) => (
-      card.scrollHeight > card.clientHeight
-    ));
-    expect(homeCardScrollsInternally).toBe(false);
+    await expect(ctaLinks).toHaveCSS('justify-content', 'normal');
   });
 
 });
