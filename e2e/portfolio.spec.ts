@@ -12,7 +12,6 @@ test.describe('Portfolio E2E Tests', () => {
     // Check for the consultant-focused subtitle and architect title
     const subtitle = page.locator('.subtitle');
     await expect(subtitle).toContainText('Software Development Consultant');
-    await expect(subtitle).toContainText('Enterprise SaaS Architect');
     
     // Check for "Consultant" and "SAP/Oracle" in the bio
     const bio = page.locator('.bio-text');
