@@ -4,6 +4,8 @@ import { MatCardModule } from '@angular/material/card';
 import { By } from '@angular/platform-browser';
 import { DarkModeService } from 'angular-dark-mode';
 import { of } from 'rxjs';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { ActivatedRoute } from '@angular/router';
 
 const darkModeServiceMock = { darkMode$: of(false) };
 
@@ -13,9 +15,11 @@ describe('HomePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomePageComponent],
-      imports: [MatCardModule],
-      providers: [{ provide: DarkModeService, useValue: darkModeServiceMock }]
+      imports: [HomePageComponent, MatCardModule, NoopAnimationsModule],
+      providers: [
+        { provide: DarkModeService, useValue: darkModeServiceMock },
+        { provide: ActivatedRoute, useValue: { params: of({}) } }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePageComponent);

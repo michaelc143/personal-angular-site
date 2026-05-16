@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatRippleModule } from '@angular/material/core';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -20,6 +21,8 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule(
       {
         imports: [
+          AppComponent,
+          AppDarkModeToggleComponent,
           RouterTestingModule,
           MatCardModule,
           MatIconModule,
@@ -27,11 +30,8 @@ describe('AppComponent', () => {
           MatButtonModule,
           MatMenuModule,
           MatTooltipModule,
-          MatRippleModule
-        ], 
-        declarations: [
-          AppComponent,
-          AppDarkModeToggleComponent
+          MatRippleModule,
+          NoopAnimationsModule
         ]
       }
     ).compileComponents();

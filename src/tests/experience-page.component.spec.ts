@@ -2,6 +2,9 @@ import { MatChipsModule } from "@angular/material/chips";
 import { ExperiencePageComponent } from "src/app/experience-page/experience-page.component";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDividerModule } from "@angular/material/divider";
+import { MatCardModule } from "@angular/material/card";
+import { MatExpansionModule } from "@angular/material/expansion";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { By } from "@angular/platform-browser";
 import { DarkModeService } from 'angular-dark-mode';
 import { of } from 'rxjs';
@@ -14,8 +17,14 @@ describe('ExperiencePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ExperiencePageComponent],
-      imports: [MatChipsModule, MatDividerModule],
+      imports: [
+        ExperiencePageComponent,
+        MatChipsModule,
+        MatDividerModule,
+        MatCardModule,
+        MatExpansionModule,
+        NoopAnimationsModule
+      ],
       providers: [{ provide: DarkModeService, useValue: darkModeServiceMock }]
     }).compileComponents();
     fixture = TestBed.createComponent(ExperiencePageComponent);

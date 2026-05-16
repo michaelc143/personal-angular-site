@@ -3,7 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { ProjectsPageComponent } from 'src/app/projects-page/projects-page.component';
 import { By } from '@angular/platform-browser';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 describe('ProjectsPageComponent', () => {
@@ -12,8 +12,7 @@ describe('ProjectsPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProjectsPageComponent],
-      imports: [MatCardModule, MatExpansionModule, BrowserAnimationsModule, MatTooltipModule]
+      imports: [ProjectsPageComponent, MatCardModule, MatExpansionModule, NoopAnimationsModule, MatTooltipModule]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProjectsPageComponent);

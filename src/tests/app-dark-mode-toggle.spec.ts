@@ -1,11 +1,11 @@
 import { AppDarkModeToggleComponent } from "src/app/app-dark-mode-toggle/app-dark-mode-toggle.component";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from "@angular/platform-browser";
 import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DarkModeService } from 'angular-dark-mode';
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 class MockDarkModeService {
   private darkModeSubject = new BehaviorSubject<boolean>(false);
@@ -22,8 +22,13 @@ describe('DarkModeComponent', () => {
     mockService = new MockDarkModeService();
 
     await TestBed.configureTestingModule({
-      declarations: [AppDarkModeToggleComponent],
-      imports: [MatIconModule, MatButtonModule, MatTooltipModule],
+      imports: [
+        AppDarkModeToggleComponent, 
+        MatIconModule, 
+        MatButtonModule, 
+        MatTooltipModule, 
+        NoopAnimationsModule
+      ],
       providers: [{ provide: DarkModeService, useValue: mockService }]
     }).compileComponents();
 
