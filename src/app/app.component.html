@@ -39,7 +39,9 @@
     </mat-menu>
 </div>
 <main class="page-shell">
+  <div [@routeAnimations]="getRouteAnimationData()">
   <router-outlet></router-outlet>
+</div>
 </main>
 <footer>
   <button class="homeBtn" routerLink="">

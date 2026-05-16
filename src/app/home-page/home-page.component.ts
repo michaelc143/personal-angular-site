@@ -6,13 +6,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { DarkModeService } from 'angular-dark-mode';
 import { ViewCounterService } from '../services/view-counter.service';
 import { Observable } from 'rxjs';
+import { staggerAnimation } from '../animations';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
   imports: [CommonModule, RouterModule, MatCardModule, MatButtonModule],
   templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.scss']
+  styleUrls: ['./home-page.component.scss'],
+  animations: [staggerAnimation]
 })
 export class HomePageComponent implements OnInit {
 

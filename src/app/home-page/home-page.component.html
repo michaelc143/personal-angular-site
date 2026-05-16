@@ -14,7 +14,7 @@
   <mat-card-content>
     <div class="bio-text">
       <p>{{ para1 }}</p>
-      <div class="tech-stack">
+      <div class="tech-stack" [@listAnimation]="techStacks.length">
         <span class="tech-label">Stack:</span>
         <img *ngFor="let tech of techStacks" [alt]="tech.alt" [title]="tech.alt" width="28" [src]="tech.src" />
       </div>      <p>{{ para2 }}</p>
