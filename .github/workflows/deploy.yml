@@ -29,6 +29,12 @@ jobs:
       - name: Install Dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Create environment files
+        run: |
+          mkdir -p src/environments
+          echo "export const environment = { production: false, counterPath: 'site-metadata/page-views-dev', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.ts
+          echo "export const environment = { production: true, counterPath: 'site-metadata/page-views', firebaseConfig: ${{ secrets.FIREBASE_CONFIG }} };" > src/environments/environment.prod.ts
+
       - name: Run Unit Tests
         run: npm run test -- --watch=false --browsers=ChromeHeadless
 
