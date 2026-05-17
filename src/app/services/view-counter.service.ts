@@ -11,16 +11,13 @@ export class ViewCounterService {
 
   constructor(private firestore: Firestore) {}
 
-  getViewCount(): Observable<any> {
-    if (!this.viewCount$) {
-      const docRef = doc(this.firestore, environment.counterPath);
-      this.viewCount$ = docData(docRef).pipe(shareReplay(1));
-    }
-    return this.viewCount$;
+  getViewCount(id: string = environment.counterPath): Observable<any> {
+    const docRef = doc(this.firestore, id);
+    return docData(docRef).pipe(shareReplay(1));
   }
 
-  async incrementViewCount(): Promise<void> {
-    const docRef = doc(this.firestore, environment.counterPath);
+  async incrementViewCount(id: string = environment.counterPath): Promise<void> {
+    const docRef = doc(this.firestore, id);
     await updateDoc(docRef, { count: increment(1) });
   }
 }

@@ -6,45 +6,38 @@
 }
 
 .content-wrapper {
-  text-align: center;
-  max-width: 600px;
+  width: 100%;
+  max-width: 900px;
 }
 
 .title {
+  text-align: center;
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 2rem;
-  color: var(--text-color, #2c3e50);
+  color: var(--text-color);
 }
 
-.status-card {
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.blog-card {
+  display: block;
   background: rgba(255, 255, 255, 0.05);
-  padding: 2rem;
-  border-radius: 12px;
+  padding: 1.5rem;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: inherit;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.status-indicator {
-  width: 12px;
-  height: 12px;
-  background: #3498db;
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-.status-text {
-  font-size: 1.2rem;
-  margin: 0;
-  color: #7f8c8d;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(52, 152, 219, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+.blog-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
 }

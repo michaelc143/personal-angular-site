@@ -1,0 +1,12 @@
+<div class="blog-post">
+  <div class="post-card">
+    <a routerLink="/blog" class="back-link">← Back to Blog</a>
+    <h1>{{ getPostTitle() }}</h1>
+    <div *ngIf="viewCount$ | async as views">
+      <p class="views-counter">Views: {{ views.count }}</p>
+    </div>
+    <div class="content">
+      <p>Content coming soon.</p>
+    </div>
+  </div>
+</div>

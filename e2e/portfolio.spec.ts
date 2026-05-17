@@ -2,6 +2,16 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Portfolio E2E Tests', () => {
   
+  test.beforeEach(async ({ page }) => {
+    // Attempt to clear any webpack-dev-server overlay before interactions
+    await page.addInitScript(() => {
+        window.addEventListener('load', () => {
+            const overlay = document.getElementById('webpack-dev-server-client-overlay');
+            if (overlay) overlay.style.display = 'none';
+        });
+    });
+  });
+
   test('should load the home page and display the hybrid hero copy', async ({ page }) => {
     await page.goto('/');
     
@@ -67,10 +77,23 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('h1')).toContainText('Page Not Found');
   });
 
+  test('should navigate to individual blog post', async ({ page }) => {
+    await page.goto('/blog');
+    await page.getByRole('link', { name: /Why Local LLMs Are The Future/ }).click();
+    await expect(page).toHaveURL(/.*blog\/why-local-llms-are-the-future/);
+    await expect(page.locator('h1')).toContainText('Why Local LLMs Are The Future');
+  });
+
   test('should navigate to blog page via menu', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Pages' }).click();
-    await page.getByRole('menuitem', { name: 'Blog' }).click();
+    const menuBtn = page.getByRole('button', { name: 'Pages' });
+    await menuBtn.click();
+    
+    // Wait for menu overlay to appear in DOM
+    const blogLink = page.getByRole('menuitem', { name: 'Blog' });
+    await blogLink.waitFor({ state: 'visible' });
+    await blogLink.click();
+    
     await expect(page).toHaveURL(/.*blog/);
     await expect(page.locator('h1')).toContainText('Blog');
   });

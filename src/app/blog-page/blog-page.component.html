@@ -1,9 +1,11 @@
 <div class="blog-container">
   <div class="content-wrapper">
     <h1 class="title">Blog</h1>
-    <div class="status-card">
-      <span class="status-indicator"></span>
-      <p class="status-text">Coming soon. Under construction.</p>
+    <div class="blog-list">
+      <a *ngFor="let post of posts" [routerLink]="['/blog', post.id]" class="blog-card">
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.description }}</p>
+      </a>
     </div>
   </div>
 </div>
