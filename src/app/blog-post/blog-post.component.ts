@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ViewCounterService } from '../services/view-counter.service';
 import { AsyncPipe, NgIf } from '@angular/common';
-import { BLOG_POSTS } from '../blog-page/blog-data';
+import { BLOG_POSTS } from '../types/blog.model';
 
 @Component({
   selector: 'app-blog-post',

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BLOG_POSTS } from './blog-data';
+import { BLOG_POSTS } from '../types/blog.model';
 import { NgFor } from '@angular/common';
 
 @Component({
