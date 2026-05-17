@@ -125,6 +125,19 @@ mat-chip {
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.85rem;
+
+  &:has(img.logo-wide) {
+    padding-left: 0.75rem !important;
+  }
+
+  img {
+    object-fit: contain !important;
+
+    &.logo-wide {
+      max-width: 60px;
+      width: 60px !important;
+    }
+  }
 }
 
 mat-divider {

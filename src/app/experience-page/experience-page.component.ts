@@ -12,9 +12,17 @@ interface Job {
   topics: string[];
 }
 
+interface Education {
+  degree: string;
+  school: string;
+  dateRange: string;
+  major: string;
+  concentration?: string;
+}
+
 interface SkillGroup {
   title: string;
-  items: { label: string; logo?: string }[];
+  items: { label: string; logo?: string; isSAP?: boolean }[];
 }
 
 @Component({
@@ -35,6 +43,16 @@ export class ExperiencePageComponent implements OnInit {
       this.isDarkMode = darkMode;
     });
   }
+
+  education: Education[] = [
+    {
+      degree: 'B.S.',
+      school: 'University of Wisconsin - Madison',
+      dateRange: '2020 - 2024',
+      major: 'Computer Science',
+      concentration: 'Software Engineering and Architecture'
+    }
+  ];
 
   jobs: Job[] = [
     {
@@ -72,22 +90,22 @@ export class ExperiencePageComponent implements OnInit {
     {
       title: 'Languages',
       items: [
-        { label: 'Java', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/java-icon.png' },
-        { label: 'Python', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/python-logo.png' },
-        { label: 'TypeScript', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/typescript-icon.png' },
-        { label: 'JavaScript', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/a9301d9fae2f80222dcc8ce359364846048a6692/src/app/logos/js-logo.svg' },
-        { label: 'C', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/c-icon.png' },
-        { label: 'HTML & CSS', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/html-css-icon.png' },
+        { label: 'Java', logo: '/assets/logos/java-icon.png' },
+        { label: 'Python', logo: '/assets/logos/python-logo.png' },
+        { label: 'TypeScript', logo: '/assets/logos/typescript-icon.png' },
+        { label: 'JavaScript', logo: '/assets/logos/js-logo.svg' },
+        { label: 'C', logo: '/assets/logos/c-icon.png' },
+        { label: 'HTML & CSS', logo: '/assets/logos/html-css-icon.png' },
       ]
     },
     {
       title: 'Frameworks',
       items: [
-        { label: 'Angular', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/angular-logo.png' },
-        { label: 'React', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/react-icon.png' },
-        { label: 'React Native', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/react-icon.png' },
-        { label: 'Spring Boot', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/spring-logo.png' },
-        { label: 'Flask', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/flask.png' },
+        { label: 'Angular', logo: '/assets/logos/angular-logo.png' },
+        { label: 'React', logo: '/assets/logos/react-icon.png' },
+        { label: 'React Native', logo: '/assets/logos/react-icon.png' },
+        { label: 'Spring Boot', logo: '/assets/logos/spring-logo.png' },
+        { label: 'Flask', logo: '/assets/logos/flask.png' },
       ]
     },
     {
@@ -99,11 +117,11 @@ export class ExperiencePageComponent implements OnInit {
     {
       title: 'Tools & Platforms',
       items: [
-        { label: 'Git', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/git%20logo.png' },
-        { label: 'Docker', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/ad77ae7808b31523a8635f5524b2b6bfbb714318/src/app/logos/docker-logo.svg' },
-        { label: 'Google Cloud Platform', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/gcp-icon.png' },
-        { label: 'GitLab CI/CD', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/cicd-logo.png' },
-        { label: 'SAP', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/sap-icon.png' },
+        { label: 'Git', logo: '/assets/logos/git logo.png' },
+        { label: 'Docker', logo: '/assets/logos/docker-logo.svg' },
+        { label: 'Google Cloud Platform', logo: '/assets/logos/gcp-icon.png' },
+        { label: 'GitLab CI/CD', logo: '/assets/logos/cicd-logo.png' },
+        { label: 'SAP', logo: '/assets/logos/sapLogo.png', isSAP: true },
       ]
     }
   ];

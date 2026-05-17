@@ -69,12 +69,14 @@ Projects are presented as strategic assets with defined technical and business i
 ```bash
 ├── .github/workflows/    # CI/CD Governance (Playwright, Docker, Pages)
 ├── e2e/                  # Playwright E2E Test Suite
-├── src/app/
-│   ├── home-page/        # Hero section & Consultative Narrative
-│   ├── projects-page/    # Enterprise Project Showcase
-│   ├── experience-page/  # Professional Career Timeline
-│   └── logos/            # Asset management
-└── styles.scss           # Semantic Variable-Based Design System
+├── src/
+│   ├── app/
+│   │   ├── home-page/        # Hero section & Consultative Narrative
+│   │   ├── projects-page/    # Enterprise Project Showcase
+│   │   └── experience-page/  # Professional Career Timeline
+│   ├── assets/
+│   │   └── logos/            # Skill & technology logos
+│   └── styles.scss           # Semantic Variable-Based Design System
 ```
 
 ---
@@ -102,6 +104,12 @@ npm run start
 
 ```bash
 npx playwright test
+```
+
+### Unit Testing
+
+```bash
+ng test --watch=false --browsers=ChromeHeadless --code-coverage
 ```
 
 ---

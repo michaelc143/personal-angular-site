@@ -46,6 +46,14 @@ describe('ExperiencePageComponent', () => {
     expect(experienceHeading).toBeTruthy();
   });
 
+  it('should render an Education h1 heading', () => {
+    const headings = fixture.debugElement.queryAll(By.css('h1'));
+    const educationHeading = headings.find(h =>
+      (h.nativeElement as HTMLElement).textContent?.trim() === 'Education'
+    );
+    expect(educationHeading).toBeTruthy();
+  });
+
   it('should render a Skills h1 heading', () => {
     const headings = fixture.debugElement.queryAll(By.css('h1'));
     const skillsHeading = headings.find(h =>
@@ -57,7 +65,10 @@ describe('ExperiencePageComponent', () => {
   // --- Jobs ---
 
   it('should render the correct number of job cards', () => {
-    expect(fixture.debugElement.queryAll(By.css('.job-card')).length).toBe(component.jobs.length);
+    const timelines = fixture.debugElement.queryAll(By.css('.timeline'));
+    const jobTimeline = timelines[0]; // First timeline is jobs
+    const jobCards = jobTimeline.queryAll(By.css('.job-card'));
+    expect(jobCards.length).toBe(component.jobs.length);
   });
 
   it('should render each job role and company', () => {
@@ -80,8 +91,10 @@ describe('ExperiencePageComponent', () => {
   });
 
   it('should render bullet points for every job', () => {
-    const cards = fixture.debugElement.queryAll(By.css('.job-card'));
-    cards.forEach(card => {
+    const timelines = fixture.debugElement.queryAll(By.css('.timeline'));
+    const jobTimeline = timelines[0]; // First timeline is jobs
+    const jobCards = jobTimeline.queryAll(By.css('.job-card'));
+    jobCards.forEach(card => {
       const bullets = card.queryAll(By.css('li'));
       expect(bullets.length).toBeGreaterThan(0);
     });
@@ -95,6 +108,41 @@ describe('ExperiencePageComponent', () => {
   it('should have the internship as the last job', () => {
     const last = component.jobs[component.jobs.length - 1];
     expect(last.company).toBe('Entegral Holdings');
+  });
+
+  // --- Education ---
+
+  it('should render the correct number of education cards', () => {
+    const educationCards = fixture.debugElement.queryAll(By.css('.timeline')).slice(1);
+    const cards = educationCards.length > 0 ? educationCards[0].queryAll(By.css('.job-card')) : [];
+    expect(cards.length).toBe(component.education.length);
+  });
+
+  it('should render education degree and school', () => {
+    component.education.forEach(edu => {
+      const text = fixture.nativeElement.textContent;
+      expect(text).toContain(edu.degree);
+      expect(text).toContain(edu.school);
+      expect(text).toContain(edu.major);
+    });
+  });
+
+  it('should render education concentration when present', () => {
+    component.education.forEach(edu => {
+      if (edu.concentration) {
+        const text = fixture.nativeElement.textContent;
+        expect(text).toContain(edu.concentration);
+      }
+    });
+  });
+
+  it('should have UW-Madison as education', () => {
+    const uwMadison = component.education.find(edu => edu.school === 'University of Wisconsin - Madison');
+    expect(uwMadison).toBeTruthy();
+    expect(uwMadison!.degree).toBe('B.S.');
+    expect(uwMadison!.major).toBe('Computer Science');
+    expect(uwMadison!.concentration).toBe('Software Engineering and Architecture');
+    expect(uwMadison!.dateRange).toBe('2020 - 2024');
   });
 
   // --- Skills ---

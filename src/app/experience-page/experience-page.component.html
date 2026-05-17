@@ -20,6 +20,24 @@
 
   <mat-divider [ngClass]="{ 'white-divider': isDarkMode }"></mat-divider>
 
+  <!-- Education Section -->
+  <h1 class="section-heading">Education</h1>
+
+  <div class="timeline">
+    <div class="job-card" *ngFor="let edu of education">
+      <div class="job-header">
+        <div class="job-title-group">
+          <span class="job-role">{{ edu.degree }} in {{ edu.major }}</span>
+          <span class="job-company">{{ edu.school }}</span>
+          <span class="job-company" *ngIf="edu.concentration">Concentration: {{ edu.concentration }}</span>
+        </div>
+        <span class="job-date">{{ edu.dateRange }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider [ngClass]="{ 'white-divider': isDarkMode }"></mat-divider>
+
   <!-- Skills Section -->
   <h1 class="section-heading">Skills</h1>
 
@@ -27,7 +45,7 @@
     <h2 class="skill-group-title">{{ group.title }}</h2>
     <div class="chips-list">
       <mat-chip *ngFor="let item of group.items">
-        <img *ngIf="item.logo" matChipAvatar [src]="item.logo" [alt]="item.label" height="18">
+        <img *ngIf="item.logo" matChipAvatar [src]="item.logo" [alt]="item.label" height="18" width="18" loading="lazy" [ngClass]="{'logo-wide': item.isSAP}">
         {{ item.label }}
       </mat-chip>
     </div>
