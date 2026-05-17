@@ -1,7 +1,7 @@
 <mat-card [ngClass]="{'dark-mode-card': isDarkMode}">
   <mat-card-header>
     <div class="header-container">
-      <img class="profile-pic" alt="Photo of Michael Corbishley" src="https://avatars.githubusercontent.com/u/79810775?v=4">
+      <img class="profile-pic" alt="Photo of Michael Corbishley" src="assets/images/profile-pic.jpg" loading="lazy">
       <div class="title-container">
         <mat-card-title>
           <h1>{{ homepageTitle }}</h1>
@@ -14,20 +14,22 @@
   <mat-card-content>
     <div class="bio-text">
       <p>{{ para1 }}</p>
-      <div class="tech-stack" [@listAnimation]="techStacks.length">
-        <span class="tech-label">Stack:</span>
-        <img *ngFor="let tech of techStacks" [alt]="tech.alt" [title]="tech.alt" width="28" [src]="tech.src" />
-      </div>
+      <ul class="tech-stack" [@listAnimation]="techStacks.length">
+        <li class="tech-label">Stack:</li>
+        <li *ngFor="let tech of techStacks" class="tech-item">
+          <img [alt]="tech.alt" [title]="tech.alt" width="28" [src]="tech.src" loading="lazy" />
+        </li>
+      </ul>
       <p>
         {{ para2 }}
       </p>
       <div class="cta-links">
         <a routerLink="/projects" mat-stroked-button>View My Work</a>
         <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile">
-          <img width="28" alt="GitHub" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" />
+          <img width="28" alt="GitHub" src="assets/images/icons/github.svg" loading="lazy" />
         </a>
         <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
-          <img width="28" alt="LinkedIn" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" />
+          <img width="28" alt="LinkedIn" src="assets/images/icons/linkedin.svg" loading="lazy" />
         </a>
       </div>
     </div>

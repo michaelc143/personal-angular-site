@@ -72,9 +72,11 @@ mat-card {
 .tech-stack {
   margin-bottom: 1rem;
   display: flex;
-  flex-wrap: wrap; /* Important for wrapping */
+  flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
+  list-style: none;
+  padding: 0;
 
   .tech-label {
     font-size: 0.75rem;
@@ -82,16 +84,18 @@ mat-card {
     text-transform: uppercase;
     color: var(--text-secondary);
     margin-right: 0.25rem;
-    flex-basis: 100%; /* Forces the label to its own row if desired, or removes to keep inline */
+    flex-basis: 100%;
     margin-bottom: 0.25rem;
   }
 
-  img {
-    width: 24px; /* Slightly smaller for better mobile fit */
-    height: 24px;
-    filter: grayscale(20%);
-    transition: transform 0.2s;
-    &:hover { transform: scale(1.1); filter: grayscale(0%); }
+  .tech-item {
+    img {
+      width: 24px;
+      height: 24px;
+      filter: grayscale(20%);
+      transition: transform 0.2s;
+      &:hover { transform: scale(1.1); filter: grayscale(0%); }
+    }
   }
 }
 
