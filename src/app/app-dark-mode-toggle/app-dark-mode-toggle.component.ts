@@ -19,7 +19,7 @@ export class AppDarkModeToggleComponent implements OnInit {
   constructor(private darkModeService: DarkModeService) {}
 
   ngOnInit(): void {
-    const isDark = localStorage.getItem('darkMode') === 'true';
+    const isDark = localStorage.getItem('darkMode') !== 'false';
     if (isDark) {
       this.darkModeService.enable();
     } else {

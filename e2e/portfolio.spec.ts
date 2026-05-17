@@ -107,24 +107,30 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('.main-container')).toBeVisible();
   });
 
-  test('should toggle dark mode and persist after refresh', async ({ page }) => {
+  test('should default to dark mode and persist after toggle', async ({ page }) => {
     await page.goto('/');
+    // Clear localStorage to test default
+    await page.evaluate(() => localStorage.clear());
+    // Reload to apply cleared state
+    await page.reload();
     
     const body = page.locator('body');
-    const toggle = page.locator('app-app-dark-mode-toggle button');
-    
-    await toggle.click();
     await expect(body).toHaveClass(/dark-mode/);
+    
+    // Toggle to light
+    const toggle = page.locator('app-app-dark-mode-toggle button');
+    await toggle.click();
+    await expect(body).not.toHaveClass(/dark-mode/);
     
     // Check localStorage
     const darkModeValue = await page.evaluate(() => localStorage.getItem('darkMode'));
-    expect(darkModeValue).toBe('true');
+    expect(darkModeValue).toBe('false');
     
     // Refresh page
     await page.reload();
     
     // Check if persistence holds
-    await expect(body).toHaveClass(/dark-mode/);
+    await expect(body).not.toHaveClass(/dark-mode/);
   });
 
   test('should be responsive on mobile viewports', async ({ page }) => {
