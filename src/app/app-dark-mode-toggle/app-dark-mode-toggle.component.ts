@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DarkModeService } from 'angular-dark-mode';
 import { Observable } from 'rxjs';
+import { LocalStorageService } from '../services/local-storage.service';
 
 @Component({
   selector: 'app-app-dark-mode-toggle',
@@ -16,10 +17,13 @@ import { Observable } from 'rxjs';
 export class AppDarkModeToggleComponent implements OnInit {
   darkMode$: Observable<boolean> = this.darkModeService.darkMode$;
 
-  constructor(private darkModeService: DarkModeService) {}
+  constructor(
+    private darkModeService: DarkModeService,
+    private localStorageService: LocalStorageService
+  ) {}
 
   ngOnInit(): void {
-    const isDark = localStorage.getItem('darkMode') !== 'false';
+    const isDark = this.localStorageService.getItem<boolean>('darkMode') !== false;
     if (isDark) {
       this.darkModeService.enable();
     } else {
@@ -30,7 +34,7 @@ export class AppDarkModeToggleComponent implements OnInit {
   onToggle(): void {
     this.darkModeService.toggle();
     this.darkMode$.subscribe(isDark => {
-      localStorage.setItem('darkMode', String(isDark));
+      this.localStorageService.setItem('darkMode', isDark);
     }).unsubscribe();
   }
 }
