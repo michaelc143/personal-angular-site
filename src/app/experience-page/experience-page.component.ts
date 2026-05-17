@@ -4,26 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
 import { DarkModeService } from 'angular-dark-mode';
-
-interface Job {
-  role: string;
-  company: string;
-  dateRange: string;
-  topics: string[];
-}
-
-interface Education {
-  degree: string;
-  school: string;
-  dateRange: string;
-  major: string;
-  concentration?: string;
-}
-
-interface SkillGroup {
-  title: string;
-  items: { label: string; logo?: string; isSAP?: boolean }[];
-}
+import { Job, Education, SkillGroup } from '../types/experience.model';
 
 @Component({
   selector: 'app-experience-page',
@@ -34,7 +15,7 @@ interface SkillGroup {
 })
 export class ExperiencePageComponent implements OnInit {
 
-  isDarkMode = false;
+  isDarkMode: boolean = false;
 
   constructor(private darkModeService: DarkModeService) {}
 

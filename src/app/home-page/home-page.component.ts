@@ -18,15 +18,15 @@ import { staggerAnimation } from '../animations';
 })
 export class HomePageComponent implements OnInit {
 
-  isDarkMode = false;
+  isDarkMode: boolean = false;
   viewCount$!: Observable<any>;
 
-  homepageTitle = 'Michael Corbishley';
-  toolbarTip = 'Software Engineer | Consultant | AI Integrator';
-  para1 = "I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.";
-  para2 = "With a systems-focused foundation from UW–Madison, I build high-integrity applications that transform manual business processes into automated, data-driven successes. I thrive at the intersection of technical execution and high-level consultative delivery.";
+  homepageTitle: string = 'Michael Corbishley';
+  toolbarTip: string = 'Software Engineer | Consultant | AI Integrator';
+  para1: string = "I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.";
+  para2: string = "With a systems-focused foundation from UW–Madison, I build high-integrity applications that transform manual business processes into automated, data-driven successes. I thrive at the intersection of technical execution and high-level consultative delivery.";
 
-  techStacks = [
+  techStacks: { alt: string; src: string }[] = [
     { alt: 'Angular', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain.svg' },
     { alt: 'React', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
     { alt: 'JavaScript', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg' },

@@ -1,8 +1,8 @@
-export interface BlogMetadata {
+export type BlogMetadata = {
   id: string;
   title: string;
   description: string;
-}
+};
 
 export const BLOG_POSTS: BlogMetadata[] = [
   {

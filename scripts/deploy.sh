@@ -2,7 +2,7 @@
 # Local verification script to mirror CI build/test steps
 
 set -e
-
+a
 echo "Installing dependencies..."
 npm install --legacy-peer-deps
 

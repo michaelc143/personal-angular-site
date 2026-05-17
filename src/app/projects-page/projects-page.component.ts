@@ -4,19 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
 import { DarkModeService } from 'angular-dark-mode';
-
-interface ProjectLink {
-  label: string;
-  url: string;
-}
-
-interface Project {
-  title: string;
-  description: string;
-  image: string;
-  links: ProjectLink[];
-  tags: string[];
-}
+import { Project } from '../types/project.model';
 
 @Component({
   selector: 'app-projects-page',

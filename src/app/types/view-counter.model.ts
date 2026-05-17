@@ -1,3 +1,3 @@
-export interface ViewCount {
+export type ViewCount = {
   count: number;
-}
+};
