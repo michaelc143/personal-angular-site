@@ -93,7 +93,7 @@ export class ExperiencePageComponent implements OnInit {
     {
       title: 'Databases',
       items: [
-        { label: 'MySQL' },
+        { label: 'MySQL', logo: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/mysql/mysql-original.svg' },
       ]
     },
     {
@@ -103,6 +103,7 @@ export class ExperiencePageComponent implements OnInit {
         { label: 'Docker', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/ad77ae7808b31523a8635f5524b2b6bfbb714318/src/app/logos/docker-logo.svg' },
         { label: 'Google Cloud Platform', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/gcp-icon.png' },
         { label: 'GitLab CI/CD', logo: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/logos/cicd-logo.png' },
+        { label: 'SAP' }
       ]
     }
   ];
