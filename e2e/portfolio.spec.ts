@@ -67,6 +67,14 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('h1')).toContainText('Page Not Found');
   });
 
+  test('should navigate to blog page via menu', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Pages' }).click();
+    await page.getByRole('menuitem', { name: 'Blog' }).click();
+    await expect(page).toHaveURL(/.*blog/);
+    await expect(page.locator('h1')).toContainText('Blog');
+  });
+
   test('should navigate to projects page via menu', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Pages' }).click();
