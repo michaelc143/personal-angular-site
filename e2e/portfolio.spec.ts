@@ -116,7 +116,7 @@ test.describe('Portfolio E2E Tests', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Pages' }).click();
     const emailLink = page.getByRole('link', { name: 'Contact me here!' });
-    await expect(emailLink).toHaveAttribute('href', /mailto:mcorbishley@wisc.edu/);
+    await expect(emailLink).toHaveAttribute('href', /mailto:corbishleymichael1@gmail.com/);
   });
 
   test('should have valid social media links', async ({ page }) => {
