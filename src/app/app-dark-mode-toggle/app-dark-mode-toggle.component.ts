@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,12 +13,24 @@ import { Observable } from 'rxjs';
   templateUrl: './app-dark-mode-toggle.component.html',
   styleUrls: ['./app-dark-mode-toggle.component.scss']
 })
-export class AppDarkModeToggleComponent {
+export class AppDarkModeToggleComponent implements OnInit {
   darkMode$: Observable<boolean> = this.darkModeService.darkMode$;
 
   constructor(private darkModeService: DarkModeService) {}
 
+  ngOnInit(): void {
+    const isDark = localStorage.getItem('darkMode') === 'true';
+    if (isDark) {
+      this.darkModeService.enable();
+    } else {
+      this.darkModeService.disable();
+    }
+  }
+
   onToggle(): void {
     this.darkModeService.toggle();
+    this.darkMode$.subscribe(isDark => {
+      localStorage.setItem('darkMode', String(isDark));
+    }).unsubscribe();
   }
 }

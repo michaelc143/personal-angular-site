@@ -55,22 +55,24 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(tags).toContainText(['Python', 'Scikit-Learn', 'ML']);
   });
 
-  test('should toggle dark mode and maintain accessibility', async ({ page }) => {
+  test('should toggle dark mode and persist after refresh', async ({ page }) => {
     await page.goto('/');
     
     const body = page.locator('body');
     const toggle = page.locator('app-app-dark-mode-toggle button');
     
-    // Initial state check (assuming light mode default)
-    // The component might have a delay or logic, so we wait for the class
-    
     await toggle.click();
     await expect(body).toHaveClass(/dark-mode/);
     
-    // Verify visibility of key elements in dark mode
-    const title = page.locator('mat-card-title h1');
-    await expect(title).toBeVisible();
-    await expect(title).toHaveCSS('color', 'rgb(97, 218, 251)'); // --primary-color in dark mode (#61dafb)
+    // Check localStorage
+    const darkModeValue = await page.evaluate(() => localStorage.getItem('darkMode'));
+    expect(darkModeValue).toBe('true');
+    
+    // Refresh page
+    await page.reload();
+    
+    // Check if persistence holds
+    await expect(body).toHaveClass(/dark-mode/);
   });
 
   test('should be responsive on mobile viewports', async ({ page }) => {

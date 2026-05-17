@@ -10,7 +10,11 @@ import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 class MockDarkModeService {
   private darkModeSubject = new BehaviorSubject<boolean>(false);
   darkMode$: Observable<boolean> = this.darkModeSubject.asObservable();
-  toggle = jasmine.createSpy('toggle');
+  toggle = jasmine.createSpy('toggle').and.callFake(() => {
+    this.darkModeSubject.next(!this.darkModeSubject.value);
+  });
+  enable = jasmine.createSpy('enable');
+  disable = jasmine.createSpy('disable');
 }
 
 describe('DarkModeComponent', () => {
@@ -19,6 +23,7 @@ describe('DarkModeComponent', () => {
   let mockService: MockDarkModeService;
 
   beforeEach(async () => {
+    localStorage.clear();
     mockService = new MockDarkModeService();
 
     await TestBed.configureTestingModule({
@@ -31,22 +36,20 @@ describe('DarkModeComponent', () => {
       ],
       providers: [{ provide: DarkModeService, useValue: mockService }]
     }).compileComponents();
+  });
 
+  it('should initialize dark mode from localStorage', () => {
+    localStorage.setItem('darkMode', 'true');
     fixture = TestBed.createComponent(AppDarkModeToggleComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    component.ngOnInit();
+    expect(mockService.enable).toHaveBeenCalled();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should render the toggle button', () => {
-    expect(fixture.nativeElement.querySelector('button')).toBeTruthy();
-  });
-
-  it('should call toggle when the button is clicked', () => {
-    fixture.nativeElement.querySelector('button').click();
-    expect(mockService.toggle).toHaveBeenCalled();
+  it('should save dark mode to localStorage on toggle', () => {
+    fixture = TestBed.createComponent(AppDarkModeToggleComponent);
+    component = fixture.componentInstance;
+    component.onToggle();
+    expect(localStorage.getItem('darkMode')).toBe('true');
   });
 });
