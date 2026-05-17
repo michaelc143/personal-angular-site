@@ -55,6 +55,58 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(tags).toContainText(['Python', 'Scikit-Learn', 'ML']);
   });
 
+  test('should navigate to experience page', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Pages' }).click();
+    await page.getByRole('menuitem', { name: 'Experience & Skills' }).click();
+    await expect(page).toHaveURL(/.*experience/);
+  });
+
+  test('should show 404 on bad path', async ({ page }) => {
+    await page.goto('/garbage-path');
+    await expect(page.locator('h1')).toContainText('Page Not Found');
+  });
+
+  test('should navigate to projects page via menu', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Pages' }).click();
+    await page.getByRole('menuitem', { name: 'Projects' }).click();
+    await expect(page).toHaveURL(/.*projects/);
+  });
+
+  test('should have valid resume link', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Pages' }).click();
+    const resumeLink = page.getByRole('link', { name: 'Resume' });
+    await expect(resumeLink).toHaveAttribute('href', /drive.google.com/);
+  });
+
+  test('should have valid contact email link', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Pages' }).click();
+    const emailLink = page.getByRole('link', { name: 'Contact me here!' });
+    await expect(emailLink).toHaveAttribute('href', /mailto:mcorbishley@wisc.edu/);
+  });
+
+  test('should have valid social media links', async ({ page }) => {
+    await page.goto('/');
+    const linkedIn = page.locator('.toolbar a[href*="linkedin.com"]');
+    const github = page.locator('.github-link a');
+    await expect(linkedIn).toHaveAttribute('href', /linkedin.com/);
+    await expect(github).toHaveAttribute('href', /github.com/);
+  });
+
+  test('should navigate home via footer button', async ({ page }) => {
+    await page.goto('/projects');
+    await page.locator('.homeBtn').click();
+    await expect(page).toHaveURL('/');
+  });
+
+  test('should display main content container', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.main-container')).toBeVisible();
+  });
+
   test('should toggle dark mode and persist after refresh', async ({ page }) => {
     await page.goto('/');
     
