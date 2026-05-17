@@ -39,7 +39,7 @@ export class ProjectsPageComponent implements OnInit {
 
   // Keep individual title properties for existing tests
   appTemplateTitle = 'Enterprise-Scale Architecture Kit';
-  euchreTitle = 'Real-Time Game Logic Engine';
+  euchreTitle = 'Realtime Multiplayer Euchre Engine';
   bballTitle = 'Automated Data Extraction Pipeline';
   employeeTitle = 'Full-Stack ERP Human Capital API';
   machineLearningTitle = 'AI Road Condition Classifier';
@@ -47,7 +47,7 @@ export class ProjectsPageComponent implements OnInit {
   getLinkClass(title: string): string {
     const map: Record<string, string> = {
       'Enterprise-Scale Architecture Kit': 'template-links',
-      'Real-Time Game Logic Engine': 'euchre-links',
+      'Realtime Multiplayer Euchre Engine': 'euchre-links',
       'Automated Data Extraction Pipeline': 'bball-links',
       'Full-Stack ERP Human Capital API': 'api-links',
       'AI Road Condition Classifier': 'machine-learning-links'
@@ -58,18 +58,18 @@ export class ProjectsPageComponent implements OnInit {
   projects: Project[] = [
     {
       title: 'Enterprise-Scale Architecture Kit',
-      description: 'A production-ready full-stack boilerplate architected with Angular and Spring Boot. Features modular design patterns and clean architecture principles to accelerate the deployment of scalable enterprise applications.',
+      description: 'Production-ready full-stack starter architecture built with React, TypeScript, Flask, and Tailwind CSS, focused on modular design, scalable application structure, and clean frontend-backend separation.',
       image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/appTemplate.png',
-      tags: ['Angular', 'Spring Boot', 'Architecture'],
+      tags: ['React', 'TypeScript', 'Flask', 'Tailwind'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/AppTemplate' }
       ]
     },
     {
-      title: 'Real-Time Game Logic Engine',
-      description: 'A high-integrity rules engine for the Euchre card game, featuring complex state management and real-time validation logic. Built with Python to demonstrate rigorous algorithmic design.',
+      title: 'Realtime Multiplayer Euchre Engine',
+      description: 'Realtime multiplayer card game engine featuring authoritative game-state management, server-side move validation, and WebSocket-based gameplay synchronization using Java Spring Boot.',
       image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/euchre.png',
-      tags: ['Python', 'State Management'],
+      tags: ['Java', 'Spring Boot', 'WebSockets'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/Card-engine' }
       ]

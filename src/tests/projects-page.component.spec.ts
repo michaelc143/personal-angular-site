@@ -41,7 +41,7 @@ describe('ProjectsPageComponent', () => {
   });
 
   it('should have correct Euchre title', () => {
-    expect(component.euchreTitle).toBe('Real-Time Game Logic Engine');
+    expect(component.euchreTitle).toBe('Realtime Multiplayer Euchre Engine');
   });
 
   it('should have correct BasketballReference title', () => {

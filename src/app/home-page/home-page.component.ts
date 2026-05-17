@@ -22,7 +22,7 @@ export class HomePageComponent implements OnInit {
   viewCount$!: Observable<any>;
 
   homepageTitle = 'Michael Corbishley';
-  toolbarTip = 'Software Development Consultant | Enterprise SaaS Architect';
+  toolbarTip = 'Software Engineer | Consultant | AI Integrator';
   para1 = "I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.";
   para2 = "With a systems-focused foundation from UW–Madison, I build high-integrity applications that transform manual business processes into automated, data-driven successes. I thrive at the intersection of technical execution and high-level consultative delivery.";
 

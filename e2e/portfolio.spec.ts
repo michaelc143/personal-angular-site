@@ -11,11 +11,11 @@ test.describe('Portfolio E2E Tests', () => {
     
     // Check for the consultant-focused subtitle and architect title
     const subtitle = page.locator('.subtitle');
-    await expect(subtitle).toContainText('Software Development Consultant');
+    await expect(subtitle).toContainText('Software Engineer | Consultant | AI Integrator');
     
-    // Check for "Consultant" and "SAP/Oracle" in the bio
+    // Check for the bio content
     const bio = page.locator('.bio-text');
-    await expect(bio).toContainText('Software Development Consultant');
+    await expect(bio).toContainText('I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.');
     await expect(bio).toContainText('SAP and Oracle');
   });
 
@@ -27,12 +27,32 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page).toHaveURL(/.*projects/);
     
     // Check for the renamed enterprise project
-    const projectTitle = page.locator('mat-card-title').filter({ hasText: 'Enterprise-Scale Architecture Kit' });
-    await expect(projectTitle).toBeVisible();
+    const starterKitProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Enterprise-Scale Architecture Kit' });
+    await expect(starterKitProjectTitle).toBeVisible();
     
     // Check for impact-oriented tags (matching actual casing)
     const tags = page.locator('.tag');
-    await expect(tags).toContainText(['Architecture', 'Spring Boot']);
+    await expect(tags).toContainText(['React', 'TypeScript', 'Flask', 'Tailwind']);
+
+    const euchreProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Realtime Multiplayer Euchre Engine' });
+    await expect(euchreProjectTitle).toBeVisible();
+    await expect(euchreProjectTitle).toContainText('Realtime Multiplayer Euchre Engine');
+    await expect(tags).toContainText(['Java', 'Spring Boot', 'WebSockets']);
+
+    const bballProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Automated Data Extraction Pipeline' });
+    await expect(bballProjectTitle).toBeVisible();
+    await expect(bballProjectTitle).toContainText('Automated Data Extraction Pipeline');
+    await expect(tags).toContainText(['Python', 'ETL', 'PyPI']);
+
+    const empApiProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Full-Stack ERP Human Capital API' });
+    await expect(empApiProjectTitle).toBeVisible();
+    await expect(empApiProjectTitle).toContainText('Full-Stack ERP Human Capital API');
+    await expect(tags).toContainText(['Angular', 'Spring Boot', 'REST API']);
+
+    const roadMLProjectTitle = page.locator('mat-card-title').filter({ hasText: 'AI Road Condition Classifier' });
+    await expect(roadMLProjectTitle).toBeVisible();
+    await expect(roadMLProjectTitle).toContainText('AI Road Condition Classifier');
+    await expect(tags).toContainText(['Python', 'Scikit-Learn', 'ML']);
   });
 
   test('should toggle dark mode and maintain accessibility', async ({ page }) => {

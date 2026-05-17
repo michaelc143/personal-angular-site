@@ -17,7 +17,10 @@
       <div class="tech-stack" [@listAnimation]="techStacks.length">
         <span class="tech-label">Stack:</span>
         <img *ngFor="let tech of techStacks" [alt]="tech.alt" [title]="tech.alt" width="28" [src]="tech.src" />
-      </div>      <p>{{ para2 }}</p>
+      </div>
+      <p>
+        {{ para2 }}
+      </p>
       <div class="cta-links">
         <a routerLink="/projects" mat-stroked-button>View My Work</a>
         <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile">
