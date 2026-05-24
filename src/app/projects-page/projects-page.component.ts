@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from '../services/dark-mode.service';
 import { Project } from '../types/project.model';
 
 @Component({

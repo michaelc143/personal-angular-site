@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HomePageComponent } from 'src/app/home-page/home-page.component';
 import { MatCardModule } from '@angular/material/card';
 import { By } from '@angular/platform-browser';
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from 'src/app/services/dark-mode.service';
 import { of } from 'rxjs';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';

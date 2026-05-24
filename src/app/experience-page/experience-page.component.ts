@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from '../services/dark-mode.service';
 import { Job, Education, SkillGroup } from '../types/experience.model';
 
 @Component({

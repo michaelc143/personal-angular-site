@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from '../services/dark-mode.service';
 import { ViewCounterService } from '../services/view-counter.service';
 import { Observable } from 'rxjs';
 import { staggerAnimation } from '../animations';

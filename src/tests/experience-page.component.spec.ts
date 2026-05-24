@@ -6,7 +6,7 @@ import { MatCardModule } from "@angular/material/card";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { By } from "@angular/platform-browser";
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from 'src/app/services/dark-mode.service';
 import { of } from 'rxjs';
 
 const darkModeServiceMock = { darkMode$: of(false) };

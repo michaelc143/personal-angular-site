@@ -3,7 +3,7 @@
 ### Enterprise SaaS Architecture • AI-Driven Automation • Consultative Delivery
 
 [![CI/CD Pipeline](https://github.com/michaelc143/personal-angular-site/actions/workflows/deploy.yml/badge.svg)](https://github.com/michaelc143/personal-angular-site/actions/workflows/deploy.yml)
-[![Angular](https://img.shields.io/badge/Angular-16-DD0031?style=flat&logo=angular&logoColor=white)](https://angular.io/)
+[![Angular](https://img.shields.io/badge/Angular-20-DD0031?style=flat&logo=angular&logoColor=white)](https://angular.dev/)
 [![Playwright](https://img.shields.io/badge/E2E-Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)](https://playwright.dev/)
 
 **Live Architecture:** [michaelcorbishley.com](https://michaelcorbishley.com)
@@ -29,7 +29,7 @@ The repository utilizes GitHub Actions for continuous integration and deployment
 
 | Layer | Technology | Implementation Detail |
 |---|---|---|
-| **Frontend** | Angular 16 | Modular component architecture with OnPush change detection. |
+| **Frontend** | Angular 20 | Standalone component architecture with lazy-loaded routes. |
 | **Testing** | Playwright | Full user-journey E2E automation with CI/CD integration. |
 | **Design System** | SCSS Variables | Theme-aware tokens for consistent UI delivery. |
 | **DevOps** | GitHub Actions | Automated build, test, and deployment governance. |
@@ -85,13 +85,13 @@ Projects are presented as strategic assets with defined technical and business i
 
 ### Prerequisites
 
-* Node.js (v20+)
-* Angular CLI 16
+* Node.js (`20.19+`, `22.12+`, or `24+`)
+* Angular CLI 20
 
 ### Installation
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
 ### Development Server

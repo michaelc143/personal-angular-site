@@ -4,7 +4,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DarkModeService } from 'angular-dark-mode';
+import { DarkModeService } from 'src/app/services/dark-mode.service';
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 class MockDarkModeService {
