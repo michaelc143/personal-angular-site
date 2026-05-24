@@ -1,8 +1,28 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+const openPagesMenu = async (page: Page) => {
+  await page.getByRole('button', { name: 'Pages' }).click();
+};
+
+const gotoPage = async (page: Page, path = '/') => {
+  await page.goto(path, { waitUntil: 'domcontentloaded' });
+};
+
+const reloadPage = async (page: Page) => {
+  await page.reload({ waitUntil: 'domcontentloaded' });
+};
 
 test.describe('Portfolio E2E Tests', () => {
   
   test.beforeEach(async ({ page }) => {
+    await page.route('https://**/*', route => {
+      if (route.request().resourceType() === 'image') {
+        return route.abort();
+      }
+
+      return route.continue();
+    });
+
     // Attempt to clear any webpack-dev-server overlay before interactions
     await page.addInitScript(() => {
         window.addEventListener('load', () => {
@@ -13,11 +33,10 @@ test.describe('Portfolio E2E Tests', () => {
   });
 
   test('should load the home page and display the hybrid hero copy', async ({ page }) => {
-    await page.goto('/');
+    await gotoPage(page);
     
     // Check for the updated professional title
-    const title = page.locator('mat-card-title h1');
-    await expect(title).toContainText('Michael Corbishley');
+    await expect(page.getByRole('heading', { level: 1, name: 'Michael Corbishley' })).toBeVisible();
     
     // Check for the consultant-focused subtitle and architect title
     const subtitle = page.locator('.subtitle');
@@ -30,97 +49,104 @@ test.describe('Portfolio E2E Tests', () => {
   });
 
   test('should navigate to projects page and verify enterprise content', async ({ page }) => {
-    await page.goto('/');
+    await gotoPage(page);
     
     // Navigate to projects
-    await page.getByRole('link', { name: 'View My Work' }).click();
-    await expect(page).toHaveURL(/.*projects/);
+    await Promise.all([
+      page.waitForURL(/.*projects/),
+      page.getByRole('link', { name: 'View My Work' }).click()
+    ]);
     
-    // Check for the renamed enterprise project
-    const starterKitProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Enterprise-Scale Architecture Kit' });
-    await expect(starterKitProjectTitle).toBeVisible();
-    
-    // Check for impact-oriented tags (matching actual casing)
-    const tags = page.locator('.tag');
-    await expect(tags).toContainText(['React', 'TypeScript', 'Flask', 'Tailwind']);
-
-    const euchreProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Realtime Multiplayer Euchre Engine' });
-    await expect(euchreProjectTitle).toBeVisible();
-    await expect(euchreProjectTitle).toContainText('Realtime Multiplayer Euchre Engine');
-    await expect(tags).toContainText(['Java', 'Spring Boot', 'WebSockets']);
-
-    const bballProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Automated Data Extraction Pipeline' });
-    await expect(bballProjectTitle).toBeVisible();
-    await expect(bballProjectTitle).toContainText('Automated Data Extraction Pipeline');
-    await expect(tags).toContainText(['Python', 'ETL', 'PyPI']);
-
-    const empApiProjectTitle = page.locator('mat-card-title').filter({ hasText: 'Full-Stack ERP Human Capital API' });
-    await expect(empApiProjectTitle).toBeVisible();
-    await expect(empApiProjectTitle).toContainText('Full-Stack ERP Human Capital API');
-    await expect(tags).toContainText(['Angular', 'Spring Boot', 'REST API']);
-
-    const roadMLProjectTitle = page.locator('mat-card-title').filter({ hasText: 'AI Road Condition Classifier' });
-    await expect(roadMLProjectTitle).toBeVisible();
-    await expect(roadMLProjectTitle).toContainText('AI Road Condition Classifier');
-    await expect(tags).toContainText(['Python', 'Scikit-Learn', 'ML']);
+    for (const { title, tags } of [
+      {
+        title: 'Enterprise-Scale Architecture Kit',
+        tags: ['React', 'TypeScript', 'Flask', 'Tailwind']
+      },
+      {
+        title: 'Realtime Multiplayer Euchre Engine',
+        tags: ['Java', 'Spring Boot', 'WebSockets']
+      },
+      {
+        title: 'Automated Data Extraction Pipeline',
+        tags: ['Python', 'ETL', 'PyPI']
+      },
+      {
+        title: 'Full-Stack ERP Human Capital API',
+        tags: ['Angular', 'Spring Boot', 'REST API']
+      },
+      {
+        title: 'AI Road Condition Classifier',
+        tags: ['Python', 'Scikit-Learn', 'ML']
+      }
+    ]) {
+      const card = page.locator('.project-card').filter({ hasText: title });
+      await expect(card).toContainText(title);
+      await expect(card.locator('.tag')).toContainText(tags);
+    }
   });
 
   test('should navigate to experience page', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Pages' }).click();
-    await page.getByRole('menuitem', { name: 'Experience & Skills' }).click();
-    await expect(page).toHaveURL(/.*experience/);
+    await gotoPage(page);
+    await openPagesMenu(page);
+    await Promise.all([
+      page.waitForURL(/.*experience/),
+      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
+    ]);
   });
 
   test('should show 404 on bad path', async ({ page }) => {
-    await page.goto('/garbage-path');
+    await gotoPage(page, '/garbage-path');
     await expect(page.locator('h1')).toContainText('Page Not Found');
   });
 
   test('should navigate to individual blog post', async ({ page }) => {
-    await page.goto('/blog');
-    await page.getByRole('link', { name: /Why Local LLMs Are The Future/ }).click();
-    await expect(page).toHaveURL(/.*blog\/why-local-llms-are-the-future/);
+    await gotoPage(page, '/blog');
+    await Promise.all([
+      page.waitForURL(/.*blog\/why-local-llms-are-the-future/),
+      page.getByRole('link', { name: /Why Local LLMs Are The Future/ }).click()
+    ]);
     await expect(page.locator('h1')).toContainText('Why Local LLMs Are The Future');
   });
 
   test('should navigate to blog page via menu', async ({ page }) => {
-    await page.goto('/');
-    const menuBtn = page.getByRole('button', { name: 'Pages' });
-    await menuBtn.click();
+    await gotoPage(page);
+    await openPagesMenu(page);
     
     // Wait for menu overlay to appear in DOM
     const blogLink = page.getByRole('menuitem', { name: 'Blog' });
     await blogLink.waitFor({ state: 'visible' });
-    await blogLink.click();
-    
-    await expect(page).toHaveURL(/.*blog/);
+    await Promise.all([
+      page.waitForURL(/.*blog/),
+      blogLink.click()
+    ]);
     await expect(page.locator('h1')).toContainText('Blog');
   });
 
   test('should navigate to projects page via menu', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Pages' }).click();
-    await page.getByRole('menuitem', { name: 'Projects' }).click();
-    await expect(page).toHaveURL(/.*projects/);
+    await gotoPage(page);
+    await openPagesMenu(page);
+    await Promise.all([
+      page.waitForURL(/.*projects/),
+      page.getByRole('menuitem', { name: 'Projects' }).click()
+    ]);
   });
 
   test('should have valid resume link', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Pages' }).click();
+    await gotoPage(page);
+    await openPagesMenu(page);
     const resumeLink = page.getByRole('link', { name: 'Resume' });
     await expect(resumeLink).toHaveAttribute('href', /drive.google.com/);
   });
 
   test('should have valid contact email link', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Pages' }).click();
+    await gotoPage(page);
+    await openPagesMenu(page);
     const emailLink = page.getByRole('link', { name: 'Contact me here!' });
     await expect(emailLink).toHaveAttribute('href', /mailto:corbishleymichael1@gmail.com/);
   });
 
   test('should have valid social media links', async ({ page }) => {
-    await page.goto('/');
+    await gotoPage(page);
     const linkedIn = page.locator('.toolbar a[href*="linkedin.com"]');
     const github = page.locator('.github-link a');
     await expect(linkedIn).toHaveAttribute('href', /linkedin.com/);
@@ -128,22 +154,22 @@ test.describe('Portfolio E2E Tests', () => {
   });
 
   test('should navigate home via footer button', async ({ page }) => {
-    await page.goto('/projects');
+    await gotoPage(page, '/projects');
     await page.locator('.homeBtn').click();
     await expect(page).toHaveURL('/');
   });
 
   test('should display main content container', async ({ page }) => {
-    await page.goto('/');
+    await gotoPage(page);
     await expect(page.locator('.main-container')).toBeVisible();
   });
 
   test('should default to dark mode and persist after toggle', async ({ page }) => {
-    await page.goto('/');
+    await gotoPage(page);
     // Clear localStorage to test default
     await page.evaluate(() => localStorage.clear());
     // Reload to apply cleared state
-    await page.reload();
+    await reloadPage(page);
     
     const body = page.locator('body');
     await expect(body).toHaveClass(/dark-mode/);
@@ -158,16 +184,76 @@ test.describe('Portfolio E2E Tests', () => {
     expect(darkModeValue).toBe('false');
     
     // Refresh page
-    await page.reload();
+    await reloadPage(page);
     
     // Check if persistence holds
     await expect(body).not.toHaveClass(/dark-mode/);
   });
 
+  test('should keep the selected theme while navigating between pages', async ({ page }) => {
+    await gotoPage(page);
+
+    const toggle = page.locator('app-app-dark-mode-toggle button');
+    await toggle.click({ noWaitAfter: true });
+
+    await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    await Promise.all([
+      page.waitForURL(/.*projects/),
+      page.getByRole('link', { name: 'View My Work' }).click()
+    ]);
+    await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+
+    await openPagesMenu(page);
+    await Promise.all([
+      page.waitForURL(/.*experience/),
+      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
+    ]);
+    await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+  });
+
+  test('should let visitors return to the blog list from a blog post', async ({ page }) => {
+    await gotoPage(page, '/blog/why-local-llms-are-the-future');
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Why Local LLMs Are The Future');
+    await Promise.all([
+      page.waitForURL(/.*\/blog$/),
+      page.getByRole('link', { name: 'Back to Blog' }).click()
+    ]);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Blog');
+  });
+
+  test('should show both outbound actions for projects with multiple links', async ({ page }) => {
+    await gotoPage(page, '/projects');
+
+    const dataPipelineCard = page.locator('.project-card').filter({
+      hasText: 'Automated Data Extraction Pipeline'
+    });
+    await expect(dataPipelineCard.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/michaelc143/BballRefWebScraper'
+    );
+    await expect(dataPipelineCard.getByRole('link', { name: 'View on PyPI' })).toHaveAttribute(
+      'href',
+      'https://pypi.org/project/bballRefWebScraper/'
+    );
+
+    const payrollCard = page.locator('.project-card').filter({
+      hasText: 'Full-Stack ERP Human Capital API'
+    });
+    await expect(payrollCard.getByRole('link', { name: 'Frontend on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/michaelc143/EmployeePayrollFrontend'
+    );
+    await expect(payrollCard.getByRole('link', { name: 'API on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/michaelc143/EmployeePayrollApi'
+    );
+  });
+
   test('should be responsive on mobile viewports', async ({ page }) => {
     // Set viewport to mobile size
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/');
+    await gotoPage(page);
     
     // Verify profile pic is visible
     const profilePic = page.locator('.profile-pic');
