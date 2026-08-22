@@ -7,21 +7,22 @@
   animation: fadeUp 0.6s ease-out both;
 
   @media (max-width: 600px) {
-    padding: 4.5rem 1rem 2rem;
+    padding: 1.5rem 1rem 2rem;
   }
 }
 
 .projects-title {
   font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 300;
-  margin-bottom: 2.5rem;
-  color: var(--primary-color);
+  font-weight: 500;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
+  text-align: left;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -32,80 +33,96 @@
   display: flex !important;
   flex-direction: column;
   background-color: var(--card-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  background-color: rgba(var(--card-bg-rgb), 0.7);
   color: var(--text-primary);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: left;
-  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
+  transition: border-color 0.2s ease;
 
   &:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-    transform: translateY(-4px);
-    border-color: rgba(var(--primary-color-rgb), 0.3);
+    border-color: rgba(var(--primary-color-rgb), 0.45);
   }
 
-  img[mat-card-image] {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    margin: 0;
+  .project-media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
     border-bottom: 1px solid var(--border-color);
-    transition: transform 0.35s ease;
+    background-color: var(--bg-color);
 
-    @media (prefers-reduced-motion: no-preference) {
-      .project-card:hover & {
-        transform: scale(1.04);
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+
+      @media (prefers-reduced-motion: no-preference) {
+        .project-card:hover & {
+          transform: scale(1.03);
+        }
       }
     }
   }
 
   .mat-mdc-card-header {
-    padding: 1.25rem 1.25rem 0.5rem;
-    mat-card-title {
-      font-size: 1.4rem;
-      font-weight: 700;
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  mat-card-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+
+    .external-hint {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text-quaternary);
+      margin-left: 0.25rem;
+      transition: color 0.2s ease;
+    }
+  }
+
+  &:hover mat-card-title {
+    color: var(--primary-color);
+
+    .external-hint {
       color: var(--primary-color);
     }
   }
 
   mat-card-content {
-    padding: 0.5rem 1.25rem;
+    padding: 0.5rem 1.5rem;
     flex: 1;
   }
 
   mat-card-actions {
-    padding: 1rem 1.25rem 1.25rem;
+    padding: 0.5rem 1.5rem 1.5rem;
   }
 }
 
 .project-description {
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
+  color: var(--text-tertiary);
+  margin-bottom: 1.25rem;
 }
 
-.project-tags {
+.project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.375rem 0.875rem;
   margin-bottom: 0.5rem;
 }
 
+/* Tags as quiet mono text — no pills, no shouting */
 .tag {
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  background: var(--job-date-bg);
-  color: var(--primary-color);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-quaternary);
+  letter-spacing: 0.02em;
 }
 
 .project-links {
@@ -115,13 +132,17 @@
 
   a[mat-stroked-button] {
     font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--primary-color);
-    border-color: var(--primary-color);
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    border-radius: var(--radius-sm);
     padding: 0 1.25rem;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 
     &:hover {
-      background-color: var(--job-date-bg);
+      color: var(--primary-color);
+      border-color: rgba(var(--primary-color-rgb), 0.45);
+      background-color: rgba(var(--primary-color-rgb), 0.05);
     }
   }
 }

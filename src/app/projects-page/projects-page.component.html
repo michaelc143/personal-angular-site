@@ -8,28 +8,30 @@
       [ngClass]="{'dark-mode-card': isDarkMode}"
       class="project-card">
 
-      <img
-        mat-card-image
-        [src]="project.image"
-        [alt]="project.title"
-        [width]="project.imageWidth"
-        [height]="project.imageHeight"
-        loading="lazy"
-        decoding="async">
-
-      <mat-card-header>
-        <mat-card-title>{{ project.title }}</mat-card-title>
-      </mat-card-header>
+      <div class="project-media">
+        <img
+          [src]="project.image"
+          [alt]="project.title"
+          [width]="project.imageWidth"
+          [height]="project.imageHeight"
+          loading="lazy"
+          decoding="async">
+      </div>
 
       <mat-card-content>
+        <mat-card-title>
+          {{ project.title }}
+          <span class="external-hint" aria-hidden="true">↗</span>
+        </mat-card-title>
         <p class="project-description">{{ project.description }}</p>
-        <div class="project-tags">
+
+        <div class="project-meta">
           <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
         </div>
       </mat-card-content>
 
       <mat-card-actions>
-        <div [class]="getLinkClass(project.title)">
+        <div class="project-links">
           <a
             *ngFor="let link of project.links"
             [href]="link.url"
