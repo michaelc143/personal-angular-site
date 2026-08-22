@@ -1,8 +1,7 @@
 .blog-container {
   display: flex;
   justify-content: center;
-  padding: 4rem 2rem;
-  font-family: 'Segoe UI', sans-serif;
+  padding: 2rem 2rem;
 }
 
 .content-wrapper {
@@ -12,32 +11,51 @@
 
 .title {
   text-align: center;
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 300;
   margin-bottom: 2rem;
-  color: var(--text-color);
+  color: var(--primary-color);
 }
 
 .blog-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .blog-card {
   display: block;
-  background: rgba(255, 255, 255, 0.05);
+  background-color: rgba(var(--card-bg-rgb), 0.7);
   padding: 1.5rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
   backdrop-filter: blur(12px);
   text-decoration: none;
-  transition: transform 0.3s ease, background 0.3s ease;
-  color: inherit;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  color: var(--text-primary);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
 
-.blog-card:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.08);
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(var(--primary-color-rgb), 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
 }

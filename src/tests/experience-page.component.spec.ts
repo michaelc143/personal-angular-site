@@ -37,29 +37,17 @@ describe('ExperiencePageComponent', () => {
   });
 
   // --- Section headings ---
+  // Section titles are h2 elements under a single sr-only page h1.
 
-  it('should render an Experience h1 heading', () => {
+  it('should render a single page h1', () => {
     const headings = fixture.debugElement.queryAll(By.css('h1'));
-    const experienceHeading = headings.find(h =>
-      (h.nativeElement as HTMLElement).textContent?.trim() === 'Experience'
-    );
-    expect(experienceHeading).toBeTruthy();
+    expect(headings.length).toBe(1);
   });
 
-  it('should render an Education h1 heading', () => {
-    const headings = fixture.debugElement.queryAll(By.css('h1'));
-    const educationHeading = headings.find(h =>
-      (h.nativeElement as HTMLElement).textContent?.trim() === 'Education'
-    );
-    expect(educationHeading).toBeTruthy();
-  });
-
-  it('should render a Skills h1 heading', () => {
-    const headings = fixture.debugElement.queryAll(By.css('h1'));
-    const skillsHeading = headings.find(h =>
-      (h.nativeElement as HTMLElement).textContent?.trim() === 'Skills'
-    );
-    expect(skillsHeading).toBeTruthy();
+  it('should render Experience, Education, and Skills section headings', () => {
+    const headings = fixture.debugElement.queryAll(By.css('h2.section-heading'));
+    const texts = headings.map(h => (h.nativeElement as HTMLElement).textContent?.trim());
+    expect(texts).toEqual(['Experience', 'Education', 'Skills']);
   });
 
   // --- Jobs ---

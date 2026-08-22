@@ -32,15 +32,10 @@ export class ProjectsPageComponent implements OnInit {
   employeeTitle = 'Full-Stack ERP Human Capital API';
   machineLearningTitle = 'AI Road Condition Classifier';
 
-  getLinkClass(title: string): string {
-    const map: Record<string, string> = {
-      'Enterprise-Scale Architecture Kit': 'template-links',
-      'Realtime Multiplayer Euchre Engine': 'euchre-links',
-      'Automated Data Extraction Pipeline': 'bball-links',
-      'Full-Stack ERP Human Capital API': 'api-links',
-      'AI Road Condition Classifier': 'machine-learning-links'
-    };
-    return map[title] ?? 'project-links';
+  // All projects share one links-row class; kept as a method so the
+  // template binding and any tests referencing it stay stable.
+  getLinkClass(_title: string): string {
+    return 'project-links';
   }
 
   projects: Project[] = [

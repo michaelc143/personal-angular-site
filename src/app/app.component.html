@@ -1,3 +1,6 @@
+<!-- Skip link: first focusable element, jumps past navigation -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <!-- Toolbar -->
 <div class="toolbar" role="banner">
   <img width="40" alt="Michael Corbishley Logo" src="assets/logos/logo.png" />
@@ -52,7 +55,7 @@
     </a>
   </mat-menu>
 </div>
-<main class="page-shell">
+<main class="page-shell" id="main-content">
   <app-background-effects></app-background-effects>
   <div class="main-container">
   <div [@routeAnimations]="getRouteAnimationData()">

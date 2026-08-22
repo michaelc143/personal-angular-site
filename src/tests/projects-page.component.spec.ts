@@ -57,39 +57,30 @@ describe('ProjectsPageComponent', () => {
   });
 
   // --- Project link sections (DOM presence) ---
+  // All projects share the single .project-links class for their links row.
 
-  it('should render the WebApp Template link section', () => {
-    expect(fixture.nativeElement.querySelector('.template-links')).toBeTruthy();
+  it('should render a link section for every project', () => {
+    const sections = fixture.nativeElement.querySelectorAll('.project-links');
+    expect(sections.length).toBe(component.projects.length);
   });
 
-  it('should render the Euchre link section', () => {
-    expect(fixture.nativeElement.querySelector('.euchre-links')).toBeTruthy();
-  });
-
-  it('should render the BasketballReference link section', () => {
-    expect(fixture.nativeElement.querySelector('.bball-links')).toBeTruthy();
-  });
-
-  it('should render the Employee Payroll link section', () => {
-    expect(fixture.nativeElement.querySelector('.api-links')).toBeTruthy();
-  });
-
-  it('should render the Machine Learning link section', () => {
-    expect(fixture.nativeElement.querySelector('.machine-learning-links')).toBeTruthy();
+  it('should render a link section on each project card', () => {
+    const cards = fixture.nativeElement.querySelectorAll('.project-card');
+    cards.forEach((card: HTMLElement) => {
+      expect(card.querySelector('.project-links')).toBeTruthy();
+    });
   });
 
   // --- Links open in new tab ---
 
   it('should have all project link section anchors open in a new tab', () => {
-    const linkSections = ['.template-links', '.euchre-links', '.bball-links', '.api-links', '.machine-learning-links'];
-    linkSections.forEach(selector => {
-      const section = fixture.nativeElement.querySelector(selector);
-      if (section) {
-        const anchors: NodeListOf<HTMLAnchorElement> = section.querySelectorAll('a[href^="https"]');
-        anchors.forEach((link) => {
-          expect(link.target).toBe('_blank');
-        });
-      }
+    const linkSections = fixture.nativeElement.querySelectorAll('.project-links');
+    expect(linkSections.length).toBeGreaterThan(0);
+    linkSections.forEach((section: HTMLElement) => {
+      const anchors: NodeListOf<HTMLAnchorElement> = section.querySelectorAll('a[href^="https"]');
+      anchors.forEach((link) => {
+        expect(link.target).toBe('_blank');
+      });
     });
   });
 });

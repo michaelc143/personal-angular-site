@@ -1,13 +1,13 @@
 .experience-page-div {
   max-width: 50rem;
   margin: 0 auto;
-  padding: 5rem 2rem clamp(1.5rem, 5vw, 3rem);
+  padding: 2rem 2rem clamp(1.5rem, 5vw, 3rem);
   text-align: center;
   color: var(--text-primary);
   animation: fadeUp 0.6s ease-out both;
 
   @media (max-width: 600px) {
-    padding: 4.5rem 1rem 2rem;
+    padding: 1.5rem 1rem 2rem;
   }
 }
 

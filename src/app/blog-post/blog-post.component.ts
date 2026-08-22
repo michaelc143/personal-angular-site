@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ViewCounterService } from '../services/view-counter.service';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { BLOG_POSTS } from '../types/blog.model';
@@ -13,15 +13,26 @@ import { BLOG_POSTS } from '../types/blog.model';
 })
 export class BlogPostComponent implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private viewService = inject(ViewCounterService);
-  postId = this.route.snapshot.paramMap.get('id')!;
-  viewCount$ = this.viewService.getViewCount(`blog-views/${this.postId}`);
+
+  /** Resolved post metadata; null when the route id does not match a known post. */
+  readonly post = BLOG_POSTS.find(p => p.id === this.route.snapshot.paramMap.get('id')) ?? null;
+  readonly postId = this.post?.id ?? '';
+  viewCount$ = this.post
+    ? this.viewService.getViewCount(`blog-views/${this.postId}`)
+    : undefined;
 
   ngOnInit() {
+    // Unknown ids must not hit Firestore; send visitors to the 404 page instead.
+    if (!this.post) {
+      void this.router.navigateByUrl('/404');
+      return;
+    }
     this.viewService.incrementViewCount(`blog-views/${this.postId}`);
   }
 
   getPostTitle(): string {
-    return BLOG_POSTS.find(p => p.id === this.postId)?.title || 'Post not found';
+    return this.post?.title ?? 'Post not found';
   }
 }

@@ -71,7 +71,7 @@ p {
 }
 
 .toolbar {
-  position: absolute;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
@@ -85,6 +85,23 @@ p {
   padding: 0 24px;
   box-sizing: border-box;
   z-index: 1000;
+}
+
+/* Visually hidden; appears on keyboard focus to jump past the nav */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 8px;
+  z-index: 2000;
+  background-color: var(--chrome-bg);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.15s ease-in-out;
+
+  &:focus {
+    top: 0;
+  }
 }
 
 .toolbar img {
@@ -132,6 +149,11 @@ footer {
 
     &:active {
       transform: translateY(1px);
+    }
+
+    /* Dark theme's light-blue primary needs dark text for contrast (WCAG AA) */
+    :host-context(body.dark-mode) & {
+      color: #0b1220;
     }
   }
 }
@@ -279,12 +301,6 @@ footer {
   }
 }
 
-.skills-div,
-.experience-div {
-  text-decoration: none;
-  color: white;
-}
-
 .menu-btn {
   margin-right: 0.5rem;
 }
@@ -311,18 +327,15 @@ a {
   filter: brightness(85%);
 }
 
-.projects-link {
+/* Menu item labels share one hover treatment */
+.projects-link,
+.exp-and-skills,
+.contact-link {
   transition: filter 0.15s ease-in-out;
 }
 
-.projects-link:hover {
-  filter: brightness(85%);
-}
-
-.exp-and-skills {
-  transition: filter 0.15s ease-in-out;
-}
-
-.exp-and-skills:hover {
+.projects-link:hover,
+.exp-and-skills:hover,
+.contact-link:hover {
   filter: brightness(85%);
 }
