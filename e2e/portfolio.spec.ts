@@ -4,6 +4,15 @@ const openPagesMenu = async (page: Page) => {
   await page.getByRole('button', { name: 'Pages' }).click();
 };
 
+// Primary inline nav links are shown at desktop widths; the Pages
+// dropdown only appears below 1025px (see app.component.scss).
+const navigateViaNav = async (page: Page, urlPattern: RegExp, name: string | RegExp) => {
+  await Promise.all([
+    page.waitForURL(urlPattern),
+    page.getByRole('link', { name }).click()
+  ]);
+};
+
 const gotoPage = async (page: Page, path = '/') => {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
 };
@@ -87,11 +96,7 @@ test.describe('Portfolio E2E Tests', () => {
 
   test('should navigate to experience page', async ({ page }) => {
     await gotoPage(page);
-    await openPagesMenu(page);
-    await Promise.all([
-      page.waitForURL(/.*experience/),
-      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
-    ]);
+    await navigateViaNav(page, /.*experience/, 'Experience');
   });
 
   test('should show 404 on bad path', async ({ page }) => {
@@ -108,47 +113,46 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('h1')).toContainText('Why Local LLMs Are The Future');
   });
 
-  test('should navigate to blog page via menu', async ({ page }) => {
+  test('should navigate to blog page via nav', async ({ page }) => {
     await gotoPage(page);
-    await openPagesMenu(page);
-    
-    // Wait for menu overlay to appear in DOM
-    const blogLink = page.getByRole('menuitem', { name: 'Blog' });
-    await blogLink.waitFor({ state: 'visible' });
-    await Promise.all([
-      page.waitForURL(/.*blog/),
-      blogLink.click()
-    ]);
+    await navigateViaNav(page, /.*blog/, 'Blog');
     await expect(page.locator('h1')).toContainText('Blog');
   });
 
-  test('should navigate to projects page via menu', async ({ page }) => {
+  test('should navigate to projects page via nav', async ({ page }) => {
     await gotoPage(page);
+    await navigateViaNav(page, /.*projects/, 'Projects');
+  });
+
+  test('should show the Pages menu only on mobile viewports', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await gotoPage(page);
+
+    // Inline nav is hidden on mobile; the dropdown trigger is visible
+    await expect(page.locator('.toolbar-nav')).toBeHidden();
     await openPagesMenu(page);
     await Promise.all([
-      page.waitForURL(/.*projects/),
-      page.getByRole('menuitem', { name: 'Projects' }).click()
+      page.waitForURL(/.*experience/),
+      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
     ]);
   });
 
-  test('should have valid resume link', async ({ page }) => {
+  test('should have valid resume link in nav', async ({ page }) => {
     await gotoPage(page);
-    await openPagesMenu(page);
-    const resumeLink = page.getByRole('link', { name: 'Resume' });
+    const resumeLink = page.locator('.toolbar-nav').getByRole('link', { name: 'Resume' });
     await expect(resumeLink).toHaveAttribute('href', /drive.google.com/);
   });
 
-  test('should have valid contact email link', async ({ page }) => {
+  test('should have valid contact email link in nav', async ({ page }) => {
     await gotoPage(page);
-    await openPagesMenu(page);
-    const emailLink = page.getByRole('link', { name: 'Contact me here!' });
+    const emailLink = page.locator('.toolbar-nav').getByRole('link', { name: 'Contact' });
     await expect(emailLink).toHaveAttribute('href', /mailto:corbishleymichael1@gmail.com/);
   });
 
   test('should have valid social media links', async ({ page }) => {
     await gotoPage(page);
     const linkedIn = page.locator('.toolbar a[href*="linkedin.com"]');
-    const github = page.locator('.github-link a');
+    const github = page.locator('.toolbar a.github-link');
     await expect(linkedIn).toHaveAttribute('href', /linkedin.com/);
     await expect(github).toHaveAttribute('href', /github.com/);
   });
@@ -203,11 +207,7 @@ test.describe('Portfolio E2E Tests', () => {
     ]);
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
 
-    await openPagesMenu(page);
-    await Promise.all([
-      page.waitForURL(/.*experience/),
-      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
-    ]);
+    await navigateViaNav(page, /.*experience/, 'Experience');
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
   });
 
