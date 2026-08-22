@@ -13,6 +13,12 @@ html, body { height: 100%; }
   --text-secondary: #5a6a7a;
   --border-color: rgba(0, 0, 0, 0.1);
   --job-date-bg: rgba(52, 152, 219, 0.12);
+  --chrome-bg: #2c3e50;
+  --chrome-wave-1: rgba(44, 62, 80, 0.7);
+  --chrome-wave-2: rgba(44, 62, 80, 0.5);
+  --chrome-wave-3: rgba(44, 62, 80, 0.3);
+  --ambient-glow-1: rgba(52, 152, 219, 0.08);
+  --ambient-glow-2: rgba(97, 218, 251, 0.05);
 }
 
 body.light-mode {
@@ -20,6 +26,10 @@ body.light-mode {
   font-family: 'Roboto', 'Helvetica Neue', sans-serif; 
   color: var(--text-primary); 
   background-color: var(--bg-color);
+  background-image:
+    radial-gradient(circle at 15% 15%, var(--ambient-glow-1), transparent 32rem),
+    radial-gradient(circle at 85% 70%, var(--ambient-glow-2), transparent 30rem);
+  background-attachment: fixed;
 }
 
 body.dark-mode {
@@ -32,11 +42,21 @@ body.dark-mode {
   --text-secondary: #b8c5d1;
   --border-color: rgba(255, 255, 255, 0.1);
   --job-date-bg: rgba(255, 255, 255, 0.1);
+  --chrome-bg: #111827;
+  --chrome-wave-1: rgba(17, 24, 39, 0.78);
+  --chrome-wave-2: rgba(17, 24, 39, 0.58);
+  --chrome-wave-3: rgba(17, 24, 39, 0.38);
+  --ambient-glow-1: rgba(97, 218, 251, 0.12);
+  --ambient-glow-2: rgba(52, 152, 219, 0.09);
 
   margin: 0; 
   font-family: 'Roboto', 'Helvetica Neue', sans-serif; 
   color: var(--text-primary); 
   background-color: var(--bg-color);
+  background-image:
+    radial-gradient(circle at 15% 15%, var(--ambient-glow-1), transparent 32rem),
+    radial-gradient(circle at 85% 70%, var(--ambient-glow-2), transparent 30rem);
+  background-attachment: fixed;
 }
 
 body:not(.dark-mode-preloading) {

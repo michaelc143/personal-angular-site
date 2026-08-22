@@ -41,10 +41,11 @@ export class ExperiencePageComponent implements OnInit {
       company: 'Esker',
       dateRange: 'Oct. 2025 – Present',
       topics: [
-        'Co-led an internal AI adoption initiative, integrating LLM-powered development tooling across software delivery and consulting workflows.',
-        'Engineered custom LLM agents and skills to accelerate software delivery and automate consulting processes.',
-        'Led Order Management and Custom Inquiries Management implementations for enterprise SAP customers, owning end-to-end development and client delivery.',
-        'Delivered the world\'s first auto-update Source-to-Pay (S2P) project - a groundbreaking automated upgrade solution for Esker\'s S2P platform.'
+        'Drove internal AI adoption by developing Esker-specific skills, agents, prompts, and evaluation workflows that automated software delivery and consulting processes, improving development speed and output accuracy.',
+        'Built a closed-loop prompt-learning and evaluation system that incorporated user corrections to continuously improve extraction accuracy and enable touchless document processing.',
+        'Engineered an automated pipeline that converted credit memos and Excel rebate documents into EDI 849 messages for SAP S/4HANA, streamlining B2B document exchange for enterprise customers.',
+        'Led end-to-end development and delivery of Order Management and Custom Inquiries Management implementations for enterprise customers using SAP ECC and SAP S/4HANA.',
+        'Led the first auto-update Source-to-Pay implementation, delivering an automated upgrade solution for Esker\'s S2P platform.'
       ]
     },
     {
@@ -52,8 +53,9 @@ export class ExperiencePageComponent implements OnInit {
       company: 'Esker',
       dateRange: 'Aug. 2024 – Oct. 2025',
       topics: [
-        'Architected and implemented a custom Esker solution from scratch to process SAP nomination orders, improving data accuracy and streamlining order handling across client workflows.',
-        'Delivered software development and consulting services across Customer Service, Accounts Payable, Claims and Deductions, and custom B2B document processing solutions.'
+        'Architected and built an SAP nomination-order processing solution from scratch, using AI-powered free-text extraction to automate more than 80% of nomination processing and improve data accuracy.',
+        'Designed and implemented a pricing-validation system within the Order Management platform to automate customer order price checks for manufacturing ERP clients.',
+        'Delivered software development and consulting solutions across Customer Service, Accounts Payable, Claims and Deductions, and custom B2B document-processing workflows.'
       ]
     },
     {
@@ -103,6 +105,7 @@ export class ExperiencePageComponent implements OnInit {
         { label: 'Google Cloud Platform', logo: '/assets/logos/gcp-icon.png' },
         { label: 'GitLab CI/CD', logo: '/assets/logos/cicd-logo.png' },
         { label: 'SAP', logo: '/assets/logos/sapLogo.png', isSAP: true },
+        { label: 'Firebase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
       ]
     }
   ];
