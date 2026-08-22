@@ -32,9 +32,15 @@ import { routeAnimation } from './animations';
 export class AppComponent {
   title = 'personal-angular-site';
 
+  // Route transition animations are skipped for users who prefer reduced motion
+  readonly prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   constructor(private contexts: ChildrenOutletContexts) {}
 
   getRouteAnimationData() {
+    if (this.prefersReducedMotion) return undefined;
     return this.contexts.getContext('primary')?.route?.snapshot?.data?.['animation'];
   }
 }

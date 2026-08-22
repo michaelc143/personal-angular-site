@@ -4,4 +4,21 @@
   flex-direction: column;
   align-items: center;
   padding-bottom: 15rem;
+
+  .not-found-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    a[mat-stroked-button] {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+
+      &:hover {
+        background-color: var(--job-date-bg);
+      }
+    }
+  }
 }
