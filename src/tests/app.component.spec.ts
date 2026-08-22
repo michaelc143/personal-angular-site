@@ -62,9 +62,9 @@ describe('AppComponent', () => {
     expect(fixture.debugElement.query(By.css('router-outlet'))).toBeTruthy();
   });
 
-  it('should render the home button', () => {
-    const button = fixture.debugElement.query(By.css('.homeBtn'));
-    expect(button).toBeTruthy();
-    expect(button.attributes['routerLink']).toBe('');
+  it('should render the footer home link', () => {
+    const link = fixture.debugElement.query(By.css('.footer-home'));
+    expect(link).toBeTruthy();
+    expect(link.attributes['routerLink']).toBe('');
   });
 });

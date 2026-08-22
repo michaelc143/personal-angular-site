@@ -128,9 +128,6 @@ body:not(.dark-mode-preloading) {
     scroll-behavior: auto !important;
   }
 
-  /* Freeze the footer waves in place instead of animating them */
-  .parallax > use {
-    animation: none !important;
-    transform: none !important;
-  }
+  /* Freeze the footer waves in place instead of animating them
+     (kept for compatibility; waves were removed in the warm-minimal redesign) */
 }

@@ -157,9 +157,9 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(github).toHaveAttribute('href', /github.com/);
   });
 
-  test('should navigate home via footer button', async ({ page }) => {
+  test('should navigate home via footer link', async ({ page }) => {
     await gotoPage(page, '/projects');
-    await page.locator('.homeBtn').click();
+    await page.locator('.footer-home').click();
     await expect(page).toHaveURL('/');
   });
 
