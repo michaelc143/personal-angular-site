@@ -121,7 +121,10 @@
 .tag {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-quaternary);
+  color: var(--primary-color);
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-sm);
   letter-spacing: 0.02em;
 }
 
