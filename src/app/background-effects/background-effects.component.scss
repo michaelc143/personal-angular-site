@@ -4,14 +4,15 @@
   width: 100%;
   height: 100%;
   z-index: 0;
-  opacity: 0.55;
+  /* Very quiet: texture behind the paper, not a foreground effect */
+  opacity: 0.5;
   pointer-events: none;
   display: block;
 }
 
 @media (max-width: 768px) {
   .neural-canvas {
-    opacity: 0.38;
+    opacity: 0.3;
   }
 }
 
