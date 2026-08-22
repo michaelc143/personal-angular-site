@@ -8,7 +8,14 @@
       [ngClass]="{'dark-mode-card': isDarkMode}"
       class="project-card">
 
-      <img mat-card-image [src]="project.image" [alt]="project.title">
+      <img
+        mat-card-image
+        [src]="project.image"
+        [alt]="project.title"
+        [width]="project.imageWidth"
+        [height]="project.imageHeight"
+        loading="lazy"
+        decoding="async">
 
       <mat-card-header>
         <mat-card-title>{{ project.title }}</mat-card-title>

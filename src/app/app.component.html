@@ -1,47 +1,56 @@
 <!-- Toolbar -->
 <div class="toolbar" role="banner">
-  <img width="40" alt="Michael Corbishley Logo" src="https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/logo.png" />
+  <img width="40" alt="Michael Corbishley Logo" src="assets/logos/logo.png" />
   <a routerLink="" class="toolbar-name" matRipple [matRippleCentered]="true">
     <span class="my-name">Michael Corbishley</span>
   </a>
+  <div class="spacer"></div>
+
+  <nav class="toolbar-nav" aria-label="Primary navigation">
+    <a routerLink="/experience" routerLinkActive="active-link">Experience</a>
+    <a routerLink="/projects" routerLinkActive="active-link">Projects</a>
+    <a routerLink="/blog" routerLinkActive="active-link">Blog</a>
+    <a target="_blank" rel="noopener"
+       href="https://drive.google.com/file/d/1hiHL-XuJb-qIKLn7JVXtsrxwYjFtcqLz/view?usp=sharing">Resume</a>
+    <a href="mailto:corbishleymichael1@gmail.com">Contact</a>
+  </nav>
+
   <app-app-dark-mode-toggle></app-app-dark-mode-toggle>
-    <div class="spacer"></div>
-    <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" matRipple [matRippleCentered]="true" matTooltip="Link to my Linkedin!">
-      <img class="linkedin-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg">
+
+  <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" matRipple [matRippleCentered]="true" matTooltip="Link to my Linkedin!">
+    <img class="linkedin-logo" alt="LinkedIn" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg">
+  </a>
+  <a class="github-link" target="_blank" rel="noopener" aria-label="GitHub Profile" href="https://github.com/michaelc143" matRipple [matRippleCentered]="true" matTooltip="Link to my Github!">
+    <img width="35" alt="Octicons-mark-github" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+  </a>
+  <button mat-button [matMenuTriggerFor]="menu" class="menu-btn" aria-label="Open pages menu">Pages</button>
+  <mat-menu #menu="matMenu">
+    <a aria-label="experience" routerLink="experience" matRipple [matRippleCentered]="true">
+      <span mat-menu-item class="exp-and-skills">Experience &amp; Skills
+        <mat-icon>work</mat-icon>
+      </span>
     </a>
-    <div class="github-link">
-      <a target="_blank" href="https://github.com/michaelc143" matRipple [matRippleCentered]="true" matTooltip="Link to my Github!">
-        <img width="35" alt="Octicons-mark-github" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
-      </a>    
-    </div>
-    <button mat-button [matMenuTriggerFor]="menu" class="menu-btn">Pages</button>
-    <mat-menu #menu="matMenu">
-      <a aria-label="experience" class="experience-div" routerLink="experience" matRipple [matRippleCentered]="true" matTooltip="My experience in software!">
-        <span mat-menu-item class="exp-and-skills">Experience & Skills
-          <mat-icon>work</mat-icon>
-        </span>
-      </a>
-      <a aria-label="projects" class="skills-div" routerLink="projects" matRipple [matRippleCentered]="true" matTooltip="Some of my previous projects!">
-        <span mat-menu-item class="projects-link">Projects
-          <mat-icon>gesture</mat-icon>
-        </span>
-      </a>
-      <a aria-label="blog" class="blog-div" routerLink="blog" matRipple [matRippleCentered]="true" matTooltip="My thoughts and articles!">
-        <span mat-menu-item class="blog-link">Blog
-          <mat-icon>article</mat-icon>
-        </span>
-      </a>
-      <a aria-label="resume" target="_blank" href="https://drive.google.com/file/d/1hiHL-XuJb-qIKLn7JVXtsrxwYjFtcqLz/view?usp=sharing" matRipple [matRippleCentered]="true" matTooltip="My resume!">
-        <span mat-menu-item class="contact-link">Resume
+    <a aria-label="projects" routerLink="projects" matRipple [matRippleCentered]="true">
+      <span mat-menu-item class="projects-link">Projects
+        <mat-icon>gesture</mat-icon>
+      </span>
+    </a>
+    <a aria-label="blog" routerLink="blog" matRipple [matRippleCentered]="true">
+      <span mat-menu-item class="blog-link">Blog
+        <mat-icon>article</mat-icon>
+      </span>
+    </a>
+    <a aria-label="resume" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1hiHL-XuJb-qIKLn7JVXtsrxwYjFtcqLz/view?usp=sharing" matRipple [matRippleCentered]="true">
+      <span mat-menu-item class="contact-link">Resume
         <mat-icon>business</mat-icon>
-        </span>
-      </a>
-      <a href="mailto:corbishleymichael1@gmail.com" matRipple [matRippleCentered]="true" matTooltip="Click here to email me!">
-        <span mat-menu-item class="contact-link">Contact me here!
+      </span>
+    </a>
+    <a aria-label="email" href="mailto:corbishleymichael1@gmail.com" matRipple [matRippleCentered]="true">
+      <span mat-menu-item class="contact-link">Contact me here!
         <mat-icon>email</mat-icon>
-        </span>
-      </a>
-    </mat-menu>
+      </span>
+    </a>
+  </mat-menu>
 </div>
 <main class="page-shell">
   <app-background-effects></app-background-effects>

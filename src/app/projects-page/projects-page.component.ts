@@ -47,7 +47,9 @@ export class ProjectsPageComponent implements OnInit {
     {
       title: 'Enterprise-Scale Architecture Kit',
       description: 'Production-ready full-stack starter architecture built with React, TypeScript, Flask, and Tailwind CSS, focused on modular design, scalable application structure, and clean frontend-backend separation.',
-      image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/appTemplate.png',
+      image: 'assets/images/projects/appTemplate.png',
+      imageWidth: 1200,
+      imageHeight: 774,
       tags: ['React', 'TypeScript', 'Flask', 'Tailwind'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/AppTemplate' }
@@ -56,7 +58,9 @@ export class ProjectsPageComponent implements OnInit {
     {
       title: 'Realtime Multiplayer Euchre Engine',
       description: 'Realtime multiplayer card game engine featuring authoritative game-state management, server-side move validation, and WebSocket-based gameplay synchronization using Java Spring Boot.',
-      image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/euchre.png',
+      image: 'assets/images/projects/euchre.png',
+      imageWidth: 1200,
+      imageHeight: 686,
       tags: ['Java', 'Spring Boot', 'WebSockets'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/Card-engine' }
@@ -65,7 +69,9 @@ export class ProjectsPageComponent implements OnInit {
     {
       title: 'Automated Data Extraction Pipeline',
       description: 'A specialized Python package published to PyPI for high-throughput NBA data scraping. Optimized for reliability and ease of integration into larger data science workflows.',
-      image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/bballPackage.png',
+      image: 'assets/images/projects/bballPackage.png',
+      imageWidth: 1200,
+      imageHeight: 598,
       tags: ['Python', 'ETL', 'PyPI'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/BballRefWebScraper' },
@@ -75,7 +81,9 @@ export class ProjectsPageComponent implements OnInit {
     {
       title: 'Full-Stack ERP Human Capital API',
       description: 'A comprehensive payroll and employee management system with a robust Spring Boot REST API. Focuses on secure data handling and seamless frontend-to-backend orchestration.',
-      image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/emp-api.png',
+      image: 'assets/images/projects/emp-api.png',
+      imageWidth: 1200,
+      imageHeight: 591,
       tags: ['Angular', 'Spring Boot', 'REST API'],
       links: [
         { label: 'Frontend on GitHub', url: 'https://github.com/michaelc143/EmployeePayrollFrontend' },
@@ -85,7 +93,9 @@ export class ProjectsPageComponent implements OnInit {
     {
       title: 'AI Road Condition Classifier',
       description: 'A machine learning model trained for binary image classification of road surfaces. Demonstrates experience in data curation, model training, and integrating AI into functional pipelines.',
-      image: 'https://raw.githubusercontent.com/michaelc143/personal-angular-site/main/src/app/projects-page/roadMachineLearning.png',
+      image: 'assets/images/projects/roadMachineLearning.png',
+      imageWidth: 1200,
+      imageHeight: 763,
       tags: ['Python', 'Scikit-Learn', 'ML'],
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/roads-machine-learning' }

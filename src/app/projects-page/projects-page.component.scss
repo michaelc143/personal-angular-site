@@ -55,6 +55,13 @@
     object-fit: cover;
     margin: 0;
     border-bottom: 1px solid var(--border-color);
+    transition: transform 0.35s ease;
+
+    @media (prefers-reduced-motion: no-preference) {
+      .project-card:hover & {
+        transform: scale(1.04);
+      }
+    }
   }
 
   .mat-mdc-card-header {

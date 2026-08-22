@@ -197,6 +197,64 @@ footer {
   flex-shrink: 0;
 }
 
+/* --- Primary inline navigation (desktop) --- */
+.toolbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: 2px;
+    }
+  }
+
+  .active-link {
+    color: white;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.18);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: currentColor;
+    }
+  }
+}
+
+/* On small screens hide the inline links; the Pages menu remains the fallback */
+@media (max-width: 1024px) {
+  .toolbar-nav {
+    display: none;
+  }
+}
+
+/* Hide the dropdown trigger on wide screens where inline links are shown */
+@media (min-width: 1025px) {
+  .menu-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 769px) {
   .toolbar {
     padding: 0 8px;
