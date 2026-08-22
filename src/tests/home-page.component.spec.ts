@@ -6,7 +6,6 @@ import { DarkModeService } from 'src/app/services/dark-mode.service';
 import { of } from 'rxjs';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
-import { Firestore } from '@angular/fire/firestore';
 import { ViewCounterService } from 'src/app/services/view-counter.service';
 
 const darkModeServiceMock = { darkMode$: of(false) };

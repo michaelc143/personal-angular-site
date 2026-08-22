@@ -27,23 +27,23 @@ export class HomePageComponent implements OnInit {
   para2: string = "With a systems-focused foundation from UW–Madison, I build high-integrity applications that transform manual business processes into automated, data-driven successes. I thrive at the intersection of technical execution and high-level consultative delivery.";
 
   techStacks: { alt: string; src: string }[] = [
-    { alt: 'Angular', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-plain.svg' },
-    { alt: 'React', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-    { alt: 'JavaScript', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg' },
-    { alt: 'TypeScript', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg' },
-    { alt: 'HTML', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg' },
-    { alt: 'CSS', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg' },
-    { alt: 'C', src: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/c/c-original.svg' },
-    { alt: 'Python', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-plain.svg' },
-    { alt: 'Java', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-    { alt: 'Spring', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-    { alt: 'MySQL', src: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/mysql/mysql-original.svg' },
-    { alt: 'PostgreSQL', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-    { alt: 'Node.js', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-    { alt: 'Git', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-    { alt: 'Docker', src: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/docker/docker-plain.svg' },
-    { alt: 'GCP', src: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/googlecloud/googlecloud-original.svg' },
-    { alt: 'Firebase', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' }
+    { alt: 'Angular', src: 'assets/logos/tech-icons/angular-icon.svg' },
+    { alt: 'React', src: 'assets/logos/tech-icons/react-icon.svg' },
+    { alt: 'JavaScript', src: 'assets/logos/tech-icons/javascript-icon.svg' },
+    { alt: 'TypeScript', src: 'assets/logos/tech-icons/typescript-icon.svg' },
+    { alt: 'HTML', src: 'assets/logos/tech-icons/html5-icon.svg' },
+    { alt: 'CSS', src: 'assets/logos/tech-icons/css3-icon.svg' },
+    { alt: 'C', src: 'assets/logos/tech-icons/c-icon.svg' },
+    { alt: 'Python', src: 'assets/logos/tech-icons/python-icon.svg' },
+    { alt: 'Java', src: 'assets/logos/tech-icons/java-icon.svg' },
+    { alt: 'Spring', src: 'assets/logos/tech-icons/spring-icon.svg' },
+    { alt: 'MySQL', src: 'assets/logos/tech-icons/mysql-icon.svg' },
+    { alt: 'PostgreSQL', src: 'assets/logos/tech-icons/postgresql-icon.svg' },
+    { alt: 'Node.js', src: 'assets/logos/tech-icons/nodejs-icon.svg' },
+    { alt: 'Git', src: 'assets/logos/tech-icons/git-icon.svg' },
+    { alt: 'Docker', src: 'assets/logos/tech-icons/docker-icon.svg' },
+    { alt: 'GCP', src: 'assets/logos/tech-icons/gcp-icon.svg' },
+    { alt: 'Firebase', src: 'assets/logos/tech-icons/firebase-icon.svg' }
   ];
 
   constructor(
