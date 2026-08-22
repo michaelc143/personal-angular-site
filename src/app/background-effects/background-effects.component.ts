@@ -70,8 +70,8 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   private refreshTheme() {
     const dark = document.body.classList.contains('dark-mode');
     this.theme = dark
-      ? { line: '#f0eee6', node: '#e08a6c', nodeAlpha: 0.16, lineAlpha: 0.06 }
-      : { line: '#3d3d3a', node: '#c6613f', nodeAlpha: 0.22, lineAlpha: 0.07 };
+      ? { line: '#f0eee6', node: '#7fb069', nodeAlpha: 0.16, lineAlpha: 0.06 }
+      : { line: '#3d3d3a', node: '#4a8c3e', nodeAlpha: 0.22, lineAlpha: 0.07 };
   }
 
   private createNodes() {

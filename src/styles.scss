@@ -18,14 +18,14 @@ html, body { height: 100%; }
 /*
  * Design tokens — warm-minimal system
  * Light: ivory paper. Dark: warm near-black.
- * One clay accent, reserved for interactive elements and highlights.
+ * One sage accent, reserved for interactive elements and highlights.
  * Text hierarchy is 4 steps; borders are alpha-based so they survive both themes.
  */
 :root {
   /* Accent — used sparingly: links, focus rings, active nav, key highlights */
-  --primary-color: #c6613f;          /* clay-deep: AA-safe on ivory for text */
-  --primary-color-rgb: 198, 97, 63;
-  --accent-color: #d97757;           /* clay: fills, hovers, decorative accents */
+  --primary-color: #3a6b2e;          /* forest green: AA-safe on ivory for text */
+  --primary-color-rgb: 58, 107, 46;
+  --accent-color: #4a8c3e;           /* sage: fills, hovers, decorative accents */
 
   /* Surfaces */
   --bg-color: #faf9f5;               /* ivory paper */
@@ -41,7 +41,7 @@ html, body { height: 100%; }
   --border-color: rgba(20, 20, 19, 0.12);
 
   /* Legacy aliases kept until every consumer migrates */
-  --job-date-bg: rgba(198, 97, 63, 0.09);
+  --job-date-bg: rgba(58, 107, 46, 0.09);
 
   /* Chrome (toolbar/footer) */
   --chrome-bg: #141413;
@@ -57,9 +57,9 @@ html, body { height: 100%; }
 }
 
 body.dark-mode {
-  --primary-color: #e08a6c;          /* clay brightened for dark surfaces */
-  --primary-color-rgb: 224, 138, 108;
-  --accent-color: #d97757;
+  --primary-color: #7fb069;          /* brightened sage for dark surfaces */
+  --primary-color-rgb: 127, 176, 105;
+  --accent-color: #8fc37d;
 
   --bg-color: #141413;               /* warm near-black */
   --card-bg: #232220;
@@ -71,7 +71,7 @@ body.dark-mode {
   --text-quaternary: #87867f;
 
   --border-color: rgba(250, 249, 245, 0.14);
-  --job-date-bg: rgba(224, 138, 108, 0.12);
+  --job-date-bg: rgba(127, 176, 105, 0.12);
 
   --chrome-bg: #0f0f0e;
   --chrome-text: #faf9f5;
