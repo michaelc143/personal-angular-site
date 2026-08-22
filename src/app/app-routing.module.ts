@@ -2,29 +2,35 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { 
-    path: '', 
-    loadComponent: () => import('./home-page/home-page.component').then(m => m.HomePageComponent) 
+  {
+    path: '',
+    title: 'Michael Corbishley | Software Engineer',
+    loadComponent: () => import('./home-page/home-page.component').then(m => m.HomePageComponent)
   },
-  { 
-    path: 'experience', 
-    loadComponent: () => import('./experience-page/experience-page.component').then(m => m.ExperiencePageComponent) 
+  {
+    path: 'experience',
+    title: 'Experience & Skills | Michael Corbishley',
+    loadComponent: () => import('./experience-page/experience-page.component').then(m => m.ExperiencePageComponent)
   },
-  { 
-    path: 'projects', 
-    loadComponent: () => import('./projects-page/projects-page.component').then(m => m.ProjectsPageComponent) 
+  {
+    path: 'projects',
+    title: 'Projects | Michael Corbishley',
+    loadComponent: () => import('./projects-page/projects-page.component').then(m => m.ProjectsPageComponent)
   },
-  { 
-    path: 'blog', 
-    loadComponent: () => import('./blog-page/blog-page.component').then(m => m.BlogPageComponent) 
+  {
+    path: 'blog',
+    title: 'Blog | Michael Corbishley',
+    loadComponent: () => import('./blog-page/blog-page.component').then(m => m.BlogPageComponent)
   },
-  { 
-    path: 'blog/:id', 
-    loadComponent: () => import('./blog-post/blog-post.component').then(m => m.BlogPostComponent) 
+  {
+    path: 'blog/:id',
+    title: 'Blog | Michael Corbishley',
+    loadComponent: () => import('./blog-post/blog-post.component').then(m => m.BlogPostComponent)
   },
-  { 
-    path: '**', 
-    loadComponent: () => import('./not-found/not-found.component').then(m => m.NotFoundComponent) 
+  {
+    path: '**',
+    title: 'Page Not Found | Michael Corbishley',
+    loadComponent: () => import('./not-found/not-found.component').then(m => m.NotFoundComponent)
   },
 ];
 

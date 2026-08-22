@@ -40,9 +40,7 @@
       <ng-container *ngIf="viewCount$ | async as viewCount; else loading">
         {{ viewCount.count }} views
       </ng-container>
-      <ng-template #loading>
-        Loading... views
-      </ng-template>
+      <ng-template #loading></ng-template>
     </div>
   </mat-card-footer>
 </mat-card>
