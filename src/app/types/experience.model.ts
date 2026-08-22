@@ -15,5 +15,5 @@ export type Education = {
 
 export type SkillGroup = {
   title: string;
-  items: { label: string; logo?: string; isSAP?: boolean }[];
+  items: { label: string; logo?: string }[];
 };

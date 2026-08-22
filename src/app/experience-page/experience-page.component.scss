@@ -120,23 +120,19 @@
 }
 
 mat-chip {
-  background-color: var(--primary-color) !important;
-  color: #fff !important;
+  background-color: var(--job-date-bg) !important;
+  color: var(--primary-color) !important;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.85rem;
 
-  &:has(img.logo-wide) {
-    padding-left: 0.75rem !important;
-  }
-
+  /* Uniform logo box: every icon fits without per-item special cases */
   img {
+    height: 20px !important;
+    width: 20px !important;
+    max-width: none !important;
     object-fit: contain !important;
-
-    &.logo-wide {
-      max-width: 60px;
-      width: 60px !important;
-    }
   }
 }
 

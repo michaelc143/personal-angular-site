@@ -89,23 +89,25 @@ export class ExperiencePageComponent implements OnInit {
         { label: 'React Native', logo: '/assets/logos/react-icon.png' },
         { label: 'Spring Boot', logo: '/assets/logos/spring-logo.png' },
         { label: 'Flask', logo: '/assets/logos/flask.png' },
+        { label: 'Node.js', logo: '/assets/logos/nodejs-icon.svg' },
       ]
     },
     {
       title: 'Databases',
       items: [
-        { label: 'MySQL', logo: 'https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/mysql/mysql-original.svg' },
+        { label: 'MySQL', logo: '/assets/logos/mysql-icon.svg' },
+        { label: 'PostgreSQL', logo: '/assets/logos/postgresql-icon.svg' },
       ]
     },
     {
       title: 'Tools & Platforms',
       items: [
-        { label: 'Git', logo: '/assets/logos/git logo.png' },
+        { label: 'Git', logo: '/assets/logos/git-logo.png' },
         { label: 'Docker', logo: '/assets/logos/docker-logo.svg' },
         { label: 'Google Cloud Platform', logo: '/assets/logos/gcp-icon.png' },
         { label: 'GitLab CI/CD', logo: '/assets/logos/cicd-logo.png' },
-        { label: 'SAP', logo: '/assets/logos/sapLogo.png', isSAP: true },
-        { label: 'Firebase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
+        { label: 'SAP', logo: '/assets/logos/sapLogo.png' },
+        { label: 'Firebase', logo: '/assets/logos/firebase-icon.svg' },
       ]
     }
   ];
