@@ -184,4 +184,82 @@ describe('ExperiencePageComponent', () => {
     const div = fixture.debugElement.query(By.css('.experience-page-div'));
     expect((div.nativeElement as HTMLElement).classList.contains('dark-mode')).toBeTrue();
   });
+
+  // --- Color contrast regression tests (guards against white-on-light MDC theme leak) ---
+
+  function parseRgb(color: string): [number, number, number] {
+    const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!match) {
+      throw new Error(`Unable to parse RGB color: ${color}`);
+    }
+    return [Number(match[1]), Number(match[2]), Number(match[3])];
+  }
+
+  function relativeLuminance([r, g, b]: [number, number, number]): number {
+    const toLinear = (channel: number) => {
+      const normalized = channel / 255;
+      return normalized <= 0.03928
+        ? normalized / 12.92
+        : Math.pow((normalized + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  }
+
+  function contrastRatio(fg: string, bg: string): number {
+    const l1 = relativeLuminance(parseRgb(fg));
+    const l2 = relativeLuminance(parseRgb(bg));
+    const lighter = Math.max(l1, l2);
+    const darker = Math.min(l1, l2);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  it('should render skill chip labels with WCAG AA contrast (>= 4.5:1) in light mode', () => {
+    document.body.classList.remove('dark-mode');
+    document.body.classList.add('light-mode');
+    component.isDarkMode = false;
+    fixture.detectChanges();
+
+    const chips = fixture.debugElement.queryAll(By.css('mat-chip'));
+    expect(chips.length).toBeGreaterThan(0);
+
+    chips.forEach(chipDe => {
+      const chipEl = chipDe.nativeElement as HTMLElement;
+      const labelEl = chipEl.querySelector('.mdc-evolution-chip__text-label') as HTMLElement;
+      expect(labelEl).toBeTruthy();
+      expect(labelEl.textContent?.trim().length).toBeGreaterThan(0);
+
+      const fg = getComputedStyle(labelEl).color;
+      const bg = getComputedStyle(chipEl).backgroundColor;
+      const ratio = contrastRatio(fg, bg);
+      expect(ratio)
+        .withContext(`Chip "${labelEl.textContent?.trim()}" contrast too low in light mode: fg=${fg}, bg=${bg}`)
+        .toBeGreaterThanOrEqual(4.5);
+    });
+  });
+
+  it('should render skill chip labels with WCAG AA contrast (>= 4.5:1) in dark mode', () => {
+    document.body.classList.remove('light-mode');
+    document.body.classList.add('dark-mode');
+    component.isDarkMode = true;
+    fixture.detectChanges();
+
+    const chips = fixture.debugElement.queryAll(By.css('mat-chip'));
+    expect(chips.length).toBeGreaterThan(0);
+
+    chips.forEach(chipDe => {
+      const chipEl = chipDe.nativeElement as HTMLElement;
+      const labelEl = chipEl.querySelector('.mdc-evolution-chip__text-label') as HTMLElement;
+      expect(labelEl).toBeTruthy();
+
+      const fg = getComputedStyle(labelEl).color;
+      const bg = getComputedStyle(chipEl).backgroundColor;
+      const ratio = contrastRatio(fg, bg);
+      expect(ratio)
+        .withContext(`Chip "${labelEl.textContent?.trim()}" contrast too low in dark mode: fg=${fg}, bg=${bg}`)
+        .toBeGreaterThanOrEqual(4.5);
+    });
+
+    // Clean up body classes so subsequent specs see a neutral state
+    document.body.classList.remove('dark-mode');
+  });
 });

@@ -1,23 +1,81 @@
 .not-found {
   display: flex;
-  margin-top: 6rem;
   flex-direction: column;
   align-items: center;
-  padding-bottom: clamp(4rem, 12dvh, 10rem);
+  text-align: center;
+  max-width: var(--measure-narrow);
+  margin: clamp(4rem, 12dvh, 7rem) auto 0;
+  padding: 0 var(--space-6) clamp(4rem, 12dvh, 8rem);
 
+  @media (max-width: 600px) {
+    padding: 0 var(--space-4) var(--space-12);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 500;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 var(--space-3);
+    color: var(--on-surface);
+  }
+
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--on-surface-secondary);
+    margin: 0;
+    max-width: 44ch;
+  }
+
+  /* One clear primary action + one quiet secondary action */
   .not-found-actions {
     display: flex;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
     flex-wrap: wrap;
     justify-content: center;
 
     a[mat-stroked-button] {
-      color: var(--primary-color);
-      border-color: var(--primary-color);
+      min-height: var(--touch-target);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      border: var(--border-width) solid var(--outline);
+      color: var(--on-surface-secondary);
+      transition: background-color var(--duration-fast) var(--ease-standard),
+                  border-color var(--duration-fast) var(--ease-standard),
+                  color var(--duration-fast) var(--ease-standard),
+                  transform var(--duration-fast) var(--ease-standard);
 
       &:hover {
-        background-color: var(--job-date-bg);
+        color: var(--primary);
+        border-color: var(--primary);
+        background-color: var(--primary-container);
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &:focus-visible {
+        outline: var(--border-width-strong) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+      }
+
+      &:first-child {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+
+        &:hover {
+          background-color: var(--primary-hover);
+          border-color: var(--primary-hover);
+          color: var(--on-primary);
+        }
       }
     }
   }

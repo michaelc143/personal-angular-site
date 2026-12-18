@@ -274,4 +274,89 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(ctaLinks).toHaveCSS('justify-content', 'normal');
   });
 
+  test('should maintain WCAG AA contrast on skill chips in light and dark modes', async ({ page }) => {
+    const checkChipContrast = async (mode: 'light' | 'dark') => {
+      const results = await page.evaluate(() => {
+        const parseRgb = (color: string): [number, number, number] => {
+          const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+        };
+        const luminance = ([r, g, b]: [number, number, number]) => {
+          const lin = (c: number) => {
+            const n = c / 255;
+            return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+          };
+          return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        };
+        const ratio = (fg: string, bg: string) => {
+          const l1 = luminance(parseRgb(fg));
+          const l2 = luminance(parseRgb(bg));
+          return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        };
+
+        return Array.from(document.querySelectorAll('mat-chip')).map(chip => {
+          const label = chip.querySelector('.mdc-evolution-chip__text-label') as HTMLElement | null;
+          const text = label?.textContent?.trim() ?? '';
+          const fg = label ? getComputedStyle(label).color : '';
+          const bg = getComputedStyle(chip).backgroundColor;
+          return { text, fg, bg, contrast: ratio(fg, bg) };
+        });
+      });
+
+      expect(results.length).toBeGreaterThan(0);
+      for (const chip of results) {
+        expect(
+          chip.contrast,
+          `[${mode}] Skill chip "${chip.text}" failed WCAG AA contrast (fg=${chip.fg}, bg=${chip.bg})`
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    };
+
+    await gotoPage(page, '/experience');
+    // Default theme is dark mode
+    await expect(page.locator('body')).toHaveClass(/dark-mode/);
+    await checkChipContrast('dark');
+
+    // Toggle to light mode — guards against dark Material prebuilt theme white-on-light leak
+    await page.locator('app-app-dark-mode-toggle button').click();
+    await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    await page.waitForTimeout(300);
+    await checkChipContrast('light');
+  });
+
+  test('should render readable Pages menu items in light mode on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await gotoPage(page);
+
+    // Switch to light mode
+    await page.locator('app-app-dark-mode-toggle button').click();
+    await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+    await openPagesMenu(page);
+
+    const menuItem = page.getByRole('menuitem', { name: 'Experience & Skills' });
+    await expect(menuItem).toBeVisible();
+
+    const contrast = await page.evaluate(() => {
+      const parseRgb = (color: string): [number, number, number] => {
+        const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+      };
+      const luminance = ([r, g, b]: [number, number, number]) => {
+        const lin = (c: number) => {
+          const n = c / 255;
+          return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      };
+      const panel = document.querySelector('.mat-mdc-menu-panel') as HTMLElement | null;
+      const item = document.querySelector('.mat-mdc-menu-item') as HTMLElement | null;
+      if (!panel || !item) return 0;
+      const l1 = luminance(parseRgb(getComputedStyle(item).color));
+      const l2 = luminance(parseRgb(getComputedStyle(panel).backgroundColor));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    });
+
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+  });
+
 });

@@ -1,6 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles & W3C-style Design Token System */
 
-html, body { height: 100%; }
+html, body {
+  height: 100%;
+}
+
+html {
+  /* Prevent sticky toolbar (64px) from obstructing anchored or focused targets */
+  scroll-padding-top: calc(var(--toolbar-height) + var(--space-4));
+  scroll-behavior: smooth;
+}
 
 /* Visually hidden but available to screen readers */
 .sr-only {
@@ -16,109 +24,269 @@ html, body { height: 100%; }
 }
 
 /*
- * Design tokens — warm-minimal system
- * Light: ivory paper. Dark: warm near-black.
- * One sage accent, reserved for interactive elements and highlights.
- * Text hierarchy is 4 steps; borders are alpha-based so they survive both themes.
+ * ============================================================================
+ * Design Tokens (W3C DTCG-inspired primitive → semantic role architecture)
+ * Light: warm ivory paper. Dark: warm near-black charcoal.
+ * Single sage/forest accent reserved for interactive elements and highlights.
+ * ============================================================================
  */
 :root {
-  /* Accent — used sparingly: links, focus rings, active nav, key highlights */
-  --primary-color: #3a6b2e;          /* forest green: AA-safe on ivory for text */
-  --primary-color-rgb: 58, 107, 46;
-  --accent-color: #4a8c3e;           /* sage: fills, hovers, decorative accents */
+  /* --- Primitive Tokens: Spacing (4px base rhythm) --- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
 
-  /* Surfaces */
-  --bg-color: #faf9f5;               /* ivory paper */
-  --card-bg: #ffffff;
-  --card-bg-rgb: 255, 255, 255;
+  /* --- Primitive Tokens: Typescale --- */
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Ink — 4-step hierarchy */
-  --text-primary: #1f1e1d;
-  --text-secondary: #3d3d3a;
-  --text-tertiary: #6b6a66;
-  --text-quaternary: #87867f;
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: clamp(1.75rem, 3.5vw, 2.25rem);
+  --text-display: clamp(2rem, 4.5vw, 2.65rem);
 
-  --border-color: rgba(20, 20, 19, 0.12);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.7;
 
-  /* Legacy aliases kept until every consumer migrates */
-  --job-date-bg: rgba(58, 107, 46, 0.09);
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
 
-  /* Chrome (toolbar/footer) */
-  --chrome-bg: #141413;
-  --chrome-text: #faf9f5;
-
-  /* Radii scale */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* --- Primitive Tokens: Radii --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: 16px;
+  --radius-pill: 9999px;
 
-  /* Signature soft shadow (Anthropic-style layered, barely-there) */
-  --shadow-card: 0 2px 2px rgba(0, 0, 0, 0.02), 0 4px 4px rgba(0, 0, 0, 0.02), 0 16px 24px rgba(0, 0, 0, 0.04);
+  /* --- Primitive Tokens: Borders --- */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* --- Primitive Tokens: Layout --- */
+  --toolbar-height: 64px;
+  --measure-narrow: 48rem;   /* 768px — reading & resume */
+  --measure-wide: 72rem;     /* 1152px — grids & shell */
+  --touch-target: 44px;
+
+  /* --- Primitive Tokens: Motion --- */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 350ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Semantic Role Tokens (Light Context) --- */
+  --surface: #faf9f5;                   /* ivory paper canvas */
+  --surface-elevated: #ffffff;          /* cards, popovers */
+  --surface-elevated-rgb: 255, 255, 255;
+  --surface-subtle: #f2f0ea;            /* muted tracks, skeletons, hover wash */
+  --surface-inverse: #141413;           /* dark chrome (footer) */
+
+  --on-surface: #1d1c1b;                /* primary ink (high contrast) */
+  --on-surface-secondary: #43423e;      /* body/supporting ink */
+  --on-surface-muted: #65635e;          /* metadata (AA-safe on ivory & white) */
+  --on-surface-subtle: #787670;         /* tertiary hints (AA-safe for large/mono) */
+  --on-surface-inverse: #faf9f5;
+
+  --primary: #2f5e24;                   /* forest green: >= 6.8:1 on ivory/white */
+  --primary-rgb: 47, 94, 36;
+  --primary-hover: #254b1c;
+  --primary-container: rgba(47, 94, 36, 0.08);
+  --primary-container-strong: rgba(47, 94, 36, 0.14);
+  --on-primary: #ffffff;
+
+  --outline: rgba(20, 20, 19, 0.16);    /* interactive borders, inputs */
+  --border: rgba(20, 20, 19, 0.09);     /* hairline dividers */
+  --border-strong: rgba(20, 20, 19, 0.22);
+
+  /* Status tokens */
+  --error: #a82c2c;
+  --error-container: rgba(168, 44, 44, 0.08);
+
+  /* Elevation */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04), 0 4px 12px rgba(20, 20, 19, 0.03);
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 8px 24px rgba(20, 20, 19, 0.04);
+  --shadow-hover: 0 2px 6px rgba(20, 20, 19, 0.05), 0 12px 28px rgba(20, 20, 19, 0.07);
+
+  /* Focus ring */
+  --focus-ring-color: var(--primary);
+  --focus-ring-offset: 2px;
+
+  /* Angular Material MDC overrides (overrides dark purple-green.css prebuilt theme) */
+  --mdc-chip-label-text-color: var(--on-surface);
+  --mat-chip-label-text-color: var(--on-surface);
+  --mdc-chip-elevated-container-color: var(--surface-elevated);
+  --mat-chip-elevated-container-color: var(--surface-elevated);
+  --mdc-chip-outline-color: var(--border);
+  --mat-chip-outline-color: var(--border);
+  --mat-chip-container-shape-radius: var(--radius-md);
+  --mat-chip-label-text-font: var(--font-sans);
+  --mat-chip-label-text-size: var(--text-sm);
+  --mat-chip-label-text-weight: 500;
+  --mat-menu-container-color: var(--surface-elevated);
+  --mat-menu-item-label-text-color: var(--on-surface);
+  --mat-menu-item-icon-color: var(--on-surface-secondary);
+  --mdc-outlined-button-label-text-color: var(--on-surface-secondary);
+  --mdc-outlined-button-outline-color: var(--outline);
+  --mat-text-button-label-text-color: var(--on-surface);
+  --mat-icon-button-icon-color: var(--on-surface-secondary);
+
+  /* Legacy aliases mapped to semantic roles for compatibility */
+  --primary-color: var(--primary);
+  --primary-color-rgb: var(--primary-rgb);
+  --accent-color: #3d7530;
+  --bg-color: var(--surface);
+  --card-bg: var(--surface-elevated);
+  --card-bg-rgb: var(--surface-elevated-rgb);
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-secondary);
+  --text-tertiary: var(--on-surface-muted);
+  --text-quaternary: var(--on-surface-subtle);
+  --border-color: var(--border);
+  --job-date-bg: var(--primary-container);
+  --chrome-bg: var(--surface-inverse);
+  --chrome-text: var(--on-surface-inverse);
 }
 
+/* --- Semantic Role Tokens (Dark Context) --- */
 body.dark-mode {
-  --primary-color: #7fb069;          /* brightened sage for dark surfaces */
-  --primary-color-rgb: 127, 176, 105;
-  --accent-color: #8fc37d;
+  --surface: #141413;
+  --surface-elevated: #1e1d1b;
+  --surface-elevated-rgb: 30, 29, 27;
+  --surface-subtle: #282724;
+  --surface-inverse: #0e0e0d;
 
-  --bg-color: #141413;               /* warm near-black */
-  --card-bg: #232220;
-  --card-bg-rgb: 35, 34, 32;
+  --on-surface: #f2f0e8;
+  --on-surface-secondary: #c9c6be;
+  --on-surface-muted: #a29e95;
+  --on-surface-subtle: #8b877e;
+  --on-surface-inverse: #f2f0e8;
 
-  --text-primary: #f0eee6;           /* ivory ink */
-  --text-secondary: #c9c7c1;
-  --text-tertiary: #a8a49b;
-  --text-quaternary: #87867f;
+  --primary: #8cc476;                   /* sage: >= 8.2:1 on #141413 */
+  --primary-rgb: 140, 196, 118;
+  --primary-hover: #a2d48f;
+  --primary-container: rgba(140, 196, 118, 0.12);
+  --primary-container-strong: rgba(140, 196, 118, 0.2);
+  --on-primary: #141f11;                /* dark ink on sage: >= 7.8:1 (fixes WCAG AA fail) */
 
-  --border-color: rgba(250, 249, 245, 0.14);
-  --job-date-bg: rgba(127, 176, 105, 0.12);
+  --outline: rgba(242, 240, 232, 0.2);
+  --border: rgba(242, 240, 232, 0.11);
+  --border-strong: rgba(242, 240, 232, 0.28);
 
-  --chrome-bg: #0f0f0e;
-  --chrome-text: #faf9f5;
+  --error: #f08a8a;
+  --error-container: rgba(240, 138, 138, 0.12);
 
-  --shadow-card: 0 2px 2px rgba(0, 0, 0, 0.2), 0 4px 4px rgba(0, 0, 0, 0.18), 0 16px 24px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.32), 0 14px 32px rgba(0, 0, 0, 0.36);
+
+  --accent-color: #a2d48f;
 }
 
-/* Typography — Source Serif 4 display + Inter UI/body (JetBrains Mono for meta) */
+/* --- Base Typography --- */
 body {
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--on-surface);
+  background-color: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3 {
-  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--on-surface);
 }
 
-/* Dates, tags, metadata */
+/* Material MDC chip label guarantee (prevents dark prebuilt theme white-on-light leak) */
+.mat-mdc-chip,
+.mat-mdc-standard-chip {
+  --mdc-chip-label-text-color: var(--on-surface);
+  --mat-chip-label-text-color: var(--on-surface);
+  --mdc-chip-elevated-container-color: var(--surface-elevated);
+  --mat-chip-elevated-container-color: var(--surface-elevated);
+  --mdc-chip-outline-color: var(--border);
+  --mat-chip-outline-color: var(--border);
+  --mat-chip-container-shape-radius: var(--radius-md);
+}
+
+.mat-mdc-chip .mdc-evolution-chip__text-label,
+.mat-mdc-standard-chip .mdc-evolution-chip__text-label {
+  color: var(--on-surface) !important;
+}
+
+.mat-mdc-chip .mdc-evolution-chip__action--primary {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+/* Dates, tags, counters, metadata: monospace + tabular numerals */
 .meta-mono,
 .job-date,
-.tag {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+.tag,
+.view-counter,
+.views-counter,
+.tabular-nums {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-body.light-mode {
-  margin: 0;
-  color: var(--text-primary);
-  background-color: var(--bg-color);
+/* --- Global WCAG-compliant :focus-visible & sticky offset --- */
+:where(a, button, [tabindex], [role="button"], mat-chip) {
+  scroll-margin-top: calc(var(--toolbar-height) + var(--space-4));
 }
 
+:where(a, button, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible {
+  outline: var(--border-width-strong) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Subtle disabled treatment across controls */
+:where(button, a, [aria-disabled="true"]):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+body.light-mode,
 body.dark-mode {
   margin: 0;
-  color: var(--text-primary);
-  background-color: var(--bg-color);
+  color: var(--on-surface);
+  background-color: var(--surface);
 }
 
 body:not(.dark-mode-preloading) {
-    transition: background-color 0.3s linear, color 0.3s linear;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              color var(--duration-base) var(--ease-standard);
 }
 
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -127,7 +295,4 @@ body:not(.dark-mode-preloading) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
-  /* Freeze the footer waves in place instead of animating them
-     (kept for compatibility; waves were removed in the warm-minimal redesign) */
 }

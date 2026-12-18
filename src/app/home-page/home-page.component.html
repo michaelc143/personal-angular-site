@@ -14,33 +14,37 @@
   <mat-card-content>
     <div class="bio-text">
       <p>{{ para1 }}</p>
-      <ul class="tech-stack" [@listAnimation]="techStacks.length">
-        <li class="tech-label">Stack:</li>
-        <li *ngFor="let tech of techStacks" class="tech-item">
-          <img [alt]="tech.alt" [title]="tech.alt" width="28" [src]="tech.src" loading="lazy" />
-        </li>
-      </ul>
       <p>
         {{ para2 }}
       </p>
+      <ul class="tech-stack" [@listAnimation]="techStacks.length">
+        <li class="tech-label">Stack</li>
+        <li *ngFor="let tech of techStacks" class="tech-item">
+          <img [alt]="tech.alt" [title]="tech.alt" width="24" height="24" [src]="tech.src" loading="lazy" />
+        </li>
+      </ul>
       <div class="cta-links">
-        <a routerLink="/projects" mat-stroked-button>View My Work</a>
-        <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile">
-          <img width="28" alt="GitHub" src="assets/images/icons/github.svg" loading="lazy" />
-        </a>
-        <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
-          <img width="28" alt="LinkedIn" src="assets/images/icons/linkedin.svg" loading="lazy" />
-        </a>
+        <a routerLink="/projects" mat-stroked-button class="cta-primary">View My Work</a>
+        <div class="cta-social">
+          <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile" class="social-icon-link">
+            <img width="22" height="22" alt="GitHub" src="assets/images/icons/github.svg" loading="lazy" />
+          </a>
+          <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="social-icon-link">
+            <img width="22" height="22" alt="LinkedIn" src="assets/images/icons/linkedin.svg" loading="lazy" />
+          </a>
+        </div>
       </div>
     </div>
   </mat-card-content>
 
   <mat-card-footer class="card-footer">
-    <div class="view-counter">
+    <div class="view-counter" aria-live="polite">
       <ng-container *ngIf="viewCount$ | async as viewCount; else loading">
         {{ viewCount.count }} views
       </ng-container>
-      <ng-template #loading></ng-template>
+      <ng-template #loading>
+        <span class="skeleton-pill" aria-label="Loading view count"></span>
+      </ng-template>
     </div>
   </mat-card-footer>
 </mat-card>

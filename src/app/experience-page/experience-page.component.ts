@@ -41,11 +41,10 @@ export class ExperiencePageComponent implements OnInit {
       company: 'Esker',
       dateRange: 'Oct. 2025 – Present',
       topics: [
-        'Drove internal AI adoption by developing Esker-specific skills, agents, prompts, and evaluation workflows that automated software delivery and consulting processes, improving development speed and output accuracy.',
-        'Built a closed-loop prompt-learning and evaluation system that incorporated user corrections to continuously improve extraction accuracy and enable touchless document processing.',
-        'Engineered an automated pipeline that converted credit memos and Excel rebate documents into EDI 849 messages for SAP S/4HANA, streamlining B2B document exchange for enterprise customers.',
-        'Led end-to-end development and delivery of Order Management and Custom Inquiries Management implementations for enterprise customers using SAP ECC and SAP S/4HANA.',
-        'Led the first auto-update Source-to-Pay implementation, delivering an automated upgrade solution for Esker\'s S2P platform.'
+        'Engineered a closed-loop prompt-learning and evaluation system that ingests user corrections to continuously improve extraction accuracy and enable touchless document processing.',
+        'Architected internal AI agents, reusable skills, prompt pipelines, and automated evaluation harnesses to accelerate software delivery, cutting development time by at least 50% and improving output consistency.',
+        'Built an automated data-transformation pipeline converting credit memos and Excel rebate files into standardized EDI 849 messages for SAP S/4HANA, streamlining B2B integrations for enterprise clients.',
+        'Led end-to-end technical architecture, custom development, and production rollout of Order Management and Custom Inquiries solutions integrated with SAP ECC and SAP S/4HANA.'
       ]
     },
     {
