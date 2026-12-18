@@ -271,7 +271,7 @@ test.describe('Portfolio E2E Tests', () => {
     
     // Verify CTA links center
     const ctaLinks = page.locator('.cta-links');
-    await expect(ctaLinks).toHaveCSS('justify-content', 'normal');
+    await expect(ctaLinks).toHaveCSS('justify-content', 'center');
   });
 
   test('should maintain WCAG AA contrast on skill chips in light and dark modes', async ({ page }) => {
