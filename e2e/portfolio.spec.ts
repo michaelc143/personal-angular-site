@@ -140,7 +140,13 @@ test.describe('Portfolio E2E Tests', () => {
   test('should have valid resume link in nav', async ({ page }) => {
     await gotoPage(page);
     const resumeLink = page.locator('.toolbar-nav').getByRole('link', { name: 'Resume' });
-    await expect(resumeLink).toHaveAttribute('href', /drive.google.com/);
+    await expect(resumeLink).toHaveAttribute('href', '/resume.pdf');
+    await expect(resumeLink).toHaveAttribute('target', '_blank');
+    await expect(resumeLink).toHaveAttribute('rel', 'noopener');
+
+    const response = await page.request.get('/resume.pdf');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
   });
 
   test('should have valid contact email link in nav', async ({ page }) => {

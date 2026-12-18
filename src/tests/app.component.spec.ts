@@ -67,4 +67,23 @@ describe('AppComponent', () => {
     expect(link).toBeTruthy();
     expect(link.attributes['routerLink']).toBe('');
   });
+
+  it('should link the resume in the nav to the local PDF', () => {
+    const link = fixture.debugElement.query(By.css('.toolbar-nav a[href="/resume.pdf"]'));
+    expect(link).toBeTruthy();
+    expect(link.nativeElement.textContent.trim()).toBe('Resume');
+    expect(link.attributes['target']).toBe('_blank');
+    expect(link.attributes['rel']).toBe('noopener');
+  });
+
+  it('should link the resume in the pages menu to the local PDF', () => {
+    fixture.debugElement.query(By.css('.menu-btn')).nativeElement.click();
+    fixture.detectChanges();
+
+    const menuLink = document.querySelector('a[aria-label="resume"]');
+    expect(menuLink).toBeTruthy();
+    expect(menuLink?.getAttribute('href')).toBe('/resume.pdf');
+    expect(menuLink?.getAttribute('target')).toBe('_blank');
+    expect(menuLink?.getAttribute('rel')).toBe('noopener');
+  });
 });
