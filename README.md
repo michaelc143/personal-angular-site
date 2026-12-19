@@ -59,8 +59,9 @@ The application utilizes a variable-driven theme system to ensure visual consist
 
 Projects are presented as strategic assets with defined technical and business impact:
 
-* **Enterprise-Scale Architecture Kit:** Focuses on modularity and rapid deployment.
+* **Realtime Multiplayer Euchre Engine:** Focuses on authoritative state management and WebSocket synchronization.
 * **Automated Data Extraction Pipeline:** Focuses on ETL reliability and professional utility.
+* **AI Road Condition Classifier:** Focuses on end-to-end ML pipeline integration and data curation.
 
 ---
 

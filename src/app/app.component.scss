@@ -22,7 +22,11 @@
 }
 
 .main-container {
+  position: relative;
+  z-index: 1;
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .spacer {
@@ -38,13 +42,22 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  background-color: var(--surface);
+  background-color: rgba(250, 249, 245, 0.76);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   color: var(--on-surface);
   border-bottom: var(--border-width) solid var(--border);
   font-weight: 500;
   padding: 0 var(--space-6);
   box-sizing: border-box;
   z-index: 1000;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+
+:host-context(body.dark-mode) .toolbar {
+  background-color: rgba(11, 17, 27, 0.74);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .toolbar > img:first-child {
@@ -159,7 +172,6 @@
   }
 }
 
-.toolbar > a[aria-label="LinkedIn Profile"],
 .github-link {
   display: inline-flex;
   align-items: center;
@@ -173,26 +185,23 @@
 
   &:hover {
     background-color: var(--primary-container);
+
+    img {
+      opacity: 1;
+    }
   }
 
   &:active {
     transform: scale(0.95);
   }
-}
 
-.linkedin-logo,
-.github-link img {
-  width: 20px;
-  height: 20px;
-  display: block;
-  margin: 0;
-  opacity: 0.85;
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.toolbar > a[aria-label="LinkedIn Profile"]:hover .linkedin-logo,
-.github-link:hover img {
-  opacity: 1;
+  img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    opacity: 0.85;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
 }
 
 :host-context(body.dark-mode) .github-link img {
@@ -235,12 +244,93 @@ a {
   text-decoration: none;
 }
 
+/* --- Live Madison Weather Pill & Ambient Toggle --- */
+.weather-pill,
+.ambient-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--border-strong);
+  color: var(--on-surface-secondary);
+  font: 500 var(--text-xs)/1 var(--font-sans);
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+  }
+}
+
+.weather-pill {
+  margin-right: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+
+  mat-icon {
+    color: var(--on-surface-muted);
+  }
+}
+
+.ambient-toggle {
+  border-radius: var(--radius-pill);
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(250, 249, 245, 0.88);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+
+  .ambient-icon {
+    color: #f0c35a;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #a2d48f;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-strong) solid #a2d48f;
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+:host-context(body.dark-mode) .weather-pill {
+  border-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(242, 240, 232, 0.88);
+
+  mat-icon {
+    color: rgba(242, 240, 232, 0.72);
+  }
+}
+
 /* --- Footer --- */
 footer {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
-  background-color: var(--surface-inverse);
+  background-color: rgba(20, 20, 19, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--on-surface-inverse);
-  border-top: var(--border-width) solid var(--border);
+  border-top: var(--border-width) solid rgba(255, 255, 255, 0.08);
 
   .footer-inner {
     display: flex;
@@ -301,6 +391,12 @@ footer {
 }
 
 /* --- Responsive Navigation Breakpoints --- */
+@media (max-width: 1180px) {
+  .weather-condition {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .toolbar-nav {
     display: none;
@@ -319,6 +415,21 @@ footer {
     gap: 2px;
   }
 
+  .weather-pill {
+    display: none;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-right {
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
   .toolbar > img:first-child {
     width: 28px;
     height: 28px;
@@ -331,7 +442,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .toolbar > a[aria-label="LinkedIn Profile"],
   .github-link {
     display: none;
   }

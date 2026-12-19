@@ -26,10 +26,8 @@ export class ProjectsPageComponent implements OnInit {
   }
 
   // Keep individual title properties for existing tests
-  appTemplateTitle = 'Enterprise-Scale Architecture Kit';
   euchreTitle = 'Realtime Multiplayer Euchre Engine';
   bballTitle = 'Automated Data Extraction Pipeline';
-  employeeTitle = 'Full-Stack ERP Human Capital API';
   machineLearningTitle = 'AI Road Condition Classifier';
 
   // All projects share one links-row class; kept as a method so the
@@ -39,17 +37,6 @@ export class ProjectsPageComponent implements OnInit {
   }
 
   projects: Project[] = [
-    {
-      title: 'Enterprise-Scale Architecture Kit',
-      description: 'Production-ready full-stack starter architecture built with React, TypeScript, Flask, and Tailwind CSS, focused on modular design, scalable application structure, and clean frontend-backend separation.',
-      image: 'assets/images/projects/appTemplate.png',
-      imageWidth: 1200,
-      imageHeight: 774,
-      tags: ['React', 'TypeScript', 'Flask', 'Tailwind'],
-      links: [
-        { label: 'View on GitHub', url: 'https://github.com/michaelc143/AppTemplate' }
-      ]
-    },
     {
       title: 'Realtime Multiplayer Euchre Engine',
       description: 'Realtime multiplayer card game engine featuring authoritative game-state management, server-side move validation, and WebSocket-based gameplay synchronization using Java Spring Boot.',
@@ -71,18 +58,6 @@ export class ProjectsPageComponent implements OnInit {
       links: [
         { label: 'View on GitHub', url: 'https://github.com/michaelc143/BballRefWebScraper' },
         { label: 'View on PyPI', url: 'https://pypi.org/project/bballRefWebScraper/' }
-      ]
-    },
-    {
-      title: 'Full-Stack ERP Human Capital API',
-      description: 'A comprehensive payroll and employee management system with a robust Spring Boot REST API. Focuses on secure data handling and seamless frontend-to-backend orchestration.',
-      image: 'assets/images/projects/emp-api.png',
-      imageWidth: 1200,
-      imageHeight: 591,
-      tags: ['Angular', 'Spring Boot', 'REST API'],
-      links: [
-        { label: 'Frontend on GitHub', url: 'https://github.com/michaelc143/EmployeePayrollFrontend' },
-        { label: 'API on GitHub', url: 'https://github.com/michaelc143/EmployeePayrollApi' }
       ]
     },
     {

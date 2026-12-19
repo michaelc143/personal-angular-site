@@ -69,13 +69,22 @@ describe('HomePageComponent', () => {
     expect(fixture.debugElement.query(By.css('.tech-stack'))).toBeTruthy();
   });
 
-  it('should render seventeen tech stack logos', () => {
-    const logos = fixture.debugElement.queryAll(By.css('.tech-stack img'));
-    expect(logos.length).toBe(17);
+  it('should render fifteen categorized tech stack pills across three groups with Java and without PyTorch', () => {
+    const groups = fixture.debugElement.queryAll(By.css('.tech-row'));
+    const pills = fixture.debugElement.queryAll(By.css('.tech-pill'));
+    const techText = fixture.debugElement.query(By.css('.tech-stack')).nativeElement.textContent;
+    expect(groups.length).toBe(3);
+    expect(pills.length).toBe(15);
+    expect(groups[0].nativeElement.textContent).toContain('Java');
+    expect(techText).not.toContain('PyTorch');
   });
 
-  it('should render the CTA links section', () => {
-    expect(fixture.debugElement.query(By.css('.cta-links'))).toBeTruthy();
+  it('should render the CTA links section with primary and secondary actions', () => {
+    const cta = fixture.debugElement.query(By.css('.cta-links'));
+    expect(cta).toBeTruthy();
+    expect(cta.nativeElement.textContent).toContain('View My Work');
+    expect(cta.nativeElement.textContent).toContain('Get in Touch');
+    expect(cta.nativeElement.textContent).toContain('Read Resume');
   });
 
   it('should not apply dark-mode-card class by default', () => {

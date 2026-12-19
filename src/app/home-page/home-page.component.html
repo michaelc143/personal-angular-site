@@ -1,4 +1,4 @@
-<mat-card [ngClass]="{'dark-mode-card': isDarkMode}">
+<mat-card class="hero-card" [ngClass]="{'dark-mode-card': isDarkMode}">
   <mat-card-header>
     <div class="header-container">
       <img class="profile-pic" alt="Photo of Michael Corbishley" src="assets/images/profile-pic.jpg" width="460" height="460" fetchpriority="high">
@@ -14,27 +14,55 @@
   <mat-card-content>
     <div class="bio-text">
       <p>{{ para1 }}</p>
-      <p>
-        {{ para2 }}
-      </p>
-      <ul class="tech-stack" [@listAnimation]="techStacks.length">
-        <li class="tech-label">Stack</li>
-        <li *ngFor="let tech of techStacks" class="tech-item">
-          <img [alt]="tech.alt" [title]="tech.alt" width="24" height="24" [src]="tech.src" loading="lazy" />
-        </li>
-      </ul>
-      <div class="cta-links">
-        <a routerLink="/projects" mat-stroked-button class="cta-primary">View My Work</a>
-        <div class="cta-social">
-          <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile" class="social-icon-link">
-            <img width="22" height="22" alt="GitHub" src="assets/images/icons/github.svg" loading="lazy" />
-          </a>
-          <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="social-icon-link">
-            <img width="22" height="22" alt="LinkedIn" src="assets/images/icons/linkedin.svg" loading="lazy" />
-          </a>
-        </div>
+      <p>{{ para2 }}</p>
+    </div>
+
+    <div class="cta-links">
+      <a routerLink="/projects" mat-stroked-button class="cta-primary">
+        <span>View My Work</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="mailto:corbishleymichael1@gmail.com" mat-stroked-button class="cta-secondary">
+        Get in Touch
+      </a>
+      <a href="/resume.pdf" target="_blank" rel="noopener" mat-stroked-button class="cta-secondary">
+        Read Resume
+      </a>
+      <div class="cta-social">
+        <a href="https://github.com/michaelc143" target="_blank" rel="noopener" aria-label="GitHub Profile" class="social-icon-link">
+          <img width="20" height="20" alt="GitHub" src="assets/images/icons/github.svg" loading="lazy" />
+        </a>
+        <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="social-icon-link">
+          <img width="20" height="20" alt="LinkedIn" src="assets/images/icons/linkedin.svg" loading="lazy" />
+        </a>
       </div>
     </div>
+
+    <section class="tech-stack" aria-labelledby="tech-stack-heading" [@listAnimation]="totalTechCount">
+      <h3 id="tech-stack-heading" class="tech-heading">Tech Stack</h3>
+      <div class="tech-row" *ngFor="let group of techGroups">
+        <span class="tech-group-label">{{ group.label }}:</span>
+        <ul class="tech-pills">
+          <li class="tech-pill" *ngFor="let tech of group.items">
+            <img
+              *ngIf="tech.src"
+              [alt]="tech.label"
+              width="16"
+              height="16"
+              [src]="tech.src"
+              loading="lazy"
+            />
+            <mat-icon
+              *ngIf="tech.icon"
+              class="tech-mat-icon"
+              [style.color]="tech.iconColor"
+              aria-hidden="true"
+            >{{ tech.icon }}</mat-icon>
+            <span>{{ tech.label }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
   </mat-card-content>
 
   <mat-card-footer class="card-footer">
@@ -46,5 +74,6 @@
         <span class="skeleton-pill" aria-label="Loading view count"></span>
       </ng-template>
     </div>
+    <span class="card-copyright">2026 Michael Corbishley · Madison, WI</span>
   </mat-card-footer>
 </mat-card>

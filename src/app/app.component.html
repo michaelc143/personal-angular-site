@@ -18,11 +18,20 @@
     <a href="mailto:corbishleymichael1@gmail.com">Contact</a>
   </nav>
 
+  <div
+    *ngIf="weather$ | async as weather"
+    class="weather-pill"
+    [matTooltip]="weather.isFallback ? 'Ambient Madison, WI weather (live feed unavailable)' : 'Live weather in Madison, WI via Open-Meteo'"
+    aria-label="Current weather in Madison, Wisconsin"
+  >
+    <mat-icon class="weather-pin" aria-hidden="true">location_on</mat-icon>
+    <span class="weather-location">Madison, WI · {{ weather.tempF }}°F</span>
+    <mat-icon class="weather-glyph" aria-hidden="true">{{ getWeatherIcon(weather) }}</mat-icon>
+    <span class="weather-condition">{{ weather.label }}</span>
+  </div>
+
   <app-app-dark-mode-toggle></app-app-dark-mode-toggle>
 
-  <a href="https://www.linkedin.com/in/michael-corbishley/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" matRipple [matRippleCentered]="true" matTooltip="Link to my Linkedin!">
-    <img class="linkedin-logo" alt="LinkedIn" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg">
-  </a>
   <a class="github-link" target="_blank" rel="noopener" aria-label="GitHub Profile" href="https://github.com/michaelc143" matRipple [matRippleCentered]="true" matTooltip="Link to my Github!">
     <img width="35" alt="Octicons-mark-github" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
   </a>
@@ -68,6 +77,19 @@
         <mat-icon>home</mat-icon>
         Home
       </a>
-      <span class="footer-note">© Michael Corbishley</span>
+      <div class="footer-right">
+        <button
+          type="button"
+          class="ambient-toggle"
+          (click)="toggleAmbientWeather()"
+          [attr.aria-pressed]="ambientEnabled$ | async"
+          aria-label="Toggle ambient Madison weather animation"
+        >
+          <mat-icon class="ambient-icon" aria-hidden="true">auto_awesome</mat-icon>
+          <span>Ambient Weather: {{ (ambientEnabled$ | async) ? 'On' : 'Off' }}</span>
+        </button>
+        <span class="footer-note">2026 Michael Corbishley · Madison, WI</span>
+      </div>
     </div>
   </footer>
+</main>

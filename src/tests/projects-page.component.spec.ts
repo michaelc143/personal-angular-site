@@ -30,15 +30,11 @@ describe('ProjectsPageComponent', () => {
     expect(fixture.nativeElement.querySelector('.projects-title')).toBeTruthy();
   });
 
-  it('should render five project cards', () => {
-    expect(fixture.debugElement.queryAll(By.css('mat-card')).length).toEqual(5);
+  it('should render three project cards', () => {
+    expect(fixture.debugElement.queryAll(By.css('mat-card')).length).toEqual(3);
   });
 
   // --- Project titles (data integrity) ---
-
-  it('should have correct WebApp Template title', () => {
-    expect(component.appTemplateTitle).toBe('Enterprise-Scale Architecture Kit');
-  });
 
   it('should have correct Euchre title', () => {
     expect(component.euchreTitle).toBe('Realtime Multiplayer Euchre Engine');
@@ -46,10 +42,6 @@ describe('ProjectsPageComponent', () => {
 
   it('should have correct BasketballReference title', () => {
     expect(component.bballTitle).toBe('Automated Data Extraction Pipeline');
-  });
-
-  it('should have correct Employee Payroll title', () => {
-    expect(component.employeeTitle).toBe('Full-Stack ERP Human Capital API');
   });
 
   it('should have correct Machine Learning title', () => {

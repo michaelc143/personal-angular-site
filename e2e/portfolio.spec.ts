@@ -6,10 +6,14 @@ const openPagesMenu = async (page: Page) => {
 
 // Primary inline nav links are shown at desktop widths; the Pages
 // dropdown only appears below 1025px (see app.component.scss).
-const navigateViaNav = async (page: Page, urlPattern: RegExp, name: string | RegExp) => {
+const navigateViaNav = async (
+  page: Page,
+  urlPattern: RegExp,
+  name: string | RegExp,
+) => {
   await Promise.all([
     page.waitForURL(urlPattern),
-    page.getByRole('link', { name }).click()
+    page.getByRole('link', { name }).click(),
   ]);
 };
 
@@ -22,9 +26,8 @@ const reloadPage = async (page: Page) => {
 };
 
 test.describe('Portfolio E2E Tests', () => {
-  
   test.beforeEach(async ({ page }) => {
-    await page.route('https://**/*', route => {
+    await page.route('https://**/*', (route) => {
       if (route.request().resourceType() === 'image') {
         return route.abort();
       }
@@ -34,59 +37,63 @@ test.describe('Portfolio E2E Tests', () => {
 
     // Attempt to clear any webpack-dev-server overlay before interactions
     await page.addInitScript(() => {
-        window.addEventListener('load', () => {
-            const overlay = document.getElementById('webpack-dev-server-client-overlay');
-            if (overlay) overlay.style.display = 'none';
-        });
+      window.addEventListener('load', () => {
+        const overlay = document.getElementById(
+          'webpack-dev-server-client-overlay',
+        );
+        if (overlay) overlay.style.display = 'none';
+      });
     });
   });
 
-  test('should load the home page and display the hybrid hero copy', async ({ page }) => {
+  test('should load the home page and display the hybrid hero copy', async ({
+    page,
+  }) => {
     await gotoPage(page);
-    
+
     // Check for the updated professional title
-    await expect(page.getByRole('heading', { level: 1, name: 'Michael Corbishley' })).toBeVisible();
-    
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Michael Corbishley' }),
+    ).toBeVisible();
+
     // Check for the consultant-focused subtitle and architect title
     const subtitle = page.locator('.subtitle');
-    await expect(subtitle).toContainText('Software Engineer | Consultant | AI Integrator');
-    
+    await expect(subtitle).toContainText(
+      'Software Engineer | Consultant | AI Integrator',
+    );
+
     // Check for the bio content
     const bio = page.locator('.bio-text');
-    await expect(bio).toContainText('I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.');
+    await expect(bio).toContainText(
+      'I am a Software Development Consultant at Esker, specializing in bridging the gap between complex full-stack engineering and enterprise business strategy. I architect scalable solutions that optimize global O2C pipelines, integrating AI-driven automation into ERP ecosystems like SAP and Oracle.',
+    );
     await expect(bio).toContainText('SAP and Oracle');
   });
 
-  test('should navigate to projects page and verify enterprise content', async ({ page }) => {
+  test('should navigate to projects page and verify enterprise content', async ({
+    page,
+  }) => {
     await gotoPage(page);
-    
+
     // Navigate to projects
     await Promise.all([
       page.waitForURL(/.*projects/),
-      page.getByRole('link', { name: 'View My Work' }).click()
+      page.getByRole('link', { name: 'View My Work' }).click(),
     ]);
-    
+
     for (const { title, tags } of [
       {
-        title: 'Enterprise-Scale Architecture Kit',
-        tags: ['React', 'TypeScript', 'Flask', 'Tailwind']
-      },
-      {
         title: 'Realtime Multiplayer Euchre Engine',
-        tags: ['Java', 'Spring Boot', 'WebSockets']
+        tags: ['Java', 'Spring Boot', 'WebSockets'],
       },
       {
         title: 'Automated Data Extraction Pipeline',
-        tags: ['Python', 'ETL', 'PyPI']
-      },
-      {
-        title: 'Full-Stack ERP Human Capital API',
-        tags: ['Angular', 'Spring Boot', 'REST API']
+        tags: ['Python', 'ETL', 'PyPI'],
       },
       {
         title: 'AI Road Condition Classifier',
-        tags: ['Python', 'Scikit-Learn', 'ML']
-      }
+        tags: ['Python', 'Scikit-Learn', 'ML'],
+      },
     ]) {
       const card = page.locator('.project-card').filter({ hasText: title });
       await expect(card).toContainText(title);
@@ -108,9 +115,11 @@ test.describe('Portfolio E2E Tests', () => {
     await gotoPage(page, '/blog');
     await Promise.all([
       page.waitForURL(/.*blog\/why-local-llms-are-the-future/),
-      page.getByRole('link', { name: /Why Local LLMs Are The Future/ }).click()
+      page.getByRole('link', { name: /Why Local LLMs Are The Future/ }).click(),
     ]);
-    await expect(page.locator('h1')).toContainText('Why Local LLMs Are The Future');
+    await expect(page.locator('h1')).toContainText(
+      'Why Local LLMs Are The Future',
+    );
   });
 
   test('should navigate to blog page via nav', async ({ page }) => {
@@ -124,7 +133,9 @@ test.describe('Portfolio E2E Tests', () => {
     await navigateViaNav(page, /.*projects/, 'Projects');
   });
 
-  test('should show the Pages menu only on mobile viewports', async ({ page }) => {
+  test('should show the Pages menu only on mobile viewports', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await gotoPage(page);
 
@@ -133,13 +144,15 @@ test.describe('Portfolio E2E Tests', () => {
     await openPagesMenu(page);
     await Promise.all([
       page.waitForURL(/.*experience/),
-      page.getByRole('menuitem', { name: 'Experience & Skills' }).click()
+      page.getByRole('menuitem', { name: 'Experience & Skills' }).click(),
     ]);
   });
 
   test('should have valid resume link in nav', async ({ page }) => {
     await gotoPage(page);
-    const resumeLink = page.locator('.toolbar-nav').getByRole('link', { name: 'Resume' });
+    const resumeLink = page
+      .locator('.toolbar-nav')
+      .getByRole('link', { name: 'Resume' });
     await expect(resumeLink).toHaveAttribute('href', '/resume.pdf');
     await expect(resumeLink).toHaveAttribute('target', '_blank');
     await expect(resumeLink).toHaveAttribute('rel', 'noopener');
@@ -151,15 +164,18 @@ test.describe('Portfolio E2E Tests', () => {
 
   test('should have valid contact email link in nav', async ({ page }) => {
     await gotoPage(page);
-    const emailLink = page.locator('.toolbar-nav').getByRole('link', { name: 'Contact' });
-    await expect(emailLink).toHaveAttribute('href', /mailto:corbishleymichael1@gmail.com/);
+    const emailLink = page
+      .locator('.toolbar-nav')
+      .getByRole('link', { name: 'Contact' });
+    await expect(emailLink).toHaveAttribute(
+      'href',
+      /mailto:corbishleymichael1@gmail.com/,
+    );
   });
 
   test('should have valid social media links', async ({ page }) => {
     await gotoPage(page);
-    const linkedIn = page.locator('.toolbar a[href*="linkedin.com"]');
     const github = page.locator('.toolbar a.github-link');
-    await expect(linkedIn).toHaveAttribute('href', /linkedin.com/);
     await expect(github).toHaveAttribute('href', /github.com/);
   });
 
@@ -174,33 +190,39 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('.main-container')).toBeVisible();
   });
 
-  test('should default to dark mode and persist after toggle', async ({ page }) => {
+  test('should default to dark mode and persist after toggle', async ({
+    page,
+  }) => {
     await gotoPage(page);
     // Clear localStorage to test default
     await page.evaluate(() => localStorage.clear());
     // Reload to apply cleared state
     await reloadPage(page);
-    
+
     const body = page.locator('body');
     await expect(body).toHaveClass(/dark-mode/);
-    
+
     // Toggle to light
     const toggle = page.locator('app-app-dark-mode-toggle button');
     await toggle.click();
     await expect(body).not.toHaveClass(/dark-mode/);
-    
+
     // Check localStorage
-    const darkModeValue = await page.evaluate(() => localStorage.getItem('darkMode'));
+    const darkModeValue = await page.evaluate(() =>
+      localStorage.getItem('darkMode'),
+    );
     expect(darkModeValue).toBe('false');
-    
+
     // Refresh page
     await reloadPage(page);
-    
+
     // Check if persistence holds
     await expect(body).not.toHaveClass(/dark-mode/);
   });
 
-  test('should keep the selected theme while navigating between pages', async ({ page }) => {
+  test('should keep the selected theme while navigating between pages', async ({
+    page,
+  }) => {
     await gotoPage(page);
 
     const toggle = page.locator('app-app-dark-mode-toggle button');
@@ -209,7 +231,7 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
     await Promise.all([
       page.waitForURL(/.*projects/),
-      page.getByRole('link', { name: 'View My Work' }).click()
+      page.getByRole('link', { name: 'View My Work' }).click(),
     ]);
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
 
@@ -217,64 +239,61 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
   });
 
-  test('should let visitors return to the blog list from a blog post', async ({ page }) => {
+  test('should let visitors return to the blog list from a blog post', async ({
+    page,
+  }) => {
     await gotoPage(page, '/blog/why-local-llms-are-the-future');
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Why Local LLMs Are The Future');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Why Local LLMs Are The Future',
+    );
     await Promise.all([
       page.waitForURL(/.*\/blog$/),
-      page.getByRole('link', { name: 'Back to Blog' }).click()
+      page.getByRole('link', { name: 'Back to Blog' }).click(),
     ]);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Blog');
   });
 
-  test('should show both outbound actions for projects with multiple links', async ({ page }) => {
+  test('should show both outbound actions for projects with multiple links', async ({
+    page,
+  }) => {
     await gotoPage(page, '/projects');
 
     const dataPipelineCard = page.locator('.project-card').filter({
-      hasText: 'Automated Data Extraction Pipeline'
+      hasText: 'Automated Data Extraction Pipeline',
     });
-    await expect(dataPipelineCard.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+    await expect(
+      dataPipelineCard.getByRole('link', { name: 'View on GitHub' }),
+    ).toHaveAttribute(
       'href',
-      'https://github.com/michaelc143/BballRefWebScraper'
+      'https://github.com/michaelc143/BballRefWebScraper',
     );
-    await expect(dataPipelineCard.getByRole('link', { name: 'View on PyPI' })).toHaveAttribute(
-      'href',
-      'https://pypi.org/project/bballRefWebScraper/'
-    );
-
-    const payrollCard = page.locator('.project-card').filter({
-      hasText: 'Full-Stack ERP Human Capital API'
-    });
-    await expect(payrollCard.getByRole('link', { name: 'Frontend on GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/michaelc143/EmployeePayrollFrontend'
-    );
-    await expect(payrollCard.getByRole('link', { name: 'API on GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/michaelc143/EmployeePayrollApi'
-    );
+    await expect(
+      dataPipelineCard.getByRole('link', { name: 'View on PyPI' }),
+    ).toHaveAttribute('href', 'https://pypi.org/project/bballRefWebScraper/');
   });
 
   test('should be responsive on mobile viewports', async ({ page }) => {
     // Set viewport to mobile size
     await page.setViewportSize({ width: 375, height: 667 });
     await gotoPage(page);
-    
+
     // Verify profile pic is visible
     const profilePic = page.locator('.profile-pic');
     await expect(profilePic).toBeVisible();
-    
+
     // Verify header stack (flex-direction column in mobile)
     const headerContainer = page.locator('.header-container');
     await expect(headerContainer).toHaveCSS('flex-direction', 'column');
-    
+
     // Verify CTA links center
     const ctaLinks = page.locator('.cta-links');
     await expect(ctaLinks).toHaveCSS('justify-content', 'center');
   });
 
-  test('should maintain WCAG AA contrast on skill chips in light and dark modes', async ({ page }) => {
+  test('should maintain WCAG AA contrast on skill chips in light and dark modes', async ({
+    page,
+  }) => {
     const checkChipContrast = async (mode: 'light' | 'dark') => {
       const results = await page.evaluate(() => {
         const parseRgb = (color: string): [number, number, number] => {
@@ -284,7 +303,9 @@ test.describe('Portfolio E2E Tests', () => {
         const luminance = ([r, g, b]: [number, number, number]) => {
           const lin = (c: number) => {
             const n = c / 255;
-            return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+            return n <= 0.03928
+              ? n / 12.92
+              : Math.pow((n + 0.055) / 1.055, 2.4);
           };
           return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
         };
@@ -294,8 +315,10 @@ test.describe('Portfolio E2E Tests', () => {
           return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
         };
 
-        return Array.from(document.querySelectorAll('mat-chip')).map(chip => {
-          const label = chip.querySelector('.mdc-evolution-chip__text-label') as HTMLElement | null;
+        return Array.from(document.querySelectorAll('mat-chip')).map((chip) => {
+          const label = chip.querySelector(
+            '.mdc-evolution-chip__text-label',
+          ) as HTMLElement | null;
           const text = label?.textContent?.trim() ?? '';
           const fg = label ? getComputedStyle(label).color : '';
           const bg = getComputedStyle(chip).backgroundColor;
@@ -307,7 +330,7 @@ test.describe('Portfolio E2E Tests', () => {
       for (const chip of results) {
         expect(
           chip.contrast,
-          `[${mode}] Skill chip "${chip.text}" failed WCAG AA contrast (fg=${chip.fg}, bg=${chip.bg})`
+          `[${mode}] Skill chip "${chip.text}" failed WCAG AA contrast (fg=${chip.fg}, bg=${chip.bg})`,
         ).toBeGreaterThanOrEqual(4.5);
       }
     };
@@ -324,7 +347,9 @@ test.describe('Portfolio E2E Tests', () => {
     await checkChipContrast('light');
   });
 
-  test('should render readable Pages menu items in light mode on mobile', async ({ page }) => {
+  test('should render readable Pages menu items in light mode on mobile', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await gotoPage(page);
 
@@ -333,7 +358,9 @@ test.describe('Portfolio E2E Tests', () => {
     await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
     await openPagesMenu(page);
 
-    const menuItem = page.getByRole('menuitem', { name: 'Experience & Skills' });
+    const menuItem = page.getByRole('menuitem', {
+      name: 'Experience & Skills',
+    });
     await expect(menuItem).toBeVisible();
 
     const contrast = await page.evaluate(() => {
@@ -348,8 +375,12 @@ test.describe('Portfolio E2E Tests', () => {
         };
         return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
       };
-      const panel = document.querySelector('.mat-mdc-menu-panel') as HTMLElement | null;
-      const item = document.querySelector('.mat-mdc-menu-item') as HTMLElement | null;
+      const panel = document.querySelector(
+        '.mat-mdc-menu-panel',
+      ) as HTMLElement | null;
+      const item = document.querySelector(
+        '.mat-mdc-menu-item',
+      ) as HTMLElement | null;
       if (!panel || !item) return 0;
       const l1 = luminance(parseRgb(getComputedStyle(item).color));
       const l2 = luminance(parseRgb(getComputedStyle(panel).backgroundColor));
@@ -358,5 +389,4 @@ test.describe('Portfolio E2E Tests', () => {
 
     expect(contrast).toBeGreaterThanOrEqual(4.5);
   });
-
 });

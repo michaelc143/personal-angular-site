@@ -12,6 +12,35 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatRippleModule } from '@angular/material/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { of } from 'rxjs';
+import { WeatherService } from 'src/app/services/weather.service';
+
+const weatherServiceMock = {
+  weather$: of({
+    tempF: 28,
+    weatherCode: 71,
+    label: 'Light Snow',
+    effect: 'snow' as const,
+    isDay: false,
+    windMph: 6,
+    precipitation: 0.1,
+    fetchedAt: Date.now()
+  }),
+  ambientEnabled$: of(true),
+  ensureLoaded: () => {},
+  toggleAmbient: () => {},
+  getWeatherSnapshot: () => ({
+    tempF: 28,
+    weatherCode: 71,
+    label: 'Light Snow',
+    effect: 'snow' as const,
+    isDay: false,
+    windMph: 6,
+    precipitation: 0.1,
+    fetchedAt: Date.now()
+  }),
+  getAmbientEnabledSnapshot: () => true
+};
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -32,6 +61,9 @@ describe('AppComponent', () => {
           MatTooltipModule,
           MatRippleModule,
           NoopAnimationsModule
+        ],
+        providers: [
+          { provide: WeatherService, useValue: weatherServiceMock }
         ]
       }
     ).compileComponents();
@@ -49,13 +81,20 @@ describe('AppComponent', () => {
     expect(component.title).toEqual('personal-angular-site');
   });
 
-  it('should generate the toolbar', () => {
+  it('should generate the toolbar with weather pill', () => {
     expect(fixture.debugElement.query(By.css('.toolbar'))).toBeTruthy();
     expect(fixture.debugElement.query(By.css('app-app-dark-mode-toggle'))).toBeTruthy();
-    expect(fixture.debugElement.query(By.css('.linkedin-logo'))).toBeTruthy();
+    expect(fixture.debugElement.query(By.css('.weather-pill'))).toBeTruthy();
+    expect(fixture.debugElement.query(By.css('.weather-pill')).nativeElement.textContent).toContain('Madison, WI');
     expect(fixture.debugElement.query(By.css('.menu-btn'))).toBeTruthy();
     expect(fixture.debugElement.query(By.css('.github-link'))).toBeTruthy();
     expect(fixture.debugElement.query(By.css('.toolbar-name'))).toBeTruthy();
+  });
+
+  it('should render the ambient weather toggle button', () => {
+    const toggle = fixture.debugElement.query(By.css('.ambient-toggle'));
+    expect(toggle).toBeTruthy();
+    expect(toggle.nativeElement.textContent).toContain('Ambient Weather: On');
   });
 
   it('should render a router outlet', () => {

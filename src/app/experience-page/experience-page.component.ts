@@ -72,41 +72,41 @@ export class ExperiencePageComponent implements OnInit {
     {
       title: 'Languages',
       items: [
-        { label: 'Java', logo: '/assets/logos/java-icon.png' },
-        { label: 'Python', logo: '/assets/logos/python-logo.png' },
-        { label: 'TypeScript', logo: '/assets/logos/typescript-icon.png' },
-        { label: 'JavaScript', logo: '/assets/logos/js-logo.svg' },
-        { label: 'C', logo: '/assets/logos/c-icon.png' },
-        { label: 'HTML & CSS', logo: '/assets/logos/html-css-icon.png' },
+        { label: 'Java', logo: 'assets/logos/tech-icons/java-icon.svg' },
+        { label: 'Python', logo: 'assets/logos/tech-icons/python-icon.svg' },
+        { label: 'TypeScript', logo: 'assets/logos/tech-icons/typescript-icon.svg' },
+        { label: 'JavaScript', logo: 'assets/logos/tech-icons/javascript-icon.svg' },
+        { label: 'C', logo: 'assets/logos/tech-icons/c-icon.svg' },
+        { label: 'HTML & CSS', logo: 'assets/logos/tech-icons/html5-icon.svg' },
       ]
     },
     {
       title: 'Frameworks',
       items: [
-        { label: 'Angular', logo: '/assets/logos/angular-logo.png' },
-        { label: 'React', logo: '/assets/logos/react-icon.png' },
-        { label: 'React Native', logo: '/assets/logos/react-icon.png' },
-        { label: 'Spring Boot', logo: '/assets/logos/spring-logo.png' },
-        { label: 'Flask', logo: '/assets/logos/flask.png' },
-        { label: 'Node.js', logo: '/assets/logos/nodejs-icon.svg' },
+        { label: 'Angular', logo: 'assets/logos/tech-icons/angular-icon.svg' },
+        { label: 'React', logo: 'assets/logos/tech-icons/react-icon.svg' },
+        { label: 'React Native', logo: 'assets/logos/tech-icons/react-icon.svg' },
+        { label: 'Spring Boot', logo: 'assets/logos/tech-icons/spring-icon.svg' },
+        { label: 'Flask', logo: 'assets/logos/flask.png' },
+        { label: 'Node.js', logo: 'assets/logos/tech-icons/nodejs-icon.svg' },
       ]
     },
     {
       title: 'Databases',
       items: [
-        { label: 'MySQL', logo: '/assets/logos/mysql-icon.svg' },
-        { label: 'PostgreSQL', logo: '/assets/logos/postgresql-icon.svg' },
+        { label: 'MySQL', logo: 'assets/logos/tech-icons/mysql-icon.svg' },
+        { label: 'PostgreSQL', logo: 'assets/logos/tech-icons/postgresql-icon.svg' },
       ]
     },
     {
       title: 'Tools & Platforms',
       items: [
-        { label: 'Git', logo: '/assets/logos/git-logo.png' },
-        { label: 'Docker', logo: '/assets/logos/docker-logo.svg' },
-        { label: 'Google Cloud Platform', logo: '/assets/logos/gcp-icon.png' },
-        { label: 'GitLab CI/CD', logo: '/assets/logos/cicd-logo.png' },
-        { label: 'SAP', logo: '/assets/logos/sapLogo.png' },
-        { label: 'Firebase', logo: '/assets/logos/firebase-icon.svg' },
+        { label: 'Git', logo: 'assets/logos/tech-icons/git-icon.svg' },
+        { label: 'Docker', logo: 'assets/logos/tech-icons/docker-icon.svg' },
+        { label: 'Google Cloud Platform', logo: 'assets/logos/tech-icons/gcp-icon.svg' },
+        { label: 'GitLab CI/CD', logo: 'assets/logos/cicd-logo.png' },
+        { label: 'SAP', logo: 'assets/logos/sapLogo.png' },
+        { label: 'Firebase', logo: 'assets/logos/tech-icons/firebase-icon.svg' },
       ]
     }
   ];
