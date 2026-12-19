@@ -70,6 +70,12 @@
         <stop offset="100%" stop-color="#0b1423" stop-opacity="0.18" />
       </linearGradient>
 
+      <linearGradient id="facadeSideShade" x1="0" y1="0" x2="1" y2="0.35">
+        <stop offset="0%" stop-color="#182335" stop-opacity="0.12" />
+        <stop offset="24%" stop-color="#152033" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#0b1320" stop-opacity="0.62" />
+      </linearGradient>
+
       <linearGradient id="terraceBody" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#433e40" />
         <stop offset="48%" stop-color="#2a272b" />
@@ -88,6 +94,42 @@
         <stop offset="100%" stop-color="var(--water-2)" />
       </linearGradient>
 
+      <!-- Reflect the shoreline with a small, horizontally stretched water distortion. -->
+      <linearGradient id="reflectionFade" gradientUnits="userSpaceOnUse" x1="0" y1="728" x2="0" y2="900">
+        <stop offset="0%" stop-color="white" stop-opacity="0.56" />
+        <stop offset="35%" stop-color="white" stop-opacity="0.42" />
+        <stop offset="72%" stop-color="white" stop-opacity="0.21" />
+        <stop offset="100%" stop-color="white" stop-opacity="0.06" />
+      </linearGradient>
+      <mask id="reflectionMask" maskUnits="userSpaceOnUse" x="0" y="728" width="1440" height="172">
+        <rect x="0" y="728" width="1440" height="172" fill="url(#reflectionFade)" />
+      </mask>
+      <!-- Break reflected shapes into narrow, uneven horizontal bands. -->
+      <filter id="rippleTexture" filterUnits="userSpaceOnUse" x="0" y="728" width="1440" height="172">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.48" numOctaves="1" seed="7" />
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.05" />
+      </filter>
+      <mask id="rippleBreakup" maskUnits="userSpaceOnUse" x="0" y="728" width="1440" height="172">
+        <rect x="0" y="728" width="1440" height="172" fill="white" filter="url(#rippleTexture)" />
+      </mask>
+      <filter id="waterDistortion" filterUnits="userSpaceOnUse" x="-12" y="720" width="1464" height="188"
+        color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.32" numOctaves="1" seed="12" result="waterNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Static reflection geometry shares the building and window coordinates. -->
+      <g id="shoreline-reflection-geometry">
+        <g opacity="0.22">
+          <rect *ngFor="let face of buildingFaces" [attr.x]="face.x" [attr.y]="face.y"
+            [attr.width]="face.w" [attr.height]="face.h" fill="#172338" />
+          <use href="#capitol-group" />
+          <use href="#terrace-body" />
+        </g>
+        <path *ngFor="let win of reflectedWindows" [attr.d]="win.path" [attr.fill]="win.color" opacity="0.8" />
+        <circle *ngFor="let lx of shorelineLamps" [attr.cx]="lx" cy="716" r="2.5" fill="#ffe2a0" />
+      </g>
+
       <clipPath id="lakeClip">
         <rect x="0" y="728" width="1440" height="172" />
       </clipPath>
@@ -102,17 +144,21 @@
         <stop offset="100%" stop-color="#fff0c2" stop-opacity="0" />
       </linearGradient>
 
-      <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="16" />
-      </filter>
-
-      <filter id="beaconGlow" x="-150%" y="-150%" width="400%" height="400%">
-        <feGaussianBlur stdDeviation="5" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
+      <radialGradient id="cloudPuffShade">
+        <stop offset="0%" stop-color="var(--cloud-color)" stop-opacity="0.85" />
+        <stop offset="60%" stop-color="var(--cloud-color)" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="var(--cloud-color)" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="lampHalo">
+        <stop offset="0%" stop-color="#ffd992" stop-opacity="0.85" />
+        <stop offset="40%" stop-color="#ffd992" stop-opacity="0.3" />
+        <stop offset="100%" stop-color="#ffd992" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="beaconHalo">
+        <stop offset="0%" stop-color="#ff594d" stop-opacity="0.65" />
+        <stop offset="45%" stop-color="#ff594d" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#ff594d" stop-opacity="0" />
+      </radialGradient>
 
       <linearGradient id="cityHaze" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="var(--haze-color)" stop-opacity="0" />
@@ -120,32 +166,15 @@
         <stop offset="100%" stop-color="var(--haze-color)" stop-opacity="0.09" />
       </linearGradient>
 
-      <filter id="windowHalation" x="-5%" y="-5%" width="110%" height="110%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="glow" />
-        <feComponentTransfer in="glow" result="faintGlow">
-          <feFuncA type="linear" slope="0.24" />
-        </feComponentTransfer>
-        <feMerge>
-          <feMergeNode in="faintGlow" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-
       <filter id="reflectionSoft" x="-20%" y="-60%" width="140%" height="220%">
         <feGaussianBlur stdDeviation="1.6" />
       </filter>
 
-      <filter id="grainNoise" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="2" stitchTiles="stitch" />
-      </filter>
-
       <pattern id="fineGrain" width="160" height="160" patternUnits="userSpaceOnUse">
-        <rect width="160" height="160" filter="url(#grainNoise)" />
+        <path [attr.d]="grain.light" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.65" />
+        <path [attr.d]="grain.dark" stroke="#101827" stroke-width="0.8" stroke-linecap="round" opacity="0.65" />
       </pattern>
 
-      <filter id="lampGlow" x="-150%" y="-150%" width="400%" height="400%">
-        <feGaussianBlur stdDeviation="3.5" />
-      </filter>
     </defs>
 
     <!-- Sky -->
@@ -210,16 +239,14 @@
     </g>
 
     <!-- Multi-speed cloud bands -->
-    <g *ngIf="showClouds" class="clouds-layer" filter="url(#softBlur)">
+    <g *ngIf="showClouds" class="clouds-layer">
       <g class="cloud-band-far">
         <ellipse cx="260" cy="188" rx="300" ry="42" class="cloud-puff" />
         <ellipse cx="700" cy="138" rx="260" ry="30" class="cloud-puff subtle" />
       </g>
       <g class="cloud-band-near">
-        <path
-          d="M-80 280 C280 220 640 160 1000 112 C1230 82 1380 48 1520 32 L1520 132 C1250 162 930 218 560 272 C280 312 80 332 -80 350 Z"
-          class="cloud-streak-primary"
-        />
+        <ellipse cx="720" cy="185" rx="940" ry="62" transform="rotate(-8 720 185)"
+          class="cloud-streak-primary" />
         <ellipse cx="1090" cy="236" rx="340" ry="48" class="cloud-puff" />
       </g>
     </g>
@@ -242,7 +269,7 @@
     </g>
 
     <!-- Wisconsin State Capitol (Centerpiece) -->
-    <g class="capitol-group">
+    <g id="capitol-group" class="capitol-group">
       <line x1="720" y1="276" x2="720" y2="304" stroke="#fff4c4" stroke-width="2.4" stroke-linecap="round" />
       <circle cx="720" cy="274" r="3.4" fill="#fff7cf" />
       <path d="M715 292 L725 292 L722 303 L718 303 Z" fill="#fff4c4" opacity="0.9" />
@@ -306,7 +333,10 @@
       <rect x="368" y="428" width="28" height="10" class="bldg-mid" />
       <line x1="402" y1="438" x2="402" y2="366" stroke="#7d8696" stroke-width="2.2" />
       <line x1="395" y1="396" x2="409" y2="396" stroke="#7d8696" stroke-width="1.2" opacity="0.7" />
-      <circle cx="402" cy="366" r="4" fill="#ff594d" filter="url(#beaconGlow)" class="beacon-pulse" />
+      <g class="beacon-pulse">
+        <circle cx="402" cy="366" r="12" fill="url(#beaconHalo)" />
+        <circle cx="402" cy="366" r="4" fill="#ff594d" />
+      </g>
       <rect x="434" y="502" width="106" height="223" class="bldg-dark" />
       <rect x="532" y="522" width="84" height="203" class="bldg-mid" />
       <rect x="876" y="482" width="166" height="243" class="bldg-warm" />
@@ -329,13 +359,26 @@
           [attr.height]="face.h"
           [attr.fill]="face.glass ? 'url(#glassSheen)' : 'url(#facadeLight)'"
         />
+        <path class="facade-side" [attr.d]="face.side" fill="url(#facadeSideShade)" />
+        <path [attr.d]="face.cornice" fill="none" stroke="#d5c4ab" stroke-width="0.85" opacity="0.4" />
+        <path *ngIf="!face.glass" [attr.d]="face.weathering" fill="none" stroke="#d1bea5" stroke-width="0.55" opacity="0.13" />
         <path [attr.d]="face.joints" fill="none" stroke="#101a28" stroke-width="0.8" opacity="0.32" />
         <path [attr.d]="face.edges" fill="none" stroke="#d2c2a9" stroke-width="0.8" opacity="0.27" />
       </g>
     </g>
 
+    <!-- Recessed frames and unlit glass give the illuminated panes depth. -->
+    <g class="window-recesses">
+      <path [attr.d]="windowFrames.recesses" fill="#101a28" opacity="0.68" />
+      <path [attr.d]="windowFrames.panes" fill="#34465a" opacity="0.63" />
+    </g>
+
     <!-- Illuminated Building Windows aligned with facade grids + subtle blinds/desk depth -->
-    <g class="windows-layer" filter="url(#windowHalation)">
+    <g id="shoreline-windows" class="windows-layer">
+      <g fill="none" stroke-linejoin="round" class="window-halos">
+        <path [attr.d]="windowHalos.warm" stroke="#ffd79a" stroke-width="3.5" opacity="0.16" />
+        <path [attr.d]="windowHalos.cool" stroke="#aac8eb" stroke-width="3.5" opacity="0.12" />
+      </g>
       <g *ngFor="let win of windows">
         <rect
           [attr.x]="win.x"
@@ -344,7 +387,7 @@
           [attr.height]="win.h"
           rx="1"
           [attr.opacity]="win.opacity"
-          [attr.fill]="win.warm ? '#ffe1a6' : '#a8c6e8'"
+          [attr.fill]="win.color"
           [class.window-living]="win.living"
           [style.--win-duration]="win.cycleDuration ? win.cycleDuration + 's' : null"
           [style.--win-delay]="win.cycleDelay ? win.cycleDelay + 's' : null"
@@ -372,6 +415,7 @@
       </g>
     </g>
 
+    <path [attr.d]="windowFrames.highlights" fill="none" stroke="#c6d6df" stroke-width="0.65" opacity="0.24" />
     <rect x="0" y="440" width="1440" height="280" fill="url(#cityHaze)" />
 
     <!-- Shoreline foliage silhouettes flanking Monona Terrace -->
@@ -386,7 +430,7 @@
 
     <!-- Monona Terrace -->
     <g class="monona-terrace">
-      <path
+      <path id="terrace-body"
         d="M326 725 L326 626 Q390 612 480 618 L960 618 Q1050 612 1114 626 L1114 725 Z"
         fill="url(#terraceBody)"
       />
@@ -395,6 +439,7 @@
       <rect x="930" y="610" width="44" height="115" rx="14" fill="#3a3330" />
       <path d="M330 626 Q720 604 1110 626" fill="none" stroke="#e8c88d" stroke-width="2" opacity="0.48" />
       <path d="M330 631 Q720 609 1110 631" fill="none" stroke="#1b1818" stroke-width="1.5" opacity="0.65" />
+      <g id="terrace-lights">
       <g *ngFor="let ax of terraceArches; let idx = index">
         <path
           [attr.d]="'M' + ax + ' 698 L' + ax + ' 664 Q' + (ax + 24) + ' 632 ' + (ax + 48) + ' 664 L' + (ax + 48) + ' 698 Z'"
@@ -410,19 +455,19 @@
         <line [attr.x1]="ax + 36" y1="654" [attr.x2]="ax + 36" y2="698" stroke="#2c2420" stroke-width="0.8" opacity="0.4" />
         <line [attr.x1]="ax" y1="678" [attr.x2]="ax + 48" y2="678" stroke="#2c2420" stroke-width="0.9" opacity="0.45" />
       </g>
+      </g>
       <rect x="334" y="704" width="772" height="4" rx="2" fill="#f7cf84" opacity="0.52" />
     </g>
 
     <!-- Warm waterfront lamppost pools -->
-    <g class="shore-lamps">
+    <g id="shoreline-lights" class="shore-lamps">
       <circle
         *ngFor="let lx of shorelineLamps; let idx = index"
         [attr.cx]="lx"
         cy="716"
         r="7"
-        fill="#ffd992"
-        opacity="0.42"
-        filter="url(#lampGlow)"
+        fill="url(#lampHalo)"
+        opacity="0.65"
         class="lamp-halo"
         [style.--lamp-duration]="(8 + (idx % 5) * 2.5) + 's'"
         [style.--lamp-delay]="(-idx * 1.7) + 's'"
@@ -437,6 +482,13 @@
     <!-- Lake Monona -->
     <rect class="lake-water" x="0" y="728" width="1440" height="172" fill="url(#waterGrad)" />
     <g clip-path="url(#lakeClip)">
+    <g class="skyline-reflection" mask="url(#reflectionMask)">
+      <g mask="url(#rippleBreakup)">
+        <g filter="url(#waterDistortion)">
+          <use href="#shoreline-reflection-geometry" transform="translate(0 1456) scale(1 -1)" />
+        </g>
+      </g>
+    </g>
     <g class="water-swells water-layer-1" fill="none" stroke="url(#swellLight)" stroke-linecap="round">
       <path d="M-25 748 Q90 745 186 748 T391 748 M978 751 Q1090 747 1190 751 T1470 750" stroke-width="1" />
       <path d="M-35 775 Q92 769 221 775 T480 774 M810 780 Q950 773 1078 780 T1470 778" stroke-width="1.4" />

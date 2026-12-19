@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { Subscription, combineLatest } from 'rxjs';
 import { DarkModeService } from '../services/dark-mode.service';
 import { MadisonWeather, WeatherEffect, WeatherService } from '../services/weather.service';
@@ -40,6 +40,7 @@ interface BuildingWindow {
   h: number;
   opacity: number;
   warm: boolean;
+  color: string;
   shadeHeight: number;
   deskGlow: boolean;
   living?: boolean;
@@ -55,6 +56,9 @@ interface FacadeDetail {
   glass: boolean;
   joints: string;
   edges: string;
+  side: string;
+  cornice: string;
+  weathering: string;
 }
 
 interface StrokeLayer {
@@ -98,6 +102,9 @@ interface Star {
   opacity: number;
 }
 
+const WARM_WINDOW_TONES = ['#ffe1a6', '#f5c487', '#fff0cf', '#edb77c'];
+const COOL_WINDOW_TONES = ['#a8c6e8', '#c4d8e5', '#94b3ce'];
+
 const BUILDING_FACES: BuildingFaceSpec[] = [
   { x: 0, y: 505, w: 112, h: 215, spacingX: 16, spacingY: 16, glass: false, seed: 1 },
   { x: 158, y: 555, w: 96, h: 165, spacingX: 13, spacingY: 15, glass: false, seed: 2 },
@@ -124,9 +131,14 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   ambientEnabled = true;
   weather: MadisonWeather;
 
+  readonly buildingFaces = BUILDING_FACES;
   readonly windows: BuildingWindow[] = this.buildSkylineWindows();
   readonly stars: Star[] = this.buildStars();
   readonly facadeDetails = this.buildFacadeDetails();
+  readonly windowFrames = this.buildWindowFrames();
+  readonly windowHalos = this.buildWindowHalos();
+  readonly reflectedWindows = this.buildReflectedWindows();
+  readonly grain = this.buildGrain();
   readonly reflectionLayers = this.buildReflectionLayers();
   readonly rippleLayers = this.buildRippleLayers();
   readonly terraceArches = [516, 572, 628, 684, 740, 796, 852];
@@ -210,7 +222,8 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
 
   constructor(
     private readonly weatherService: WeatherService,
-    private readonly darkModeService: DarkModeService
+    private readonly darkModeService: DarkModeService,
+    private readonly zone: NgZone
   ) {
     this.weather = this.weatherService.getWeatherSnapshot();
   }
@@ -325,7 +338,8 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     }
 
     if (!this.animationFrameId) {
-      this.animate(performance.now());
+      // Canvas frames do not change Angular bindings.
+      this.zone.runOutsideAngular(() => this.animate(performance.now()));
     }
   }
 
@@ -519,7 +533,21 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
         joints.push(`M${xx} ${y + 2}v${h - 4}`);
       }
       edges.push(`M${x + 1} ${y + 2}v${h - 4}`);
-      return { x, y, w, h, glass, joints: joints.join(' '), edges: edges.join(' ') };
+      const sideWidth = Math.round(w * (glass ? 0.12 : 0.16));
+      const side = `M${x + w - sideWidth} ${y + 3} L${x + w} ${y} V${y + h} L${x + w - sideWidth} ${y + h - 3} Z`;
+      const cornice = `M${x + 1} ${y + 2} H${x + w - 1} M${x + 1} ${y + 5} H${x + w - 1}`;
+      const marks: string[] = [];
+      if (!glass) {
+        for (let i = 0; i < Math.round(w * h / 220); i++) {
+          const seed = x * 7 + i * 11;
+          const mx = x + 2 + seededFraction(seed + 1) * (w - 12);
+          const my = y + 7 + seededFraction(seed + 2) * (h - 12);
+          const length = 1 + seededFraction(seed + 3) * 6;
+          marks.push(`M${mx.toFixed(1)} ${my.toFixed(1)}h${length.toFixed(1)}`);
+        }
+      }
+      return { x, y, w, h, glass, joints: joints.join(' '), edges: edges.join(' '),
+        side, cornice, weathering: marks.join(' ') };
     };
 
     const faces = BUILDING_FACES.map(({ x, y, w, h, spacingX, spacingY, glass }) =>
@@ -527,6 +555,60 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     );
 
     return [...faces, buildFace(1126, 660, 178, 60, 14, 15, true)];
+  }
+
+  private buildGrain(): { light: string; dark: string } {
+    const light: string[] = [];
+    const dark: string[] = [];
+    for (let i = 0; i < 1200; i++) {
+      const x = (seededFraction(i * 3 + 1) * 160).toFixed(1);
+      const y = (seededFraction(i * 3 + 2) * 160).toFixed(1);
+      (i % 2 ? light : dark).push(`M${x} ${y}h0.1`);
+    }
+    return { light: light.join(' '), dark: dark.join(' ') };
+  }
+
+  private buildWindowFrames(): { recesses: string; panes: string; highlights: string } {
+    const recesses: string[] = [];
+    const panes: string[] = [];
+    const highlights: string[] = [];
+    for (const face of BUILDING_FACES) {
+      const cols = Math.floor((face.w - 4) / face.spacingX);
+      const rows = Math.floor((face.h - 4) / face.spacingY);
+      const w = Math.max(5, Math.min(8, face.spacingX - 6));
+      const h = Math.max(6, Math.min(9, face.spacingY - 6));
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const x = face.x + col * face.spacingX + Math.floor((face.spacingX - w) / 2);
+          const y = face.y + row * face.spacingY + Math.floor((face.spacingY - h) / 2);
+          recesses.push(`M${x - 1} ${y - 1}h${w + 2}v${h + 2}h-${w + 2}Z`);
+          panes.push(`M${x} ${y}h${w}v${h}h-${w}Z`);
+          if (seededFraction(face.seed * 83 + row * 17 + col) > 0.42) {
+            highlights.push(`M${x} ${y + h + 1}h${w} M${x + 1} ${y + 1}l${Math.min(3, w - 2)} 1.5`);
+          }
+        }
+      }
+    }
+    return { recesses: recesses.join(' '), panes: panes.join(' '), highlights: highlights.join(' ') };
+  }
+
+  private buildReflectedWindows(): { color: string; path: string }[] {
+    const groups = new Map<string, string[]>();
+    for (const win of this.windows) {
+      const paths = groups.get(win.color) ?? [];
+      paths.push(`M${win.x} ${win.y}h${win.w}v${win.h}h-${win.w}Z`);
+      groups.set(win.color, paths);
+    }
+    return Array.from(groups, ([color, paths]) => ({ color, path: paths.join(' ') }));
+  }
+
+  private buildWindowHalos(): { warm: string; cool: string } {
+    const warm: string[] = [];
+    const cool: string[] = [];
+    for (const win of this.windows) {
+      (win.warm ? warm : cool).push(`M${win.x} ${win.y}h${win.w}v${win.h}h-${win.w}Z`);
+    }
+    return { warm: warm.join(' '), cool: cool.join(' ') };
   }
 
   private buildReflectionLayers(): StrokeLayer[] {
@@ -591,13 +673,18 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
           const shadeFrac = seededFraction(face.seed * 3000 + r * 19 + c * 11);
           const shadeHeight = shadeFrac > 0.65 ? Math.round(paneH * (0.25 + shadeFrac * 0.35)) : 0;
 
+          const warm = frac > 0.48;
+          const tones = warm ? WARM_WINDOW_TONES : COOL_WINDOW_TONES;
+          const tone = Math.floor(seededFraction(face.seed * 101 + (Math.floor(c / 2) * 7 + r * 31)) * tones.length);
+
           wins.push({
             x: face.x + c * face.spacingX + insetX,
             y: face.y + r * face.spacingY + insetY,
             w: paneW,
             h: paneH,
             opacity: frac > 0.8 ? 0.88 : frac > 0.58 ? 0.58 : 0.28,
-            warm: frac > 0.48,
+            warm,
+            color: tones[tone],
             shadeHeight,
             deskGlow: frac > 0.78 && !face.glass,
             living: isLiving,

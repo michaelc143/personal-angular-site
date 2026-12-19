@@ -26,6 +26,7 @@
   --water-1: #0c1728;
   --water-2: #050a14;
   --haze-color: #667e9d;
+  --cloud-color: #2d3e56;
   --window-opacity: 1;
   --grain-opacity: 0.032;
 }
@@ -64,6 +65,7 @@
   --water-1: #0c1728;
   --water-2: #050a14;
   --haze-color: #667e9d;
+  --cloud-color: #2d3e56;
   --window-opacity: 1;
 
   .skyline-back rect,
@@ -73,8 +75,8 @@
   .bldg-warm { fill: #242d3f; }
   .bldg-trim { fill: #39455c; }
   .shore-trees circle { fill: #0b1322; }
-  .cloud-streak-primary { fill: #2d3e56; opacity: 0.45; }
-  .cloud-puff { fill: #23334a; opacity: 0.42; &.subtle { opacity: 0.25; } }
+  .cloud-streak-primary { fill: url(#cloudPuffShade); opacity: 0.45; }
+  .cloud-puff { fill: url(#cloudPuffShade); opacity: 0.42; &.subtle { opacity: 0.25; } }
   .shoreline { fill: #080d17; }
   .water-ripples { stroke: #bed2f0; }
   .boat-hull { fill: #0a1220; }
@@ -109,6 +111,7 @@
   --water-1: #697d95;
   --water-2: #8b817a;
   --haze-color: #e2c8ae;
+  --cloud-color: #5a4b52;
   --window-opacity: 0.32;
 
   .skyline-back rect,
@@ -118,8 +121,8 @@
   .bldg-warm { fill: #695a4e; }
   .bldg-trim { fill: #8d7c6d; }
   .shore-trees circle { fill: #201f24; }
-  .cloud-streak-primary { fill: #5a4b52; opacity: 0.48; }
-  .cloud-puff { fill: #6f5e62; opacity: 0.26; &.subtle { opacity: 0.18; } }
+  .cloud-streak-primary { fill: url(#cloudPuffShade); opacity: 0.48; }
+  .cloud-puff { fill: url(#cloudPuffShade); opacity: 0.26; &.subtle { opacity: 0.18; } }
   .shoreline { fill: #1b181b; }
   .water-ripples { stroke: #fff0dc; }
   .boat-hull { fill: #231e22; }
@@ -162,10 +165,6 @@
 
 .lamp-halo {
   animation: lampBreath var(--lamp-duration, 10s) ease-in-out var(--lamp-delay, 0s) infinite alternate;
-}
-
-.sensor-grain {
-  mix-blend-mode: soft-light;
 }
 
 .reflection-bars {
