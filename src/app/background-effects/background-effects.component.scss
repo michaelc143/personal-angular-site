@@ -4,9 +4,30 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
   background-color: #08101e;
-  transition: filter var(--duration-slow) var(--ease-standard),
-              background-color var(--duration-slow) var(--ease-standard);
+  transition:
+    filter var(--duration-slow, 1.2s) var(--ease-standard, ease),
+    background-color var(--duration-slow, 1.2s) var(--ease-standard, ease);
+
+  --sky-0: #040914;
+  --sky-1: #0b1526;
+  --sky-2: #16263d;
+  --sky-3: #22344d;
+  --sky-4: #2c3e55;
+  --halo-core: #ffe7b0;
+  --halo-mid: #ffd58a;
+  --halo-opacity: 0.28;
+  --celestial-color: #fff2cc;
+  --celestial-opacity: 0.14;
+  --mist-color: #3c4c63;
+  --mist-alpha: 0.34;
+  --water-0: #132238;
+  --water-1: #0c1728;
+  --water-2: #050a14;
+  --haze-color: #667e9d;
+  --window-opacity: 1;
+  --grain-opacity: 0.032;
 }
 
 .madison-svg {
@@ -15,63 +36,53 @@
   width: 100%;
   height: 100%;
   display: block;
+  transform: translateZ(0);
 }
 
 .skyline-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: background var(--duration-slow) var(--ease-standard);
+  transition: background var(--duration-slow, 1.2s) var(--ease-standard, ease);
 }
 
 /* Night / Dark mode moody atmosphere */
 .sky-night {
+  --sky-0: #040914;
+  --sky-1: #0b1526;
+  --sky-2: #16263d;
+  --sky-3: #22344d;
+  --sky-4: #2c3e55;
+  --halo-core: #ffe7b0;
+  --halo-mid: #ffd58a;
+  --halo-opacity: 0.3;
+  --celestial-color: #dce9ff;
+  --celestial-opacity: 0.16;
+  --mist-color: #3c4c63;
+  --mist-alpha: 0.34;
+  --water-0: #132238;
+  --water-1: #0c1728;
+  --water-2: #050a14;
+  --haze-color: #667e9d;
+  --window-opacity: 1;
+
   .skyline-back rect,
-  .skyline-back polygon {
-    fill: #0b1424;
-  }
-
-  .bldg-dark {
-    fill: #10192b;
-  }
-
-  .bldg-mid {
-    fill: #1a2438;
-  }
-
-  .bldg-warm {
-    fill: #242d3f;
-  }
-
-  .bldg-trim {
-    fill: #39455c;
-  }
-
-  .shore-trees circle {
-    fill: #0b1322;
-  }
-
-  .cloud-streak-primary {
-    fill: #2d3e56;
-    opacity: 0.45;
-  }
-
-  .cloud-puff {
-    fill: #23334a;
-    opacity: 0.42;
-
-    &.subtle {
-      opacity: 0.25;
-    }
-  }
-
-  .shoreline {
-    fill: #080d17;
-  }
-
-  .water-ripples line {
-    stroke: rgba(190, 210, 240, 0.14);
-  }
+  .skyline-back polygon { fill: #0b1424; }
+  .bldg-dark { fill: #10192b; }
+  .bldg-mid { fill: #1a2438; }
+  .bldg-warm { fill: #242d3f; }
+  .bldg-trim { fill: #39455c; }
+  .shore-trees circle { fill: #0b1322; }
+  .cloud-streak-primary { fill: #2d3e56; opacity: 0.45; }
+  .cloud-puff { fill: #23334a; opacity: 0.42; &.subtle { opacity: 0.25; } }
+  .shoreline { fill: #080d17; }
+  .water-ripples { stroke: #bed2f0; }
+  .boat-hull { fill: #0a1220; }
+  .boat-wake { stroke: rgba(215, 230, 255, 0.24); }
+  .boat-light { fill: #ffe6a8; }
+  .plane-body { fill: #dce7f7; opacity: 0.55; }
+  .plane-contrail { stroke: rgba(220, 232, 252, 0); }
+  .bird-flock { stroke: rgba(220, 232, 252, 0.45); }
 
   .skyline-scrim {
     background:
@@ -80,54 +91,43 @@
   }
 }
 
-/* Day / Light mode echoing the warm Madison sunset reference photo */
+/* Day / Light mode */
 .sky-day {
+  --sky-0: #5a6778;
+  --sky-1: #84909d;
+  --sky-2: #b0aea9;
+  --sky-3: #bdb1a4;
+  --sky-4: #c6b3a1;
+  --halo-core: #fff0c7;
+  --halo-mid: #f7c89c;
+  --halo-opacity: 0.22;
+  --celestial-color: #fff2d6;
+  --celestial-opacity: 0.2;
+  --mist-color: #f7c89c;
+  --mist-alpha: 0.32;
+  --water-0: #4c73a0;
+  --water-1: #697d95;
+  --water-2: #8b817a;
+  --haze-color: #e2c8ae;
+  --window-opacity: 0.32;
+
   .skyline-back rect,
-  .skyline-back polygon {
-    fill: #2b272c;
-  }
-
-  .bldg-dark {
-    fill: #20212a;
-  }
-
-  .bldg-mid {
-    fill: #3c3638;
-  }
-
-  .bldg-warm {
-    fill: #695a4e;
-  }
-
-  .bldg-trim {
-    fill: #8d7c6d;
-  }
-
-  .shore-trees circle {
-    fill: #201f24;
-  }
-
-  .cloud-streak-primary {
-    fill: #5a4b52;
-    opacity: 0.48;
-  }
-
-  .cloud-puff {
-    fill: #6f5e62;
-    opacity: 0.26;
-
-    &.subtle {
-      opacity: 0.18;
-    }
-  }
-
-  .shoreline {
-    fill: #1b181b;
-  }
-
-  .water-ripples line {
-    stroke: rgba(255, 240, 220, 0.22);
-  }
+  .skyline-back polygon { fill: #2b272c; }
+  .bldg-dark { fill: #20212a; }
+  .bldg-mid { fill: #3c3638; }
+  .bldg-warm { fill: #695a4e; }
+  .bldg-trim { fill: #8d7c6d; }
+  .shore-trees circle { fill: #201f24; }
+  .cloud-streak-primary { fill: #5a4b52; opacity: 0.48; }
+  .cloud-puff { fill: #6f5e62; opacity: 0.26; &.subtle { opacity: 0.18; } }
+  .shoreline { fill: #1b181b; }
+  .water-ripples { stroke: #fff0dc; }
+  .boat-hull { fill: #231e22; }
+  .boat-wake { stroke: rgba(255, 244, 224, 0.35); }
+  .boat-light { fill: #fff3c7; }
+  .plane-body { fill: #f6efe4; opacity: 0.72; }
+  .plane-contrail { stroke: rgba(255, 250, 242, 0.34); }
+  .bird-flock { stroke: rgba(48, 42, 46, 0.55); }
 
   .skyline-scrim {
     background:
@@ -136,14 +136,111 @@
   }
 }
 
+.sky-sunset {
+  --sky-0: #5d6868;
+  --sky-1: #ac9c8e;
+  --sky-2: #e3a27a;
+  --sky-3: #e8946e;
+  --sky-4: #cf8167;
+  --halo-opacity: 0.34;
+  --celestial-opacity: 0.26;
+  --window-opacity: 0.55;
+}
+
+.windows-layer {
+  opacity: var(--window-opacity);
+  transition: opacity var(--duration-slow, 1.2s) var(--ease-standard, ease);
+}
+
+.window-living {
+  animation: windowOccupancy var(--win-duration, 42s) ease-in-out var(--win-delay, 0s) infinite;
+}
+
+.terrace-arch-glow {
+  animation: archBreath 18s ease-in-out var(--arch-delay, 0s) infinite alternate;
+}
+
+.lamp-halo {
+  animation: lampBreath var(--lamp-duration, 10s) ease-in-out var(--lamp-delay, 0s) infinite alternate;
+}
+
+.sensor-grain {
+  mix-blend-mode: soft-light;
+}
+
+.reflection-bars {
+  opacity: 0.48;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shimmerPulse 7.5s ease-in-out infinite alternate;
+}
+
+.water-layer-0 { animation: waterDriftA 18s ease-in-out infinite alternate; will-change: transform; }
+.water-layer-1 { animation: waterDriftB 24s ease-in-out infinite alternate; will-change: transform; }
+.water-layer-2 { animation: waterDriftC 31s ease-in-out infinite alternate; will-change: transform; }
+
+.lake-boat {
+  animation: boatCruise 140s linear -45s infinite;
+  will-change: transform;
+}
+
+/* Traffic along the waterfront road */
+.car-east {
+  animation: driveEast var(--car-duration, 34s) linear var(--car-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.car-west {
+  animation: driveWest var(--car-duration, 36s) linear var(--car-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.car-hull {
+  fill: var(--car-paint, #445770);
+}
+
+.car-beam {
+  opacity: 0.7;
+}
+
+/* Occasional planes */
+.plane-pass {
+  animation: flyPass var(--plane-duration, 120s) linear var(--plane-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.plane-strobe {
+  fill: #fff6d6;
+  animation: planeStrobe 2.2s steps(1, end) infinite;
+}
+
+.birds-layer {
+  animation: birdGlide 72s linear -19s infinite;
+  will-change: transform;
+}
+
 /* Weather mood adjustments */
 .sky-fog {
+  --mist-alpha: 0.58;
+  --celestial-opacity: 0.05;
+
   .madison-svg {
     filter: saturate(0.7) contrast(0.94);
   }
 }
 
+.sky-rain,
 .sky-storm {
+  --mist-alpha: 0.46;
+
+  .car-beam {
+    opacity: 1;
+  }
+}
+
+.sky-storm {
+  --celestial-opacity: 0.02;
+
   .madison-svg {
     filter: brightness(0.84) contrast(1.06);
   }
@@ -158,27 +255,113 @@
   display: block;
 }
 
-/* Gentle SVG animations */
-.clouds-layer {
-  animation: cloudDrift 48s ease-in-out infinite alternate;
+/* Multi-speed cloud parallax */
+.cloud-band-far {
+  animation: cloudDriftFar 64s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cloud-band-near {
+  animation: cloudDriftNear 42s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .beacon-pulse {
-  animation: beaconBlink 2.8s ease-in-out infinite;
+  animation: beaconDoubleBlink 4.2s linear infinite;
 }
 
 .star-dot {
   animation: starTwinkle 4.5s ease-in-out infinite alternate;
 }
 
-@keyframes cloudDrift {
-  0% { transform: translateX(-18px); }
-  100% { transform: translateX(18px); }
+@keyframes cloudDriftFar {
+  0% { transform: translateX(-24px); }
+  100% { transform: translateX(24px); }
 }
 
-@keyframes beaconBlink {
-  0%, 40%, 100% { opacity: 1; }
-  55%, 70% { opacity: 0.35; }
+@keyframes cloudDriftNear {
+  0% { transform: translateX(18px); }
+  100% { transform: translateX(-22px); }
+}
+
+@keyframes waterDriftA {
+  0% { transform: translateX(-5px); }
+  100% { transform: translateX(5px); }
+}
+
+@keyframes waterDriftB {
+  0% { transform: translateX(7px); }
+  100% { transform: translateX(-7px); }
+}
+
+@keyframes waterDriftC {
+  0% { transform: translateX(-9px); }
+  100% { transform: translateX(9px); }
+}
+
+@keyframes shimmerPulse {
+  0% { opacity: 0.36; transform: translateX(-2px); }
+  100% { opacity: 0.58; transform: translateX(3px); }
+}
+
+@keyframes windowOccupancy {
+  0%, 72%, 100% { opacity: 0.85; }
+  78%, 92% { opacity: 0.14; }
+}
+
+@keyframes archBreath {
+  0% { opacity: 0.78; }
+  100% { opacity: 0.96; }
+}
+
+@keyframes lampBreath {
+  0% { opacity: 0.28; }
+  100% { opacity: 0.52; }
+}
+
+@keyframes boatCruise {
+  0% { transform: translate(-160px, 806px); }
+  100% { transform: translate(1620px, 806px); }
+}
+
+@keyframes driveEast {
+  0% { transform: translateX(-60px); }
+  100% { transform: translateX(1520px); }
+}
+
+@keyframes driveWest {
+  0% { transform: translateX(1520px); }
+  100% { transform: translateX(-60px); }
+}
+
+@keyframes flyPass {
+  0%, 6% {
+    transform: var(--plane-from);
+    opacity: 0;
+  }
+  10%, 34% {
+    opacity: 1;
+  }
+  39%, 100% {
+    transform: var(--plane-to);
+    opacity: 0;
+  }
+}
+
+@keyframes planeStrobe {
+  0%, 8%, 100% { opacity: 0.15; }
+  2%, 5% { opacity: 1; }
+}
+
+@keyframes birdGlide {
+  0% { transform: translate(-80px, 240px); }
+  50% { transform: translate(760px, 196px); }
+  100% { transform: translate(1560px, 228px); }
+}
+
+@keyframes beaconDoubleBlink {
+  0%, 4%, 14%, 18%, 100% { opacity: 1; }
+  6%, 12%, 20%, 96% { opacity: 0.16; }
 }
 
 @keyframes starTwinkle {
@@ -186,10 +369,46 @@
   100% { opacity: 0.9; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .clouds-layer,
+.ambient-off {
+  .cloud-band-far,
+  .cloud-band-near,
   .beacon-pulse,
-  .star-dot {
+  .star-dot,
+  .window-living,
+  .terrace-arch-glow,
+  .lamp-halo,
+  .reflection-bars,
+  .water-layer-0,
+  .water-layer-1,
+  .water-layer-2,
+  .lake-boat,
+  .car-east,
+  .car-west,
+  .plane-pass,
+  .plane-strobe,
+  .birds-layer {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-band-far,
+  .cloud-band-near,
+  .beacon-pulse,
+  .star-dot,
+  .window-living,
+  .terrace-arch-glow,
+  .lamp-halo,
+  .reflection-bars,
+  .water-layer-0,
+  .water-layer-1,
+  .water-layer-2,
+  .lake-boat,
+  .car-east,
+  .car-west,
+  .plane-pass,
+  .plane-strobe,
+  .birds-layer {
     animation: none;
   }
 

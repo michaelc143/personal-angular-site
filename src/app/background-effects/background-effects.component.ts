@@ -14,6 +14,25 @@ interface Particle {
   phase: number;
 }
 
+interface WaterSplash {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  alpha: number;
+}
+
+interface BuildingFaceSpec {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  spacingX: number;
+  spacingY: number;
+  glass: boolean;
+  seed: number;
+}
+
 interface BuildingWindow {
   x: number;
   y: number;
@@ -21,6 +40,54 @@ interface BuildingWindow {
   h: number;
   opacity: number;
   warm: boolean;
+  shadeHeight: number;
+  deskGlow: boolean;
+  living?: boolean;
+  cycleDuration?: number;
+  cycleDelay?: number;
+}
+
+interface FacadeDetail {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  glass: boolean;
+  joints: string;
+  edges: string;
+}
+
+interface StrokeLayer {
+  path: string;
+  opacity: number;
+  width: number;
+  color?: string;
+}
+
+interface TrafficCar {
+  direction: 'east' | 'west';
+  y: number;
+  length: number;
+  duration: number;
+  delay: number;
+  warmLight: boolean;
+}
+
+interface FlightPlane {
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  angle: number;
+  scale: number;
+  duration: number;
+  delay: number;
+  showContrail: boolean;
+}
+
+function seededFraction(seed: number): number {
+  const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return value - Math.floor(value);
 }
 
 interface Star {
@@ -30,6 +97,18 @@ interface Star {
   phase: number;
   opacity: number;
 }
+
+const BUILDING_FACES: BuildingFaceSpec[] = [
+  { x: 0, y: 505, w: 112, h: 215, spacingX: 16, spacingY: 16, glass: false, seed: 1 },
+  { x: 158, y: 555, w: 96, h: 165, spacingX: 13, spacingY: 15, glass: false, seed: 2 },
+  { x: 256, y: 548, w: 76, h: 172, spacingX: 13, spacingY: 15, glass: true, seed: 3 },
+  { x: 334, y: 458, w: 96, h: 262, spacingX: 14, spacingY: 15, glass: false, seed: 4 },
+  { x: 434, y: 502, w: 106, h: 218, spacingX: 13, spacingY: 15, glass: true, seed: 5 },
+  { x: 532, y: 522, w: 84, h: 198, spacingX: 12, spacingY: 15, glass: false, seed: 6 },
+  { x: 876, y: 482, w: 166, h: 238, spacingX: 16, spacingY: 15, glass: false, seed: 7 },
+  { x: 1044, y: 488, w: 92, h: 232, spacingX: 14, spacingY: 15, glass: true, seed: 8 },
+  { x: 1296, y: 482, w: 144, h: 238, spacingX: 16, spacingY: 16, glass: false, seed: 9 }
+];
 
 @Component({
   selector: 'app-background-effects',
@@ -47,25 +126,28 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
 
   readonly windows: BuildingWindow[] = this.buildSkylineWindows();
   readonly stars: Star[] = this.buildStars();
+  readonly facadeDetails = this.buildFacadeDetails();
+  readonly reflectionLayers = this.buildReflectionLayers();
+  readonly rippleLayers = this.buildRippleLayers();
   readonly terraceArches = [516, 572, 628, 684, 740, 796, 852];
-  readonly domeColumns = [656, 668, 680, 692, 704, 716, 728, 740, 752, 764, 776];
+  readonly domeColumns = [652, 663, 674, 685, 696, 707, 718, 729, 740, 751, 762, 773, 784];
   readonly domeRibs = [
-    'M720 330 C692 355 676 385 671 412',
-    'M720 330 C704 358 693 386 690 412',
-    'M720 330 C714 358 709 386 708 412',
-    'M720 330 C726 358 731 386 732 412',
-    'M720 330 C736 358 747 386 750 412',
-    'M720 330 C748 355 764 385 769 412'
+    'M720 330 C688 354 670 384 665 412',
+    'M720 330 C700 356 689 385 686 412',
+    'M720 330 C711 357 706 385 705 412',
+    'M720 330 C729 357 734 385 735 412',
+    'M720 330 C740 356 751 385 754 412',
+    'M720 330 C752 354 770 384 775 412'
   ];
   readonly capitolReflectionBars = [
-    { x: 678, y: 738, w: 84, o: 0.36 },
-    { x: 668, y: 750, w: 104, o: 0.28 },
-    { x: 686, y: 764, w: 68, o: 0.24 },
-    { x: 662, y: 780, w: 116, o: 0.18 },
-    { x: 676, y: 798, w: 88, o: 0.15 },
-    { x: 656, y: 818, w: 128, o: 0.11 },
-    { x: 682, y: 840, w: 76, o: 0.08 },
-    { x: 668, y: 864, w: 104, o: 0.05 }
+    { x: 676, y: 738, w: 88, o: 0.36 },
+    { x: 664, y: 750, w: 112, o: 0.28 },
+    { x: 682, y: 764, w: 76, o: 0.24 },
+    { x: 658, y: 780, w: 124, o: 0.18 },
+    { x: 672, y: 798, w: 96, o: 0.15 },
+    { x: 652, y: 818, w: 136, o: 0.11 },
+    { x: 678, y: 840, w: 84, o: 0.08 },
+    { x: 666, y: 864, w: 108, o: 0.05 }
   ];
   readonly beaconReflectionBars = [
     { x: 392, y: 740, w: 20, o: 0.36 },
@@ -80,9 +162,42 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     { cx: 140, r: 16 }, { cx: 164, r: 20 }, { cx: 294, r: 18 }, { cx: 314, r: 15 },
     { cx: 1124, r: 17 }, { cx: 1146, r: 22 }, { cx: 1172, r: 15 }, { cx: 1248, r: 18 }
   ];
+  readonly trafficCars: TrafficCar[] = [
+    { direction: 'east', y: 722, length: 14, duration: 28, delay: -6, warmLight: true },
+    { direction: 'east', y: 722, length: 18, duration: 41, delay: -24, warmLight: true },
+    { direction: 'east', y: 722, length: 13, duration: 35, delay: -15, warmLight: false },
+    { direction: 'west', y: 726, length: 15, duration: 31, delay: -11, warmLight: true },
+    { direction: 'west', y: 726, length: 17, duration: 46, delay: -32, warmLight: true },
+    { direction: 'west', y: 726, length: 13, duration: 26, delay: -19, warmLight: false }
+  ];
+  readonly planes: FlightPlane[] = [
+    {
+      startX: -90,
+      startY: 195,
+      endX: 1540,
+      endY: 118,
+      angle: -2.7,
+      scale: 0.9,
+      duration: 118,
+      delay: -18,
+      showContrail: true
+    },
+    {
+      startX: 1530,
+      startY: 156,
+      endX: -80,
+      endY: 224,
+      angle: 2.4,
+      scale: 0.72,
+      duration: 164,
+      delay: -82,
+      showContrail: false
+    }
+  ];
 
   private ctx?: CanvasRenderingContext2D;
   private particles: Particle[] = [];
+  private splashes: WaterSplash[] = [];
   private animationFrameId?: number;
   private subs = new Subscription();
   private width = 0;
@@ -101,10 +216,12 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   }
 
   get skyClass(): string {
-    if (this.isDarkMode || !this.weather.isDay) {
-      return `sky-night sky-${this.weather.effect}`;
-    }
-    return `sky-day sky-${this.weather.effect}`;
+    const mode = this.isDarkMode || !this.weather.isDay ? 'sky-night' : 'sky-day';
+    const mood = !this.isDarkMode && this.weather.isDay && this.weather.effect === 'clear'
+      ? 'sky-sunset'
+      : `sky-${this.weather.effect}`;
+    const ambient = this.ambientEnabled ? 'ambient-on' : 'ambient-off';
+    return `${mode} ${mood} ${ambient}`;
   }
 
   get showClouds(): boolean {
@@ -115,6 +232,35 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
 
   get showStars(): boolean {
     return (this.isDarkMode || !this.weather.isDay) && this.weather.effect === 'clear';
+  }
+
+  get showBoat(): boolean {
+    return this.ambientEnabled &&
+      this.weather.effect !== 'storm' &&
+      this.weather.effect !== 'fog';
+  }
+
+  get showTraffic(): boolean {
+    return this.ambientEnabled && this.weather.effect !== 'fog';
+  }
+
+  get showPlanes(): boolean {
+    return this.ambientEnabled && this.weather.effect !== 'storm';
+  }
+
+  get showBirds(): boolean {
+    return this.ambientEnabled &&
+      !this.isDarkMode &&
+      this.weather.isDay &&
+      (this.weather.effect === 'clear' || this.weather.effect === 'cloudy');
+  }
+
+  get celestialCx(): number {
+    return this.isDarkMode || !this.weather.isDay ? 1140 : 310;
+  }
+
+  get celestialCy(): number {
+    return this.isDarkMode || !this.weather.isDay ? 155 : 225;
   }
 
   ngAfterViewInit(): void {
@@ -136,6 +282,7 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
         this.ambientEnabled = ambient;
         if (effectChanged || this.particles.length === 0) {
           this.createParticles(weather.effect);
+          this.splashes = [];
         }
         this.syncAnimationState();
       })
@@ -171,13 +318,7 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     const reduced = this.mediaQuery?.matches ?? false;
     const shouldAnimate = this.ambientEnabled && !reduced && !document.hidden && !!this.ctx;
 
-    if (!shouldAnimate) {
-      this.stopAnimation();
-      this.clearCanvas();
-      return;
-    }
-
-    if (this.weather.effect === 'clear') {
+    if (!shouldAnimate || this.weather.effect === 'clear') {
       this.stopAnimation();
       this.clearCanvas();
       return;
@@ -234,7 +375,6 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
         };
       }
       if (effect === 'cloudy') {
-        // Gentle faint ambient flurries/dust for calm overcast atmosphere
         return {
           x: Math.random() * this.width,
           y: Math.random() * this.height,
@@ -245,7 +385,6 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
           phase: Math.random() * Math.PI * 2
         };
       }
-      // Snow
       return {
         x: Math.random() * this.width,
         y: Math.random() * this.height,
@@ -265,6 +404,9 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     ctx.clearRect(0, 0, this.width, this.height);
     const effect = this.weather.effect;
     const isBrightDay = !this.isDarkMode && this.weather.isDay;
+    // Match the SVG's xMidYMax slice transform when placing rain splashes.
+    const sceneScale = Math.max(this.width / 1440, this.height / 900);
+    const waterTop = Math.max(0, this.height + (728 - 900) * sceneScale);
 
     if (effect === 'storm') {
       if (now - this.lastFlashAt > 7000 + Math.random() * 6000) {
@@ -291,8 +433,31 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
         p.x += p.speedX;
         p.y += p.speedY;
         if (p.y > this.height + 20 || p.x < -20) {
+          if (p.y >= waterTop && this.splashes.length < 36 && Math.random() < 0.35) {
+            this.splashes.push({
+              x: p.x,
+              y: waterTop + Math.random() * (this.height - waterTop),
+              radius: 1,
+              maxRadius: effect === 'storm' ? 14 : 10,
+              alpha: 0.24
+            });
+          }
           p.y = -20 - Math.random() * 80;
           p.x = Math.random() * (this.width + 120);
+        }
+      }
+
+      ctx.lineWidth = 0.9;
+      for (let i = this.splashes.length - 1; i >= 0; i--) {
+        const s = this.splashes[i];
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        ctx.ellipse(s.x, s.y, s.radius * 1.8, s.radius * 0.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        s.radius += 0.45;
+        s.alpha *= 0.92;
+        if (s.radius >= s.maxRadius || s.alpha < 0.02) {
+          this.splashes.splice(i, 1);
         }
       }
     } else if (effect === 'fog') {
@@ -310,7 +475,6 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
         if (p.x - p.size > this.width) p.x = -p.size;
       }
     } else {
-      // Snow or subtle overcast ambient drift
       ctx.fillStyle = isBrightDay ? '#ffffff' : '#e6eefc';
       for (const p of this.particles) {
         p.phase += 0.015;
@@ -335,54 +499,114 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     this.animationFrameId = requestAnimationFrame((ts) => this.animate(ts));
   }
 
-  private buildSkylineWindows(): BuildingWindow[] {
-    const wins: BuildingWindow[] = [];
-    const addGrid = (
-      startX: number,
-      startY: number,
-      cols: number,
-      rows: number,
-      gapX: number,
-      gapY: number,
+  private buildFacadeDetails(): FacadeDetail[] {
+    const buildFace = (
+      x: number,
+      y: number,
       w: number,
       h: number,
-      seed: number
-    ) => {
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const hash = Math.sin((seed + r * 31 + c * 17) * 12.9898) * 43758.5453;
-          const frac = hash - Math.floor(hash);
-          if (frac > 0.36) {
-            wins.push({
-              x: startX + c * gapX,
-              y: startY + r * gapY,
-              w,
-              h,
-              opacity: frac > 0.8 ? 0.88 : frac > 0.58 ? 0.58 : 0.28,
-              warm: frac > 0.48
-            });
-          }
-        }
+      spacingX: number,
+      spacingY: number,
+      glass: boolean
+    ): FacadeDetail => {
+      const joints: string[] = [];
+      const edges: string[] = [];
+      for (let yy = y + spacingY; yy < y + h; yy += spacingY) {
+        joints.push(`M${x + 1} ${yy}h${w - 2}`);
+        edges.push(`M${x + 2} ${yy + 1}h${w - 4}`);
       }
+      for (let xx = x + spacingX; xx < x + w; xx += spacingX) {
+        joints.push(`M${xx} ${y + 2}v${h - 4}`);
+      }
+      edges.push(`M${x + 1} ${y + 2}v${h - 4}`);
+      return { x, y, w, h, glass, joints: joints.join(' '), edges: edges.join(' ') };
     };
 
-    // Far left mid-rise
-    addGrid(14, 520, 6, 8, 16, 16, 8, 9, 1);
-    // Left cream mid-rise
-    addGrid(168, 566, 6, 7, 13, 15, 7, 9, 2);
-    // Left inner dark building
-    addGrid(266, 560, 4, 8, 13, 15, 6, 8, 3);
-    // Tall left tower (below beacon)
-    addGrid(348, 470, 5, 11, 14, 15, 8, 8, 4);
-    // Left-center mid blocks
-    addGrid(446, 512, 6, 8, 13, 15, 7, 8, 5);
-    addGrid(540, 535, 5, 6, 12, 15, 6, 8, 6);
-    // Right-center wide stone block
-    addGrid(892, 498, 9, 9, 16, 15, 8, 8, 7);
-    // Right-center darker glass tower
-    addGrid(1056, 502, 5, 10, 14, 15, 8, 8, 8);
-    // Far right warm block
-    addGrid(1308, 498, 7, 9, 16, 16, 8, 9, 9);
+    const faces = BUILDING_FACES.map(({ x, y, w, h, spacingX, spacingY, glass }) =>
+      buildFace(x, y, w, h, spacingX, spacingY, glass)
+    );
+
+    return [...faces, buildFace(1126, 660, 178, 60, 14, 15, true)];
+  }
+
+  private buildReflectionLayers(): StrokeLayer[] {
+    const warm: string[] = [];
+    const cool: string[] = [];
+    for (const [index, win] of this.windows.entries()) {
+      if (seededFraction(index + 20) < 0.42) continue;
+      for (let j = 0; j < 3; j++) {
+        const seed = index * 13 + j * 7 + 31;
+        const depth = seededFraction(seed);
+        const y = 732 + depth * depth * 163;
+        const spread = (y - 728) / 172;
+        const center = win.x + win.w / 2 + (seededFraction(seed + 1) - 0.5) * spread * 13;
+        const width = (2 + seededFraction(seed + 2) * 9) * (0.55 + spread);
+        (win.warm ? warm : cool).push(`M${center.toFixed(1)} ${y.toFixed(1)}h${width.toFixed(1)}`);
+      }
+    }
+    return [
+      { path: warm.join(' '), color: '#f3cf90', opacity: 0.25, width: 1.1 },
+      { path: cool.join(' '), color: '#b0c8e2', opacity: 0.18, width: 0.9 }
+    ];
+  }
+
+  private buildRippleLayers(): StrokeLayer[] {
+    const paths: string[][] = [[], [], []];
+    for (let i = 0; i < 560; i++) {
+      const depth = seededFraction(i * 5 + 101);
+      const x = seededFraction(i * 5 + 102) * 1440;
+      const y = 730 + depth * depth * 168;
+      const length = (2 + seededFraction(i * 5 + 103) * 24) * (0.35 + depth * 1.8);
+      const bend = (seededFraction(i * 5 + 104) - 0.5) * 1.4 * depth;
+      const layer = i % 3;
+      paths[layer].push(`M${x.toFixed(1)} ${y.toFixed(1)}q${(length / 2).toFixed(1)} ${bend.toFixed(1)} ${length.toFixed(1)} 0`);
+    }
+    return paths.map((path, i) => ({
+      path: path.join(' '),
+      opacity: [0.11, 0.16, 0.22][i],
+      width: [0.55, 0.7, 0.85][i]
+    }));
+  }
+
+  private buildSkylineWindows(): BuildingWindow[] {
+    const wins: BuildingWindow[] = [];
+    let livingCount = 0;
+
+    for (const face of BUILDING_FACES) {
+      const cols = Math.floor((face.w - 4) / face.spacingX);
+      const rows = Math.floor((face.h - 4) / face.spacingY);
+      const paneW = Math.max(5, Math.min(8, face.spacingX - 6));
+      const paneH = Math.max(6, Math.min(9, face.spacingY - 6));
+      const insetX = Math.floor((face.spacingX - paneW) / 2);
+      const insetY = Math.floor((face.spacingY - paneH) / 2);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const frac = seededFraction(face.seed * 1000 + r * 31 + c * 17);
+          if (frac <= 0.36) continue;
+
+          const isLiving = livingCount < 24 && frac > 0.74 && (r + c) % 3 === 0;
+          if (isLiving) livingCount++;
+
+          const shadeFrac = seededFraction(face.seed * 3000 + r * 19 + c * 11);
+          const shadeHeight = shadeFrac > 0.65 ? Math.round(paneH * (0.25 + shadeFrac * 0.35)) : 0;
+
+          wins.push({
+            x: face.x + c * face.spacingX + insetX,
+            y: face.y + r * face.spacingY + insetY,
+            w: paneW,
+            h: paneH,
+            opacity: frac > 0.8 ? 0.88 : frac > 0.58 ? 0.58 : 0.28,
+            warm: frac > 0.48,
+            shadeHeight,
+            deskGlow: frac > 0.78 && !face.glass,
+            living: isLiving,
+            cycleDuration: isLiving ? 26 + Math.round(frac * 58) : undefined,
+            cycleDelay: isLiving ? -Math.round(seededFraction(face.seed * 97 + r * 13 + c) * 40) : undefined
+          });
+        }
+      }
+    }
 
     return wins;
   }

@@ -6,53 +6,68 @@
     xmlns="http://www.w3.org/2000/svg"
   >
     <defs>
-      <!-- Dynamic Sky Gradients -->
-      <linearGradient id="skyGradNight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#040914" />
-        <stop offset="40%" stop-color="#0b1526" />
-        <stop offset="72%" stop-color="#16263d" />
-        <stop offset="92%" stop-color="#22344d" />
-        <stop offset="100%" stop-color="#2c3e55" />
-      </linearGradient>
-
-      <linearGradient id="skyGradSunset" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#5d6868" />
-        <stop offset="28%" stop-color="#ac9c8e" />
-        <stop offset="56%" stop-color="#e3a27a" />
-        <stop offset="80%" stop-color="#e8946e" />
-        <stop offset="100%" stop-color="#cf8167" />
-      </linearGradient>
-
-      <linearGradient id="skyGradDayCloudy" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#5a6778" />
-        <stop offset="45%" stop-color="#84909d" />
-        <stop offset="78%" stop-color="#b0aea9" />
-        <stop offset="100%" stop-color="#c6b3a1" />
+      <!-- CSS-driven Sky Gradient -->
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--sky-0)" />
+        <stop offset="40%" stop-color="var(--sky-1)" />
+        <stop offset="72%" stop-color="var(--sky-2)" />
+        <stop offset="92%" stop-color="var(--sky-3)" />
+        <stop offset="100%" stop-color="var(--sky-4)" />
       </linearGradient>
 
       <!-- Smooth radial atmospheric halo behind the Capitol dome -->
       <radialGradient id="capitolHalo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ffe7b0" stop-opacity="0.28" />
-        <stop offset="38%" stop-color="#ffd58a" stop-opacity="0.11" />
-        <stop offset="72%" stop-color="#ffd58a" stop-opacity="0.03" />
-        <stop offset="100%" stop-color="#ffd58a" stop-opacity="0" />
+        <stop offset="0%" stop-color="var(--halo-core)" stop-opacity="var(--halo-opacity)" />
+        <stop offset="42%" stop-color="var(--halo-mid)" stop-opacity="0.12" />
+        <stop offset="74%" stop-color="var(--halo-mid)" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="var(--halo-mid)" stop-opacity="0" />
       </radialGradient>
 
-      <!-- Subtle warm horizon mist behind the downtown ridge -->
-      <linearGradient id="horizonMistNight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2f435d" stop-opacity="0" />
-        <stop offset="100%" stop-color="#3c4c63" stop-opacity="0.34" />
-      </linearGradient>
+      <!-- Soft sun / moon atmospheric glow -->
+      <radialGradient id="celestialGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--celestial-color)" stop-opacity="var(--celestial-opacity)" />
+        <stop offset="45%" stop-color="var(--celestial-color)" stop-opacity="0.05" />
+        <stop offset="100%" stop-color="var(--celestial-color)" stop-opacity="0" />
+      </radialGradient>
 
-      <linearGradient id="horizonMistDay" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f7c89c" stop-opacity="0" />
-        <stop offset="100%" stop-color="#f7c89c" stop-opacity="0.32" />
+      <!-- Horizon mist behind the downtown ridge -->
+      <linearGradient id="horizonMist" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--mist-color)" stop-opacity="0" />
+        <stop offset="100%" stop-color="var(--mist-color)" stop-opacity="var(--mist-alpha)" />
       </linearGradient>
 
       <linearGradient id="capitolGlow" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#fff9e2" />
         <stop offset="52%" stop-color="#f0ddb2" />
         <stop offset="100%" stop-color="#c0a87d" />
+      </linearGradient>
+
+      <linearGradient id="domeStone" x1="0" y1="0.1" x2="1" y2="0.45">
+        <stop offset="0%" stop-color="#9b896e" />
+        <stop offset="19%" stop-color="#d9c49b" />
+        <stop offset="43%" stop-color="#fff0c7" />
+        <stop offset="64%" stop-color="#e7d2a7" />
+        <stop offset="87%" stop-color="#b39b76" />
+        <stop offset="100%" stop-color="#857459" />
+      </linearGradient>
+
+      <clipPath id="domeClip">
+        <path d="M664 412 C667 363 691 332 720 326 C749 332 773 363 776 412 Z" />
+      </clipPath>
+
+      <linearGradient id="facadeLight" x1="0" y1="0" x2="1" y2="0.18">
+        <stop offset="0%" stop-color="#e3d1b4" stop-opacity="0.11" />
+        <stop offset="38%" stop-color="#bdcbd5" stop-opacity="0.035" />
+        <stop offset="78%" stop-color="#101b2b" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="#080e19" stop-opacity="0.28" />
+      </linearGradient>
+
+      <linearGradient id="glassSheen" x1="0" y1="0" x2="0.9" y2="1">
+        <stop offset="0%" stop-color="#d4e4ef" stop-opacity="0.15" />
+        <stop offset="35%" stop-color="#a6bacb" stop-opacity="0.03" />
+        <stop offset="48%" stop-color="#e1e8e9" stop-opacity="0.09" />
+        <stop offset="70%" stop-color="#192a3d" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#0b1423" stop-opacity="0.18" />
       </linearGradient>
 
       <linearGradient id="terraceBody" x1="0" y1="0" x2="0" y2="1">
@@ -67,16 +82,24 @@
         <stop offset="100%" stop-color="#4a392c" stop-opacity="0.28" />
       </linearGradient>
 
-      <linearGradient id="waterNight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#132238" />
-        <stop offset="30%" stop-color="#0c1728" />
-        <stop offset="100%" stop-color="#050a14" />
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--water-0)" />
+        <stop offset="34%" stop-color="var(--water-1)" />
+        <stop offset="100%" stop-color="var(--water-2)" />
       </linearGradient>
 
-      <linearGradient id="waterDay" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#4c73a0" />
-        <stop offset="38%" stop-color="#697d95" />
-        <stop offset="100%" stop-color="#8b817a" />
+      <clipPath id="lakeClip">
+        <rect x="0" y="728" width="1440" height="172" />
+      </clipPath>
+      <linearGradient id="swellLight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#a6bfd6" stop-opacity="0" />
+        <stop offset="22%" stop-color="#a6bfd6" stop-opacity="0.24" />
+        <stop offset="60%" stop-color="#c1d2e0" stop-opacity="0.13" />
+        <stop offset="100%" stop-color="#a6bfd6" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="headlightBeam" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#fff0c2" stop-opacity="0" />
       </linearGradient>
 
       <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
@@ -91,28 +114,48 @@
         </feMerge>
       </filter>
 
+      <linearGradient id="cityHaze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--haze-color)" stop-opacity="0" />
+        <stop offset="62%" stop-color="var(--haze-color)" stop-opacity="0.035" />
+        <stop offset="100%" stop-color="var(--haze-color)" stop-opacity="0.09" />
+      </linearGradient>
+
+      <filter id="windowHalation" x="-5%" y="-5%" width="110%" height="110%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="glow" />
+        <feComponentTransfer in="glow" result="faintGlow">
+          <feFuncA type="linear" slope="0.24" />
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="faintGlow" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="reflectionSoft" x="-20%" y="-60%" width="140%" height="220%">
+        <feGaussianBlur stdDeviation="1.6" />
+      </filter>
+
+      <filter id="grainNoise" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="2" stitchTiles="stitch" />
+      </filter>
+
+      <pattern id="fineGrain" width="160" height="160" patternUnits="userSpaceOnUse">
+        <rect width="160" height="160" filter="url(#grainNoise)" />
+      </pattern>
+
       <filter id="lampGlow" x="-150%" y="-150%" width="400%" height="400%">
         <feGaussianBlur stdDeviation="3.5" />
       </filter>
     </defs>
 
     <!-- Sky -->
-    <rect
-      x="0"
-      y="0"
-      width="1440"
-      height="730"
-      [attr.fill]="(isDarkMode || !weather.isDay) ? 'url(#skyGradNight)' : (weather.effect === 'clear' ? 'url(#skyGradSunset)' : 'url(#skyGradDayCloudy)')"
-    />
+    <rect x="0" y="0" width="1440" height="730" fill="url(#skyGrad)" />
+
+    <!-- Subtle sun / moon glow -->
+    <circle [attr.cx]="celestialCx" [attr.cy]="celestialCy" r="190" fill="url(#celestialGlow)" />
 
     <!-- Horizon glow band for atmospheric depth -->
-    <rect
-      x="0"
-      y="430"
-      width="1440"
-      height="300"
-      [attr.fill]="(isDarkMode || !weather.isDay) ? 'url(#horizonMistNight)' : 'url(#horizonMistDay)'"
-    />
+    <rect x="0" y="430" width="1440" height="300" fill="url(#horizonMist)" />
 
     <!-- Stars on clear nights -->
     <g *ngIf="showStars" class="stars-layer">
@@ -128,25 +171,66 @@
       />
     </g>
 
-    <!-- Cloud bands (echoing the diagonal dusk streak in the Madison photo) -->
-    <g *ngIf="showClouds" class="clouds-layer" filter="url(#softBlur)">
+    <!-- Occasional planes approaching MSN -->
+    <g *ngIf="showPlanes" class="planes-layer">
+      <g
+        *ngFor="let plane of planes"
+        class="plane-pass"
+        [style.--plane-duration]="plane.duration + 's'"
+        [style.--plane-delay]="plane.delay + 's'"
+        [style.--plane-from]="'translate(' + plane.startX + 'px, ' + plane.startY + 'px) rotate(' + plane.angle + 'deg) scale(' + plane.scale + ')'"
+        [style.--plane-to]="'translate(' + plane.endX + 'px, ' + plane.endY + 'px) rotate(' + plane.angle + 'deg) scale(' + plane.scale + ')'"
+      >
+        <line
+          *ngIf="plane.showContrail"
+          x1="-56"
+          y1="0"
+          x2="-6"
+          y2="0"
+          class="plane-contrail"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
+        <path d="M-8 0 L6 -1.4 L13 0 L6 1.4 Z" class="plane-body" />
+        <path d="M-1 -1.2 L-5 -7.5 L-1 -7.5 L3 -1.2 Z" class="plane-body" />
+        <path d="M-1 1.2 L-5 7.5 L-1 7.5 L3 1.2 Z" class="plane-body" />
+        <circle cx="-6.5" cy="0" r="1.4" class="plane-strobe" />
+      </g>
+    </g>
+
+    <!-- Daytime distant birds -->
+    <g *ngIf="showBirds" class="birds-layer">
       <path
-        d="M-80 280 C280 220 640 160 1000 112 C1230 82 1380 48 1520 32 L1520 132 C1250 162 930 218 560 272 C280 312 80 332 -80 350 Z"
-        class="cloud-streak-primary"
+        d="M0 4 Q4 0 8 4 Q12 0 16 4 M22 10 Q25 7 28 10 Q31 7 34 10 M-18 11 Q-15 8 -12 11 Q-9 8 -6 11"
+        fill="none"
+        class="bird-flock"
+        stroke-width="1.1"
+        stroke-linecap="round"
       />
-      <ellipse cx="260" cy="188" rx="300" ry="42" class="cloud-puff" />
-      <ellipse cx="1090" cy="236" rx="340" ry="48" class="cloud-puff" />
-      <ellipse cx="700" cy="138" rx="260" ry="30" class="cloud-puff subtle" />
+    </g>
+
+    <!-- Multi-speed cloud bands -->
+    <g *ngIf="showClouds" class="clouds-layer" filter="url(#softBlur)">
+      <g class="cloud-band-far">
+        <ellipse cx="260" cy="188" rx="300" ry="42" class="cloud-puff" />
+        <ellipse cx="700" cy="138" rx="260" ry="30" class="cloud-puff subtle" />
+      </g>
+      <g class="cloud-band-near">
+        <path
+          d="M-80 280 C280 220 640 160 1000 112 C1230 82 1380 48 1520 32 L1520 132 C1250 162 930 218 560 272 C280 312 80 332 -80 350 Z"
+          class="cloud-streak-primary"
+        />
+        <ellipse cx="1090" cy="236" rx="340" ry="48" class="cloud-puff" />
+      </g>
     </g>
 
     <!-- Seamless radial glow behind the Capitol Dome -->
-    <circle cx="720" cy="430" r="240" fill="url(#capitolHalo)" />
+    <circle cx="720" cy="422" r="255" fill="url(#capitolHalo)" />
 
     <!-- Far horizon buildings behind main massing -->
     <g class="skyline-back">
       <rect x="0" y="535" width="90" height="190" />
       <rect x="92" y="560" width="54" height="165" />
-      <!-- Church steeple (far left) -->
       <polygon points="116,560 126,478 136,560" />
       <rect x="190" y="510" width="140" height="215" />
       <rect x="425" y="520" width="120" height="205" />
@@ -159,49 +243,50 @@
 
     <!-- Wisconsin State Capitol (Centerpiece) -->
     <g class="capitol-group">
-      <!-- Lantern cupola & golden Wisconsin statue -->
-      <line x1="720" y1="283" x2="720" y2="305" stroke="#fff4c4" stroke-width="2.5" stroke-linecap="round" />
-      <circle cx="720" cy="280" r="3.5" fill="#fff7cf" />
-      <rect x="708" y="304" width="24" height="24" rx="2" fill="url(#capitolGlow)" />
-      <line x1="714" y1="308" x2="714" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
-      <line x1="720" y1="308" x2="720" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
-      <line x1="726" y1="308" x2="726" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
-      <path d="M701 329 C701 314 739 314 739 329 Z" fill="#fff6cf" />
+      <line x1="720" y1="276" x2="720" y2="304" stroke="#fff4c4" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="720" cy="274" r="3.4" fill="#fff7cf" />
+      <path d="M715 292 L725 292 L722 303 L718 303 Z" fill="#fff4c4" opacity="0.9" />
+      <rect x="706" y="303" width="28" height="25" rx="2" fill="url(#capitolGlow)" />
+      <line x1="713" y1="307" x2="713" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
+      <line x1="720" y1="307" x2="720" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
+      <line x1="727" y1="307" x2="727" y2="324" stroke="#8f7d5e" stroke-width="1" opacity="0.5" />
+      <path d="M699 329 C699 313 741 313 741 329 Z" fill="#fff6cf" />
 
-      <!-- Main Ribbed Dome -->
       <path
-        d="M668 412 C670 364 692 332 720 326 C748 332 770 364 772 412 Z"
-        fill="url(#capitolGlow)"
+        d="M664 412 C667 363 691 332 720 326 C749 332 773 363 776 412 Z"
+        fill="url(#domeStone)"
       />
+      <g clip-path="url(#domeClip)" fill="none" stroke="#806f54" stroke-width="0.65" opacity="0.34">
+        <path d="M660 396 Q720 391 780 396 M663 381 Q720 375 777 381 M673 364 Q720 358 767 364 M687 347 Q720 343 753 347" />
+      </g>
       <path
         *ngFor="let rib of domeRibs"
         [attr.d]="rib"
         fill="none"
         stroke="#9b8a6b"
-        stroke-width="1.4"
+        stroke-width="1.35"
         opacity="0.48"
       />
-      <!-- Dome base cornice -->
-      <rect x="656" y="410" width="128" height="26" fill="#fff3c9" />
-      <rect x="649" y="434" width="142" height="12" rx="1" fill="#d9c69f" />
+      <rect x="652" y="408" width="136" height="6" fill="#6b5c47" opacity="0.42" />
+      <rect x="654" y="412" width="132" height="24" fill="#fff3c9" />
+      <rect x="647" y="434" width="146" height="12" rx="1" fill="#d9c69f" />
 
-      <!-- Colonnade Drum -->
-      <rect x="646" y="446" width="148" height="62" fill="url(#capitolGlow)" />
+      <rect x="644" y="446" width="152" height="62" fill="url(#capitolGlow)" />
+      <path d="M648 438 H792 M645 449 H795 M645 501 H795" fill="none" stroke="#78694f" stroke-width="1.2" opacity="0.56" />
       <rect
         *ngFor="let cx of domeColumns"
         [attr.x]="cx"
         y="456"
-        width="5.5"
+        width="5"
         height="42"
         rx="2"
         fill="#665d52"
         opacity="0.52"
       />
-      <!-- Balustrade & wing pediment -->
-      <rect x="610" y="508" width="220" height="26" fill="#8f8679" />
+      <rect x="606" y="508" width="228" height="26" fill="#8f8679" />
+      <line x1="606" y1="509" x2="834" y2="509" stroke="#f5e6c4" stroke-width="1" opacity="0.45" />
       <polygon points="658,534 720,512 782,534" fill="#cfc0a2" opacity="0.72" />
       <rect x="596" y="534" width="248" height="90" fill="#534e4c" />
-      <!-- Lit portico arches -->
       <rect x="686" y="560" width="68" height="48" rx="2" fill="#ffeec0" opacity="0.6" />
       <line x1="704" y1="560" x2="704" y2="608" stroke="#5c4d3e" stroke-width="2" opacity="0.45" />
       <line x1="720" y1="560" x2="720" y2="608" stroke="#5c4d3e" stroke-width="2" opacity="0.45" />
@@ -210,15 +295,11 @@
 
     <!-- Primary Flanking Downtown Buildings -->
     <g class="skyline-mid">
-      <!-- Far left block + rooftop mechanical -->
       <rect x="0" y="505" width="112" height="220" class="bldg-dark" />
       <rect x="18" y="494" width="44" height="12" class="bldg-mid" />
-      <!-- Left cream mid-rise -->
       <rect x="158" y="555" width="96" height="170" class="bldg-warm" />
       <rect x="154" y="551" width="104" height="5" class="bldg-trim" />
-      <!-- Left inner dark building -->
       <rect x="256" y="548" width="76" height="177" class="bldg-dark" />
-      <!-- Tall left tower with stepped crown, antenna & red aviation beacon -->
       <rect x="334" y="458" width="96" height="267" class="bldg-warm" />
       <rect x="330" y="454" width="104" height="5" class="bldg-trim" />
       <rect x="352" y="438" width="60" height="18" class="bldg-dark" />
@@ -226,36 +307,72 @@
       <line x1="402" y1="438" x2="402" y2="366" stroke="#7d8696" stroke-width="2.2" />
       <line x1="395" y1="396" x2="409" y2="396" stroke="#7d8696" stroke-width="1.2" opacity="0.7" />
       <circle cx="402" cy="366" r="4" fill="#ff594d" filter="url(#beaconGlow)" class="beacon-pulse" />
-      <!-- Left-center connectors -->
       <rect x="434" y="502" width="106" height="223" class="bldg-dark" />
       <rect x="532" y="522" width="84" height="203" class="bldg-mid" />
-      <!-- Right-center wide stone block + penthouse -->
       <rect x="876" y="482" width="166" height="243" class="bldg-warm" />
       <rect x="872" y="478" width="174" height="5" class="bldg-trim" />
       <rect x="920" y="468" width="76" height="10" class="bldg-dark" />
-      <!-- Right-center darker glass tower -->
       <rect x="1044" y="488" width="92" height="237" class="bldg-dark" />
-      <!-- Far right block -->
       <rect x="1296" y="482" width="144" height="243" class="bldg-warm" />
       <rect x="1292" y="478" width="148" height="5" class="bldg-trim" />
-      <!-- Right low waterfront pavilion -->
       <rect x="1126" y="660" width="178" height="65" class="bldg-mid" />
       <rect x="1126" y="656" width="178" height="4" class="bldg-trim" />
     </g>
 
-    <!-- Illuminated Building Windows -->
-    <g class="windows-layer">
-      <rect
-        *ngFor="let win of windows"
-        [attr.x]="win.x"
-        [attr.y]="win.y"
-        [attr.width]="win.w"
-        [attr.height]="win.h"
-        rx="1"
-        [attr.opacity]="win.opacity"
-        [attr.fill]="win.warm ? '#ffe1a6' : '#a8c6e8'"
-      />
+    <!-- Facade shading and floor joints -->
+    <g class="facade-detail">
+      <g *ngFor="let face of facadeDetails">
+        <rect
+          [attr.x]="face.x"
+          [attr.y]="face.y"
+          [attr.width]="face.w"
+          [attr.height]="face.h"
+          [attr.fill]="face.glass ? 'url(#glassSheen)' : 'url(#facadeLight)'"
+        />
+        <path [attr.d]="face.joints" fill="none" stroke="#101a28" stroke-width="0.8" opacity="0.32" />
+        <path [attr.d]="face.edges" fill="none" stroke="#d2c2a9" stroke-width="0.8" opacity="0.27" />
+      </g>
     </g>
+
+    <!-- Illuminated Building Windows aligned with facade grids + subtle blinds/desk depth -->
+    <g class="windows-layer" filter="url(#windowHalation)">
+      <g *ngFor="let win of windows">
+        <rect
+          [attr.x]="win.x"
+          [attr.y]="win.y"
+          [attr.width]="win.w"
+          [attr.height]="win.h"
+          rx="1"
+          [attr.opacity]="win.opacity"
+          [attr.fill]="win.warm ? '#ffe1a6' : '#a8c6e8'"
+          [class.window-living]="win.living"
+          [style.--win-duration]="win.cycleDuration ? win.cycleDuration + 's' : null"
+          [style.--win-delay]="win.cycleDelay ? win.cycleDelay + 's' : null"
+        />
+        <rect
+          *ngIf="win.shadeHeight > 0"
+          [attr.x]="win.x"
+          [attr.y]="win.y"
+          [attr.width]="win.w"
+          [attr.height]="win.shadeHeight"
+          rx="0.5"
+          fill="#1b2230"
+          [attr.opacity]="win.opacity * 0.42"
+        />
+        <rect
+          *ngIf="win.deskGlow"
+          [attr.x]="win.x + 1"
+          [attr.y]="win.y + win.h - 2.5"
+          [attr.width]="win.w - 2"
+          height="2"
+          rx="0.5"
+          fill="#fff6db"
+          [attr.opacity]="win.opacity * 0.7"
+        />
+      </g>
+    </g>
+
+    <rect x="0" y="440" width="1440" height="280" fill="url(#cityHaze)" />
 
     <!-- Shoreline foliage silhouettes flanking Monona Terrace -->
     <g class="shore-trees">
@@ -267,119 +384,114 @@
       />
     </g>
 
-    <!-- Monona Terrace (Foreground Curved Facade & Iconic Glass Arches) -->
+    <!-- Monona Terrace -->
     <g class="monona-terrace">
-      <!-- Main curved terrace body -->
       <path
         d="M326 725 L326 626 Q390 612 480 618 L960 618 Q1050 612 1114 626 L1114 725 Z"
         fill="url(#terraceBody)"
       />
-      <!-- Twin rounded corner towers -->
+      <path d="M330 710 H1110 M330 716 H1110 M338 700 H1102" fill="none" stroke="#a38c72" stroke-width="0.85" opacity="0.32" />
       <rect x="466" y="610" width="44" height="115" rx="14" fill="#3a3330" />
       <rect x="930" y="610" width="44" height="115" rx="14" fill="#3a3330" />
-      <!-- Roof deck double rim -->
-      <path
-        d="M330 626 Q720 604 1110 626"
-        fill="none"
-        stroke="#e8c88d"
-        stroke-width="2"
-        opacity="0.48"
-      />
-      <path
-        d="M330 631 Q720 609 1110 631"
-        fill="none"
-        stroke="#1b1818"
-        stroke-width="1.5"
-        opacity="0.65"
-      />
-      <!-- 7 Arched Glass Bays with mullions & transoms -->
-      <g *ngFor="let ax of terraceArches">
+      <path d="M330 626 Q720 604 1110 626" fill="none" stroke="#e8c88d" stroke-width="2" opacity="0.48" />
+      <path d="M330 631 Q720 609 1110 631" fill="none" stroke="#1b1818" stroke-width="1.5" opacity="0.65" />
+      <g *ngFor="let ax of terraceArches; let idx = index">
         <path
           [attr.d]="'M' + ax + ' 698 L' + ax + ' 664 Q' + (ax + 24) + ' 632 ' + (ax + 48) + ' 664 L' + (ax + 48) + ' 698 Z'"
           fill="url(#terraceArchGlow)"
           stroke="#d1b584"
           stroke-width="1.2"
           opacity="0.9"
+          class="terrace-arch-glow"
+          [style.--arch-delay]="(-idx * 7) + 's'"
         />
         <line [attr.x1]="ax + 24" y1="646" [attr.x2]="ax + 24" y2="698" stroke="#2c2420" stroke-width="1.2" opacity="0.6" />
         <line [attr.x1]="ax + 12" y1="654" [attr.x2]="ax + 12" y2="698" stroke="#2c2420" stroke-width="0.8" opacity="0.4" />
         <line [attr.x1]="ax + 36" y1="654" [attr.x2]="ax + 36" y2="698" stroke="#2c2420" stroke-width="0.8" opacity="0.4" />
         <line [attr.x1]="ax" y1="678" [attr.x2]="ax + 48" y2="678" stroke="#2c2420" stroke-width="0.9" opacity="0.45" />
       </g>
-      <!-- Warm promenade light strip -->
       <rect x="334" y="704" width="772" height="4" rx="2" fill="#f7cf84" opacity="0.52" />
     </g>
 
     <!-- Warm waterfront lamppost pools -->
     <g class="shore-lamps">
       <circle
-        *ngFor="let lx of shorelineLamps"
+        *ngFor="let lx of shorelineLamps; let idx = index"
         [attr.cx]="lx"
         cy="716"
         r="7"
         fill="#ffd992"
         opacity="0.42"
         filter="url(#lampGlow)"
+        class="lamp-halo"
+        [style.--lamp-duration]="(8 + (idx % 5) * 2.5) + 's'"
+        [style.--lamp-delay]="(-idx * 1.7) + 's'"
       />
-      <circle
-        *ngFor="let lx of shorelineLamps"
-        [attr.cx]="lx"
-        cy="716"
-        r="1.8"
-        fill="#fff2cc"
-        opacity="0.9"
-      />
+      <circle *ngFor="let lx of shorelineLamps" [attr.cx]="lx" cy="716" r="1.8" fill="#fff2cc" opacity="0.9" />
     </g>
 
-    <!-- Shoreline base -->
+    <!-- The road sits immediately above the lake. -->
     <rect x="0" y="720" width="1440" height="10" class="shoreline" />
+    <path d="M0 724 H1440" stroke="#b8a995" stroke-width="0.65" stroke-dasharray="12 14" opacity="0.32" />
 
-    <!-- Lake Monona Water & Broken Shimmer Reflections -->
-    <rect
-      x="0"
-      y="728"
-      width="1440"
-      height="172"
-      [attr.fill]="(isDarkMode || !weather.isDay) ? 'url(#waterNight)' : 'url(#waterDay)'"
-    />
-
-    <!-- Natural horizontal Capitol shimmer bars -->
-    <g class="reflection-bars" filter="url(#softBlur)">
-      <rect
-        *ngFor="let bar of capitolReflectionBars"
-        [attr.x]="bar.x"
-        [attr.y]="bar.y"
-        [attr.width]="bar.w"
-        height="7"
-        rx="3.5"
-        fill="#ffe0a3"
-        [attr.opacity]="bar.o"
-      />
-      <rect
-        *ngFor="let bar of beaconReflectionBars"
-        [attr.x]="bar.x"
-        [attr.y]="bar.y"
-        [attr.width]="bar.w"
-        height="6"
-        rx="3"
-        fill="#ff5c50"
-        [attr.opacity]="bar.o"
-      />
+    <!-- Lake Monona -->
+    <rect class="lake-water" x="0" y="728" width="1440" height="172" fill="url(#waterGrad)" />
+    <g clip-path="url(#lakeClip)">
+    <g class="water-swells water-layer-1" fill="none" stroke="url(#swellLight)" stroke-linecap="round">
+      <path d="M-25 748 Q90 745 186 748 T391 748 M978 751 Q1090 747 1190 751 T1470 750" stroke-width="1" />
+      <path d="M-35 775 Q92 769 221 775 T480 774 M810 780 Q950 773 1078 780 T1470 778" stroke-width="1.4" />
+      <path d="M-30 814 Q120 807 264 814 T550 813 M730 823 Q870 814 1020 822 T1470 820" stroke-width="1.7" />
+      <path d="M-40 862 Q110 850 266 861 T580 862 M850 876 Q1000 865 1150 876 T1480 874" stroke-width="2" />
+    </g>
+    <g class="reflection-bars" filter="url(#reflectionSoft)">
+      <rect *ngFor="let bar of capitolReflectionBars" [attr.x]="bar.x" [attr.y]="bar.y"
+        [attr.width]="bar.w" height="7" rx="3.5" fill="#ffe0a3" [attr.opacity]="bar.o" />
+      <rect *ngFor="let bar of beaconReflectionBars" [attr.x]="bar.x" [attr.y]="bar.y"
+        [attr.width]="bar.w" height="6" rx="3" fill="#ff5c50" [attr.opacity]="bar.o" />
+    </g>
+    <g class="water-reflections" fill="none" stroke-linecap="round">
+      <path *ngFor="let layer of reflectionLayers" [attr.d]="layer.path" [attr.stroke]="layer.color"
+        [attr.opacity]="layer.opacity" [attr.stroke-width]="layer.width" />
+    </g>
+    <g class="water-ripples" fill="none" stroke-linecap="round">
+      <path *ngFor="let layer of rippleLayers; let idx = index" [attr.d]="layer.path"
+        [attr.opacity]="layer.opacity" [attr.stroke-width]="layer.width" [ngClass]="'water-layer-' + idx" />
     </g>
 
-    <!-- Subtle water ripple lines -->
-    <g class="water-ripples" stroke-linecap="round">
-      <line x1="0" y1="744" x2="1440" y2="744" stroke-width="1" />
-      <line x1="120" y1="764" x2="1280" y2="764" stroke-width="1" />
-      <line x1="40" y1="790" x2="1400" y2="790" stroke-width="1.2" />
-      <line x1="210" y1="822" x2="1240" y2="822" stroke-width="1.2" />
-      <line x1="0" y1="858" x2="1440" y2="858" stroke-width="1.4" />
     </g>
+
+    <!-- Distant vehicles use a local, east-facing silhouette. The westbound lane mirrors it. -->
+    <g *ngIf="showTraffic" class="traffic-layer">
+      <g *ngFor="let car of trafficCars; let idx = index" class="traffic-car"
+        [class.car-east]="car.direction === 'east'" [class.car-west]="car.direction === 'west'"
+        [style.--car-duration]="car.duration + 's'" [style.--car-delay]="car.delay + 's'"
+        [style.--car-paint]="['#445770', '#79635a', '#52666a', '#66586b', '#58637a', '#726356'][idx]">
+        <g [attr.transform]="'translate(0 ' + car.y + ') scale(' + (car.direction === 'east' ? 1 : -1) + ' 1) scale(' + (car.length / 18) + ' 1)'">
+          <path *ngIf="car.warmLight" class="car-beam" d="M8 -2 L24 -4 L24 0 L8 0 Z" fill="url(#headlightBeam)" />
+          <path class="car-hull" d="M-9 -0.5 L-8 -3 L-5.5 -3.5 L-3.5 -6 L2.5 -6 L5 -3.5 L8 -3 L9 -1.5 L9 0 L-9 0 Z"
+            stroke="#101722" stroke-width="0.6" stroke-linejoin="round" />
+          <path d="M-8 -0.9 H8 M-4 -2.8 H4.5" fill="none" stroke="#b4c2d0" stroke-width="0.45" opacity="0.45" />
+          <path class="car-window" d="M-4.8 -3.6 L-3.1 -5.4 L0 -5.4 L0 -3.6 Z M0.8 -5.4 L2.2 -5.4 L4.2 -3.6 L0.8 -3.6 Z"
+            fill="#a9c1d3" opacity="0.83" />
+          <path d="M-7.5 -2.7 L-5.5 -3.1 M-3 -5.8 H2.3 M-5 -2.4 H5.5" fill="none" stroke="#c7d3de" stroke-width="0.55" opacity="0.5" />
+          <circle class="car-wheel" cx="-5.5" cy="0" r="1.35" fill="#0b1019" />
+          <circle class="car-wheel" cx="5.5" cy="0" r="1.35" fill="#0b1019" />
+          <path d="M-5.5 0 h0.1 M5.5 0 h0.1" stroke="#8994a1" stroke-width="0.85" stroke-linecap="round" />
+          <path d="M8 -2.4 h1" stroke="#fff0bf" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M-8.5 -2 h1" stroke="#ff6654" stroke-width="1" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Slow lake traffic -->
+    <g *ngIf="showBoat" class="lake-boat">
+      <path class="boat-wake" d="M-37 0 Q-22 -1 -10 0 M-29 2 Q-20 1 -12 2" fill="none" stroke-width="0.9" />
+      <path class="boat-hull" d="M-12 -2 L12 -2 L8 1.5 L-8 1.5 Z M-5 -2 L-3 -5 L4 -5 L7 -2 Z" />
+      <circle class="boat-light" cx="4" cy="-5" r="1" />
+    </g>
+    <rect width="1440" height="900" fill="url(#fineGrain)" opacity="0.032" class="sensor-grain" />
   </svg>
 
-  <!-- Readability scrim over the SVG skyline -->
   <div class="skyline-scrim"></div>
-
-  <!-- Live weather particle canvas -->
   <canvas #canvas class="weather-canvas"></canvas>
 </div>
