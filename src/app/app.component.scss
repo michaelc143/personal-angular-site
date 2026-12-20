@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
   overflow-x: clip;
 }
@@ -23,7 +23,7 @@
 
 .main-container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -453,4 +453,14 @@ footer {
   .menu-btn {
     padding: 0 var(--space-2);
   }
+}
+
+
+@media (max-width: 768px), (pointer: coarse) {
+  .toolbar, footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .toolbar { background-color: #faf9f5; }
+  :host-context(body.dark-mode) .toolbar { background-color: #0b111b; }
 }

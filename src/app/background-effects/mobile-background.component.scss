@@ -1,0 +1,21 @@
+@media (max-width: 768px), (pointer: coarse) {
+  .skyline-backdrop {
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  // Keep the reflected geometry and fade, while avoiding SVG filter rasterization on mobile.
+  .skyline-reflection [filter],
+  .reflection-bars {
+    filter: none;
+  }
+
+  .skyline-reflection [mask] {
+    mask: none;
+  }
+
+  .sensor-grain {
+    display: none;
+  }
+}

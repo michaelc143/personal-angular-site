@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { Subscription, combineLatest } from 'rxjs';
 import { DarkModeService } from '../services/dark-mode.service';
 import { MadisonWeather, WeatherEffect, WeatherService } from '../services/weather.service';
@@ -122,7 +122,7 @@ const BUILDING_FACES: BuildingFaceSpec[] = [
   standalone: true,
   imports: [CommonModule],
   templateUrl: './background-effects.component.html',
-  styleUrls: ['./background-effects.component.scss']
+  styleUrls: ['./background-effects.component.scss', './water-motion.component.scss', './mobile-background.component.scss']
 })
 export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -141,6 +141,8 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   readonly grain = this.buildGrain();
   readonly reflectionLayers = this.buildReflectionLayers();
   readonly rippleLayers = this.buildRippleLayers();
+  readonly waveBands = this.buildWaveBands();
+  readonly dockPlanks = this.buildDockPlanks();
   readonly terraceArches = [516, 572, 628, 684, 740, 796, 852];
   readonly domeColumns = [652, 663, 674, 685, 696, 707, 718, 729, 740, 751, 762, 773, 784];
   readonly domeRibs = [
@@ -218,6 +220,9 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   private flashAlpha = 0;
   private readonly mediaQuery =
     typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  private readonly compactViewport =
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px), (pointer: coarse)') : null;
+  private readonly resizeHandler = () => this.onResize();
   private readonly visibilityHandler = () => this.syncAnimationState();
 
   constructor(
@@ -248,9 +253,7 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
   }
 
   get showBoat(): boolean {
-    return this.ambientEnabled &&
-      this.weather.effect !== 'storm' &&
-      this.weather.effect !== 'fog';
+    return this.weather.effect !== 'storm' && this.weather.effect !== 'fog';
   }
 
   get showTraffic(): boolean {
@@ -302,16 +305,21 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     );
 
     document.addEventListener('visibilitychange', this.visibilityHandler);
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('resize', this.resizeHandler, { passive: true });
+    });
   }
 
   ngOnDestroy(): void {
     this.stopAnimation();
     this.subs.unsubscribe();
     document.removeEventListener('visibilitychange', this.visibilityHandler);
+    window.removeEventListener('resize', this.resizeHandler);
   }
 
-  @HostListener('window:resize')
-  onResize(): void {
+  private onResize(): void {
+    // Mobile browser chrome changes height while scrolling without changing the scene width.
+    if (this.compactViewport?.matches && window.innerWidth === this.width) return;
     this.initCanvas();
     this.createParticles(this.weather.effect);
   }
@@ -321,7 +329,7 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
     if (!canvas || !this.ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = window.innerWidth;
-    this.height = window.innerHeight;
+    this.height = canvas.parentElement?.clientHeight || window.innerHeight;
     canvas.width = Math.floor(this.width * dpr);
     canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -630,6 +638,40 @@ export class BackgroundEffectsComponent implements AfterViewInit, OnDestroy {
       { path: warm.join(' '), color: '#f3cf90', opacity: 0.25, width: 1.1 },
       { path: cool.join(' '), color: '#b0c8e2', opacity: 0.18, width: 0.9 }
     ];
+  }
+
+  private buildWaveBands(): { path: string; width: number; opacity: number }[] {
+    const ranges = [
+      { top: 734, bottom: 772, min: 15, max: 55, width: 0.7, opacity: 0.16 },
+      { top: 770, bottom: 834, min: 30, max: 90, width: 1, opacity: 0.2 },
+      { top: 830, bottom: 898, min: 55, max: 140, width: 1.3, opacity: 0.23 }
+    ];
+    return ranges.map((range, band) => {
+      const paths: string[] = [];
+      for (let i = 0; i < 42; i++) {
+        const seed = band * 1000 + i * 7 + 41;
+        const x = -40 + seededFraction(seed) * 1480;
+        const y = range.top + seededFraction(seed + 1) * (range.bottom - range.top);
+        const length = range.min + seededFraction(seed + 2) * (range.max - range.min);
+        const rise = (0.5 + seededFraction(seed + 3)) * (band + 1);
+        paths.push(`M${x.toFixed(1)} ${y.toFixed(1)}q${(length * 0.45).toFixed(1)} -${rise.toFixed(1)} ${length.toFixed(1)} 0`);
+      }
+      return { path: paths.join(' '), width: range.width, opacity: range.opacity };
+    });
+  }
+
+  private buildDockPlanks(): string {
+    const joints: string[] = [];
+    // Interpolate between the two edges of the dock in perspective.
+    for (let i = 1; i < 15; i++) {
+      const t = i / 15;
+      const x1 = 1085 + 86 * t;
+      const y1 = 734 + 29 * t;
+      const x2 = 1103 + 87 * t;
+      const y2 = 730 + 24 * t;
+      joints.push(`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`);
+    }
+    return joints.join(' ');
   }
 
   private buildRippleLayers(): StrokeLayer[] {

@@ -27,6 +27,7 @@
   --water-2: #050a14;
   --haze-color: #667e9d;
   --cloud-color: #2d3e56;
+  --wave-highlight: #bed2f0;
   --window-opacity: 1;
   --grain-opacity: 0.032;
 }
@@ -79,7 +80,7 @@
   .cloud-puff { fill: url(#cloudPuffShade); opacity: 0.42; &.subtle { opacity: 0.25; } }
   .shoreline { fill: #080d17; }
   .water-ripples { stroke: #bed2f0; }
-  .boat-hull { fill: #0a1220; }
+  .boat-hull { fill: #8395a4; }
   .boat-wake { stroke: rgba(215, 230, 255, 0.24); }
   .boat-light { fill: #ffe6a8; }
   .plane-body { fill: #dce7f7; opacity: 0.55; }
@@ -112,6 +113,7 @@
   --water-2: #8b817a;
   --haze-color: #e2c8ae;
   --cloud-color: #5a4b52;
+  --wave-highlight: #fff0dc;
   --window-opacity: 0.32;
 
   .skyline-back rect,
@@ -125,7 +127,7 @@
   .cloud-puff { fill: url(#cloudPuffShade); opacity: 0.26; &.subtle { opacity: 0.18; } }
   .shoreline { fill: #1b181b; }
   .water-ripples { stroke: #fff0dc; }
-  .boat-hull { fill: #231e22; }
+  .boat-hull { fill: #c9baa0; }
   .boat-wake { stroke: rgba(255, 244, 224, 0.35); }
   .boat-light { fill: #fff3c7; }
   .plane-body { fill: #f6efe4; opacity: 0.72; }
@@ -177,11 +179,6 @@
 .water-layer-0 { animation: waterDriftA 18s ease-in-out infinite alternate; will-change: transform; }
 .water-layer-1 { animation: waterDriftB 24s ease-in-out infinite alternate; will-change: transform; }
 .water-layer-2 { animation: waterDriftC 31s ease-in-out infinite alternate; will-change: transform; }
-
-.lake-boat {
-  animation: boatCruise 140s linear -45s infinite;
-  will-change: transform;
-}
 
 /* Traffic along the waterfront road */
 .car-east {
@@ -318,11 +315,6 @@
   100% { opacity: 0.52; }
 }
 
-@keyframes boatCruise {
-  0% { transform: translate(-160px, 806px); }
-  100% { transform: translate(1620px, 806px); }
-}
-
 @keyframes driveEast {
   0% { transform: translateX(-60px); }
   100% { transform: translateX(1520px); }
@@ -380,7 +372,6 @@
   .water-layer-0,
   .water-layer-1,
   .water-layer-2,
-  .lake-boat,
   .car-east,
   .car-west,
   .plane-pass,
@@ -402,7 +393,6 @@
   .water-layer-0,
   .water-layer-1,
   .water-layer-2,
-  .lake-boat,
   .car-east,
   .car-west,
   .plane-pass,

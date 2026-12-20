@@ -1,4 +1,11 @@
-<mat-card class="hero-card" [ngClass]="{'dark-mode-card': isDarkMode}">
+<div #cardFrame class="profile-card-frame"
+  [class.is-minimized]="profileMinimized"
+  [style.--minimize-x.px]="minimizeX"
+  [style.--minimize-y.px]="minimizeY"
+  [style.--minimize-scale-x]="minimizeScaleX"
+  [style.--minimize-scale-y]="minimizeScaleY">
+<mat-card id="home-profile-card" [attr.inert]="profileMinimized ? '' : null"
+  [attr.aria-hidden]="profileMinimized ? 'true' : null" class="hero-card" [ngClass]="{'dark-mode-card': isDarkMode}">
   <mat-card-header>
     <div class="header-container">
       <img class="profile-pic" alt="Photo of Michael Corbishley" src="assets/images/profile-pic.jpg" width="460" height="460" fetchpriority="high">
@@ -77,3 +84,6 @@
     <span class="card-copyright">2026 Michael Corbishley · Madison, WI</span>
   </mat-card-footer>
 </mat-card>
+
+</div>
+<app-profile-card-toggle #toggleAnchor [minimized]="profileMinimized" (toggle)="toggleProfile()" />

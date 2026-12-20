@@ -384,3 +384,13 @@ mat-card.hero-card {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+
+@media (max-width: 768px), (pointer: coarse) {
+  mat-card.hero-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(250, 249, 245, 0.97);
+    &.dark-mode-card { background-color: rgba(15, 22, 34, 0.96); }
+  }
+}

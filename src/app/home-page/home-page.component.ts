@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -8,6 +8,7 @@ import { DarkModeService } from '../services/dark-mode.service';
 import { ViewCounterService } from '../services/view-counter.service';
 import { Observable } from 'rxjs';
 import { staggerAnimation } from '../animations';
+import { ProfileCardToggleComponent } from './profile-card-toggle/profile-card-toggle.component';
 
 export interface TechItem {
   label: string;
@@ -24,13 +25,21 @@ export interface TechGroup {
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, RouterModule, MatCardModule, MatButtonModule, MatIconModule, ProfileCardToggleComponent],
   templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.scss'],
+  styleUrls: ['./home-page.component.scss', './profile-card-motion.component.scss'],
   animations: [staggerAnimation]
 })
 export class HomePageComponent implements OnInit {
 
+  @ViewChild('cardFrame', { read: ElementRef }) private cardFrame!: ElementRef<HTMLElement>;
+  @ViewChild('toggleAnchor', { read: ElementRef }) private toggleAnchor!: ElementRef<HTMLElement>;
+
+  profileMinimized = false;
+  minimizeX = 0;
+  minimizeY = 0;
+  minimizeScaleX = 0.1;
+  minimizeScaleY = 0.1;
   isDarkMode: boolean = false;
   viewCount$!: Observable<any>;
 
@@ -71,6 +80,25 @@ export class HomePageComponent implements OnInit {
       ]
     }
   ];
+
+  toggleProfile(): void {
+    const frame = this.cardFrame.nativeElement;
+    if (this.profileMinimized) {
+      const bounds = frame.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) {
+        frame.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    }
+
+    // The frame remains untransformed so its bounds stay accurate while the card is minimized.
+    const card = frame.getBoundingClientRect();
+    const target = this.toggleAnchor.nativeElement.getBoundingClientRect();
+    this.minimizeX = target.left + target.width / 2 - (card.left + card.width / 2);
+    this.minimizeY = target.top + target.height / 2 - (card.top + card.height / 2);
+    this.minimizeScaleX = Math.min(1, target.width / Math.max(1, card.width));
+    this.minimizeScaleY = Math.min(1, target.height / Math.max(1, card.height));
+    this.profileMinimized = !this.profileMinimized;
+  }
 
   get totalTechCount(): number {
     return this.techGroups.reduce((sum, group) => sum + group.items.length, 0);

@@ -1,0 +1,18 @@
+<button
+  type="button"
+  class="profile-toggle"
+  [attr.aria-label]="minimized ? 'Restore profile card' : 'Minimize profile card'"
+  [attr.aria-expanded]="!minimized"
+  aria-controls="home-profile-card"
+  (click)="toggle.emit()">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="3" stroke="currentColor" stroke-width="1.6" />
+    <path d="M4 9h16" stroke="currentColor" stroke-width="1.4" />
+    @if (minimized) {
+      <path d="M9 14h6m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    } @else {
+      <path d="M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    }
+  </svg>
+  <span>{{ minimized ? 'Show profile' : 'Hide profile' }}</span>
+</button>

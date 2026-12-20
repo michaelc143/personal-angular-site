@@ -130,6 +130,32 @@
         <circle *ngFor="let lx of shorelineLamps" [attr.cx]="lx" cy="716" r="2.5" fill="#ffe2a0" />
       </g>
 
+      <linearGradient id="dockWood" x1="0" y1="0" x2="0.75" y2="1">
+        <stop offset="0%" stop-color="#b08c62" />
+        <stop offset="45%" stop-color="#806348" />
+        <stop offset="100%" stop-color="#584332" />
+      </linearGradient>
+
+      <g id="motorboat-art">
+        <path class="boat-hull" d="M-15 -2.5 Q-5 -1.8 15 -3.5 L10 1.5 Q-2 3 -13 1 Z" stroke="#111c2b" stroke-width="0.7" />
+        <path d="M-13 -2.3 L-8 -4 L7 -4 L13 -3.2" fill="#b9b5a5" stroke="#555b62" stroke-width="0.6" />
+        <path d="M-6 -4 L-3 -8 L4 -8 L8 -4 Z" fill="#d4cdb7" stroke="#404a54" stroke-width="0.7" />
+        <path d="M-2.5 -7.2 H1 L1 -4.6 H-4 Z M2 -7.2 H3.8 L6 -4.6 H2 Z" fill="#58788f" />
+        <path d="M-13 0 Q0 1 11 -1" fill="none" stroke="#9db7c5" stroke-width="0.65" opacity="0.7" />
+        <circle cx="9" cy="-3.6" r="0.8" fill="#fff0bc" />
+        <circle cx="-12" cy="-3" r="0.7" fill="#ff7860" />
+      </g>
+
+      <g id="sailboat-art">
+        <path class="boat-hull" d="M-13 -2 L13 -3 L8 1.4 Q-1 2.8 -11 0.8 Z" stroke="#101b29" stroke-width="0.65" />
+        <path d="M-7 -2.3 L-4 -4.5 H3 L6 -2.5 Z" fill="#c3bca8" />
+        <path d="M-2 -3.8 H2.5" stroke="#58758a" stroke-width="1" />
+        <path d="M0 -3 V-21 M-11 -2.5 L0 -21 L11 -3 M0 -14 L-9 -7" fill="none" stroke="#9aa8b5" stroke-width="0.55" />
+        <path d="M0 -7 L-9 -7" stroke="#d5c9b0" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="0" cy="-21" r="0.8" fill="#ffe6a8" />
+        <path d="M-10 0 Q0 1.2 9 -1" fill="none" stroke="#91aebc" stroke-width="0.6" />
+      </g>
+
       <clipPath id="lakeClip">
         <rect x="0" y="728" width="1440" height="172" />
       </clipPath>
@@ -489,6 +515,15 @@
         </g>
       </g>
     </g>
+    <g class="water-wave-bands" fill="none" stroke-linecap="round">
+      <g *ngFor="let band of waveBands; let idx = index" class="wave-band water-motion"
+        [ngClass]="'wave-band-' + idx">
+        <path [attr.d]="band.path" stroke="#06111e" [attr.stroke-width]="band.width"
+          [attr.opacity]="band.opacity * 0.45" transform="translate(0 1.5)" />
+        <path [attr.d]="band.path" stroke="var(--wave-highlight)" [attr.stroke-width]="band.width"
+          [attr.opacity]="band.opacity" />
+      </g>
+    </g>
     <g class="water-swells water-layer-1" fill="none" stroke="url(#swellLight)" stroke-linecap="round">
       <path d="M-25 748 Q90 745 186 748 T391 748 M978 751 Q1090 747 1190 751 T1470 750" stroke-width="1" />
       <path d="M-35 775 Q92 769 221 775 T480 774 M810 780 Q950 773 1078 780 T1470 778" stroke-width="1.4" />
@@ -535,11 +570,94 @@
       </g>
     </g>
 
-    <!-- Slow lake traffic -->
-    <g *ngIf="showBoat" class="lake-boat">
-      <path class="boat-wake" d="M-37 0 Q-22 -1 -10 0 M-29 2 Q-20 1 -12 2" fill="none" stroke-width="0.9" />
-      <path class="boat-hull" d="M-12 -2 L12 -2 L8 1.5 L-8 1.5 Z M-5 -2 L-3 -5 L4 -5 L7 -2 Z" />
-      <circle class="boat-light" cx="4" cy="-5" r="1" />
+    <!-- The fixed dock and its moored boats share the same shoreline position. -->
+    <g class="harbor" transform="translate(70 4)">
+      <g class="illuminated-dock">
+        <!-- A waterside sidewalk separates the landing from the traffic lanes. -->
+        <path class="waterfront-curb" d="M1038 724 L1090 724 L1094 734 L1038 734 Z"
+          fill="#535b60" stroke="#343d45" stroke-width="0.7" />
+        <path d="M1039 725 H1090" stroke="#a0a29a" stroke-width="0.7" opacity="0.7" />
+        <g class="shore-access">
+          <path d="M1046 730 L1063 729 L1081 734 L1063 737 L1046 733 Z"
+            fill="#555b60" stroke="#303a43" stroke-width="0.8" />
+          <path class="shore-landing" d="M1046 730 L1063 729 L1081 734 L1063 737 Z"
+            fill="#777a75" stroke="#4b5357" stroke-width="0.8" />
+          <path d="M1050 731 L1064 730 L1077 734 M1056 734 L1070 732"
+            fill="none" stroke="#a4a49a" stroke-width="0.7" opacity="0.65" />
+        </g>
+
+        <!-- Hinged timber gangway spans the landing and floating deck. -->
+        <g class="gangway-assembly">
+          <path d="M1058 733 L1085 749 L1105 744 L1105 747 L1085 752 L1058 736 Z"
+            fill="#51402f" stroke="#30291f" stroke-width="0.75" />
+          <path class="dock-gangway" d="M1058 733 L1076 730 L1105 744 L1085 749 Z"
+            fill="url(#dockWood)" stroke="#5d4733" stroke-width="0.85" />
+          <path d="M1062 735 L1080 732 M1067 738 L1085 734 M1072 741 L1090 737
+            M1076 744 L1095 739 M1081 747 L1100 742" fill="none"
+            stroke="#483627" stroke-width="0.75" opacity="0.75" />
+          <path d="M1084 748 L1105 743" stroke="#aaa89b" stroke-width="1.3" opacity="0.85" />
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1076 730 v-6 L1105 738 v6 M1090 737 v-6"
+              stroke="#303c43" stroke-width="1.25" />
+            <path d="M1058 733 v-6 L1085 743 v6 M1071 741 v-6"
+              stroke="#303c43" stroke-width="1.4" />
+            <path d="M1058 727 L1085 743 M1076 724 L1105 738"
+              stroke="#a6adb0" stroke-width="0.65" opacity="0.85" />
+          </g>
+        </g>
+        <g transform="translate(0 14)">
+        <g stroke="#ffdb91" stroke-linecap="round" fill="none" opacity="0.35">
+          <path d="M1096 740 h9 M1098 743 h6 M1138 752 h11 M1140 755 h7 M1179 765 h12 M1182 768 h7"
+            stroke-width="1" />
+        </g>
+        <g fill="#463529" stroke="#30251e" stroke-width="0.8">
+          <path d="M1088 734 v9 l3 1 v-9 Z M1100 730 v9 l3 1 v-9 Z M1169 761 v14 l3 1 v-14 Z M1187 753 v13 l3 1 v-14 Z" />
+        </g>
+        <path d="M1085 734 L1171 763 L1190 754 L1190 759 L1171 769 L1085 739 Z"
+          fill="#594331" stroke="#34291f" stroke-width="0.9" />
+        <path class="dock-deck" d="M1085 734 L1103 730 L1190 754 L1171 763 Z"
+          fill="url(#dockWood)" stroke="#5d4733" stroke-width="0.9" />
+        <path [attr.d]="dockPlanks" fill="none" stroke="#473526" stroke-width="0.85" opacity="0.75" />
+        <path d="M1091 735 L1169 761 M1106 732 L1185 754" fill="none" stroke="#d7b184" stroke-width="0.7" opacity="0.65" />
+        <path d="M1122 748 l4 1 m37 11 l4 1 m-47 -19 l4 1" stroke="#26313a" stroke-width="1.6" stroke-linecap="round" />
+        <g class="dock-light" transform="translate(1100 733)">
+          <circle cy="-5" r="7" fill="url(#lampHalo)" opacity="0.8" />
+          <path d="M0 0 V-5" stroke="#3c3329" stroke-width="1.5" />
+          <rect x="-1.5" y="-7" width="3" height="3" rx="0.5" fill="#ffe1a0" />
+        </g>
+        <g class="dock-light" transform="translate(1143 745)">
+          <circle cy="-5" r="7" fill="url(#lampHalo)" opacity="0.8" />
+          <path d="M0 0 V-5" stroke="#3c3329" stroke-width="1.5" />
+          <rect x="-1.5" y="-7" width="3" height="3" rx="0.5" fill="#ffe1a0" />
+        </g>
+        <g class="dock-light" transform="translate(1183 756)">
+          <circle cy="-5" r="7" fill="url(#lampHalo)" opacity="0.8" />
+          <path d="M0 0 V-5" stroke="#3c3329" stroke-width="1.5" />
+          <rect x="-1.5" y="-7" width="3" height="3" rx="0.5" fill="#ffe1a0" />
+        </g>
+        <path d="M1124 746 Q1124 750 1129 752 M1164 746 Q1163 749 1168 751"
+          fill="none" stroke="#b2a18b" stroke-width="0.65" opacity="0.8" />
+        </g>
+      </g>
+
+      <g class="moored-boat" transform="translate(1129 769) scale(0.9)">
+        <g class="boat-bob water-motion"><use href="#motorboat-art" /></g>
+      </g>
+      <g class="moored-boat" transform="translate(1164 761) scale(0.9)">
+        <g class="boat-bob water-motion" style="--bob-delay: -2s"><use href="#sailboat-art" /></g>
+      </g>
+
+    </g>
+
+    <!-- A single moving boat follows a slow route across the foreground water. -->
+    <g *ngIf="showBoat" class="moving-boat" transform="translate(0 825)">
+      <g class="boat-route water-motion">
+        <g class="boat-bob water-motion" style="--bob-delay: -1s">
+          <path class="boat-wake" d="M-42 1 Q-29 -1 -15 0 M-35 4 Q-24 1 -13 1 M-28 -2 Q-20 -3 -14 -1"
+            fill="none" stroke-width="0.85" stroke-linecap="round" />
+          <use href="#motorboat-art" />
+        </g>
+      </g>
     </g>
     <rect width="1440" height="900" fill="url(#fineGrain)" opacity="0.032" class="sensor-grain" />
   </svg>
